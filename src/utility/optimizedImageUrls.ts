@@ -92,7 +92,7 @@ export function buildProgressiveImageHtml(
 		: ''
 	return (
 		`<span class="progressive-image"${classAttr} style="display:inline-block;position:relative;max-width:100%;">` +
-		`<img class="progressive-image__blur" src="${escapeHtmlAttribute(blurSrc)}" alt="${escapeHtmlAttribute(alt)}"${sizeAttrs} decoding="async" />` +
+		`<img class="progressive-image__blur" src="${escapeHtmlAttribute(blurSrc)}" alt="" aria-hidden="true"${sizeAttrs} decoding="async" />` +
 		`<picture>` +
 		`<source type="image/webp" srcset="${escapeHtmlAttribute(webpSrc)}" />` +
 		`<source type="image/jpeg" srcset="${escapeHtmlAttribute(jpegSrc)}" />` +

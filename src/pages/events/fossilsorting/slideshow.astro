@@ -1,5 +1,7 @@
 ---
 import { getCollection } from "astro:content";
+import ProgressiveImage from "../../../components/ProgressiveImage.astro";
+import "../../../styling/globalStyles.css";
 
 const title = 'Fossil Sorting Slideshow';
 
@@ -38,10 +40,11 @@ for (let i = images.length - 1; i > 0; i--) {
 				{images.map((img) => (
 					<section>
 						<figure class="slide-figure">
-							<img
+							<ProgressiveImage
 								src={img.src}
 								alt={img.description}
 								class="slide-image"
+								priority
 							/>
 							<figcaption class="slide-caption">
 								<p class="slide-description">{img.description}</p>
@@ -55,6 +58,15 @@ for (let i = images.length - 1; i > 0; i--) {
 
 		<script src="/revealjs/dist/reveal.js" type="text/javascript"></script>
 		<script>
+			document.querySelectorAll('[data-progressive-full]').forEach((node) => {
+				const img = node
+				const mark = () => img.classList.add('is-loaded')
+				if (img.complete && img.naturalWidth > 0) {
+					mark()
+				} else {
+					img.addEventListener('load', mark, { once: true })
+				}
+			})
 			Reveal.initialize({
 				hash: true,
 				autoSlide: 5000,

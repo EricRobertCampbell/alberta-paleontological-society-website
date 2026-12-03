@@ -44,4 +44,4 @@
 
 ## Delivery
 
-- [ ] Commit on `cursor/iss-25-optimize-pictures-f569` and update the pull request into `main`. Do not merge it.
+- [x] Commit on `cursor/iss-25-optimize-pictures-f569` and update the pull request into `main`. Do not merge it.

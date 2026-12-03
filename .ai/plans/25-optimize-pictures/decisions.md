@@ -1,5 +1,10 @@
 # Decisions — 25 optimize pictures
 
+## Decision: Drop unused `scripts/optimized-images.config.ts`
+
+- **Choice:** Classification lives in `classifyImageKind` / path helpers; no separate config file shipped.
+- **Why:** The config file was unused after implementation and would drift from the real rules.
+
 ## Decision: Derivatives under `public/_opt/` (gitignored), generated at build/dev
 
 - **Choice:** Write `blur.webp`, `display.webp`, `display.jpg`, and `meta.json` under `public/_opt/<mirrored-source-path>/`. Gitignore the tree. Run generation at the start of `npm run build` and `npm run dev`.

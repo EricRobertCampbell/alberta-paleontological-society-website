@@ -34,7 +34,8 @@ export function rehypeProgressiveImages() {
 				properties: {
 					className: ['progressive-image__blur'],
 					src: urls.blurSrc,
-					alt,
+					alt: '',
+					ariaHidden: 'true',
 					...(width ? { width } : {}),
 					...(height ? { height } : {}),
 					decoding: 'async',

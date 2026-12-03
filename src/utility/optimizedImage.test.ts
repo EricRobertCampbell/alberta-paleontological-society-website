@@ -158,7 +158,11 @@ describe('buildProgressiveImageHtml', () => {
 			loading: 'lazy',
 		})
 		expect(html).toContain('alt="A &quot;quoted&quot; fossil &lt;script&gt;"')
+		expect(html).toContain('aria-hidden="true"')
 		expect(html).toContain('src="/_opt/x/blur.webp"')
+		expect(html).toMatch(
+			/progressive-image__blur[^>]*alt=""/
+		)
 		expect(html).toContain('type="image/webp"')
 		expect(html).toContain('srcset="/_opt/x/display.webp"')
 		expect(html).toContain('srcset="/_opt/x/display.jpg"')
