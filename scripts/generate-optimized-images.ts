@@ -352,7 +352,10 @@ async function writeMetaManifest(sources: string[]): Promise<void> {
         }
     }
     await mkdir(join(process.cwd(), 'src/generated'), { recursive: true })
-    await writeFile(META_MANIFEST_PATH, `${JSON.stringify(manifest, null, 2)}\n`)
+    await writeFile(
+        META_MANIFEST_PATH,
+        `${JSON.stringify(manifest, null, 2)}\n`
+    )
     console.log(
         `Wrote ${Object.keys(manifest).length} entries to ${relative(process.cwd(), META_MANIFEST_PATH)}`
     )
