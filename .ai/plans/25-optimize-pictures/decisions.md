@@ -68,6 +68,12 @@
 - **Choice:** After quality reduction to ~35, reduce the long edge by 15% steps (floor 640 px) until the WebP/JPEG budgets pass.
 - **Why:** Some noisy photos cannot hit ≤200 KB at 1600 px without unacceptable quality loops failing the build; smaller display size still beats multi-MB originals and keeps bounds checkable.
 
+## Decision: Always attempt display encode before downscale gate
+
+- **Choice:** Run quality-ladder encoding at the current dimensions first; only then consult `canRetryDisplayWithSmallerLongEdge` (photos with long edge ≥ 640).
+- **Alternatives:** Gate the whole encode loop on `longEdge >= 640` (buggy — skips every already-small source and fails cold Netlify builds).
+- **Why:** Cold deploy regenerated ~45 sub-640 sources and exited non-zero without ever trying WebP/JPEG encode. Those assets meet budget at normal quality once encoded.
+
 ## Decision: Logos may keep intrinsic long edge above 1600 px
 
 - **Choice:** Photo/poster sources clamp to 1600 px; logo and QR kinds use `withoutEnlargement` but do not force-downscale solely for the 1600 px photo rule (they still get blur + dual-format and a softer byte ceiling).

@@ -4,6 +4,7 @@ import { join, relative } from 'path'
 import sharp from 'sharp'
 import {
     BLUR_LONG_EDGE,
+    canRetryDisplayWithSmallerLongEdge,
     classifyImageKind,
     getOptimizedDerivativeUrls,
     isBlurWithinBudget,
@@ -143,7 +144,7 @@ async function encodeDisplayWithOptionalDownscale(
     let height = initialHeight
     let working = sourceBuffer
 
-    while (longEdge >= 640) {
+    for (;;) {
         const pipeline = sharp(working)
         const encoded = await encodeDisplayAtSize(
             pipeline,
@@ -155,7 +156,7 @@ async function encodeDisplayWithOptionalDownscale(
         if (encoded) {
             return { buffer: encoded, width, height }
         }
-        if (kind !== 'photo') {
+        if (!canRetryDisplayWithSmallerLongEdge(kind, longEdge)) {
             break
         }
         longEdge = Math.floor(longEdge * 0.85)

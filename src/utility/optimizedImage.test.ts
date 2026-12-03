@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
     bytesPerPixel,
     buildProgressiveImageHtml,
+    canRetryDisplayWithSmallerLongEdge,
     classifyImageKind,
     escapeHtmlAttribute,
     getOptimizedDerivativeUrls,
@@ -122,6 +123,14 @@ describe('bounds helpers', () => {
 
     it('exposes the blur byte ceiling', () => {
         expect(MAX_BLUR_BYTES).toBe(5 * 1024)
+    })
+
+    it('retries display downscale only for photos still at or above 640 px', () => {
+        expect(canRetryDisplayWithSmallerLongEdge('photo', 1600)).toBe(true)
+        expect(canRetryDisplayWithSmallerLongEdge('photo', 640)).toBe(true)
+        expect(canRetryDisplayWithSmallerLongEdge('photo', 639)).toBe(false)
+        expect(canRetryDisplayWithSmallerLongEdge('logo', 1600)).toBe(false)
+        expect(canRetryDisplayWithSmallerLongEdge('qr', 410)).toBe(false)
     })
 })
 

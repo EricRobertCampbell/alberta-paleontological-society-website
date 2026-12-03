@@ -138,6 +138,19 @@ export function isBlurWithinBudget(bytes: number): boolean {
 }
 
 /**
+ * After a display encode misses budget at the current long edge, whether the
+ * generator should shrink and retry. The first encode must always run
+ * regardless of long edge (small sources are often already under 640 px).
+ */
+export function canRetryDisplayWithSmallerLongEdge(
+    kind: ImageKind,
+    longEdge: number,
+    minLongEdge = 640
+): boolean {
+    return kind === 'photo' && longEdge >= minLongEdge
+}
+
+/**
  * Whether a public-relative filesystem path should be skipped as a generator source.
  */
 export function shouldSkipSourceRelativePath(
