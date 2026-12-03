@@ -9,6 +9,7 @@ import {
     isAllowedRasterExtension,
     isWithinDisplayByteBudget,
     longEdgeWithinLimit,
+    lookupOptimizedImageMeta,
     normalizeSiteImagePath,
     OPTIMIZED_ROOT,
     MAX_BLUR_BYTES,
@@ -131,6 +132,15 @@ describe('bounds helpers', () => {
         expect(canRetryDisplayWithSmallerLongEdge('photo', 639)).toBe(false)
         expect(canRetryDisplayWithSmallerLongEdge('logo', 1600)).toBe(false)
         expect(canRetryDisplayWithSmallerLongEdge('qr', 410)).toBe(false)
+    })
+})
+
+describe('lookupOptimizedImageMeta', () => {
+    it('returns undefined for unknown or invalid paths without throwing', () => {
+        expect(lookupOptimizedImageMeta('')).toBeUndefined()
+        expect(
+            lookupOptimizedImageMeta('/definitely-not-a-generated-image.jpg')
+        ).toBeUndefined()
     })
 })
 

@@ -74,6 +74,12 @@
 - **Alternatives:** Gate the whole encode loop on `longEdge >= 640` (buggy — skips every already-small source and fails cold Netlify builds).
 - **Why:** Cold deploy regenerated ~45 sub-640 sources and exited non-zero without ever trying WebP/JPEG encode. Those assets meet budget at normal quality once encoded.
 
+## Decision: No runtime `fs` under `public/` for ProgressiveImage
+
+- **Choice:** Always emit progressive markup; read width/height from `src/generated/optimizedImageMeta.json` written by the generator. Set Netlify build command to `npm run build`. Move `sharp` and `tsx` to `dependencies`. Exclude `public/**` from the SSR function via the Netlify adapter.
+- **Alternatives:** Keep `existsSync`/`readFileSync` with a graceful original-`src` fallback; leave UI build command as `astro build`.
+- **Why:** Netlify deploy failed with `request body too large` uploading `ssr` because FS probes under `public/` traced ~970 MB into the function zip. UI `astro build` also skipped derivative generation. Production installs omit devDependencies, so generate tooling must be in `dependencies`.
+
 ## Decision: Logos may keep intrinsic long edge above 1600 px
 
 - **Choice:** Photo/poster sources clamp to 1600 px; logo and QR kinds use `withoutEnlargement` but do not force-downscale solely for the 1600 px photo rule (they still get blur + dual-format and a softer byte ceiling).

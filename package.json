@@ -19,7 +19,9 @@
         "@astrojs/netlify": "^8.2.14",
         "astro": "^7.4.13",
         "chart.js": "^4.5.1",
+        "sharp": "^0.33.5",
         "three": "^0.167.1",
+        "tsx": "^4.7.0",
         "unist-util-visit": "^5.2.0"
     },
     "devDependencies": {
@@ -29,8 +31,6 @@
         "husky": "^8.0.3",
         "prettier": "^3.10.1",
         "prettier-plugin-astro": "^1.1.2",
-        "sharp": "^0.33.5",
-        "tsx": "^4.7.0",
         "vitest": "^3.0.8"
     }
 }

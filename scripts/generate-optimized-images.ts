@@ -17,6 +17,10 @@ import {
 } from '../src/utility/optimizedImage'
 
 const PUBLIC_DIR = join(process.cwd(), 'public')
+const META_MANIFEST_PATH = join(
+    process.cwd(),
+    'src/generated/optimizedImageMeta.json'
+)
 const FORCE = process.argv.includes('--force')
 
 type MetaFile = {
@@ -28,6 +32,8 @@ type MetaFile = {
     jpegBytes: number
     kind: ImageKind
 }
+
+type ManifestEntry = { width: number; height: number }
 
 async function fileExists(path: string): Promise<boolean> {
     try {
@@ -319,6 +325,8 @@ async function main(): Promise<void> {
         }
     }
 
+    await writeMetaManifest(sources)
+
     console.log(
         `\nDone. Generated ${generated}; skipped ${skipped}; failed ${failures.length}.`
     )
@@ -331,3 +339,45 @@ main().catch((error) => {
     console.error(error)
     process.exit(1)
 })
+
+/**
+ * Writes a compact path→dimensions map for ProgressiveImage (no runtime fs).
+ */
+async function writeMetaManifest(sources: string[]): Promise<void> {
+    const manifest: Record<string, ManifestEntry> = {}
+    for (const sitePath of sources) {
+        const entry = await readPerSourceMeta(sitePath)
+        if (entry) {
+            manifest[sitePath] = entry
+        }
+    }
+    await mkdir(join(process.cwd(), 'src/generated'), { recursive: true })
+    await writeFile(META_MANIFEST_PATH, `${JSON.stringify(manifest, null, 2)}\n`)
+    console.log(
+        `Wrote ${Object.keys(manifest).length} entries to ${relative(process.cwd(), META_MANIFEST_PATH)}`
+    )
+}
+
+async function readPerSourceMeta(
+    sitePath: string
+): Promise<ManifestEntry | null> {
+    const metaPath = join(
+        optimizedOutputFsDirectory(sitePath, PUBLIC_DIR),
+        'meta.json'
+    )
+    if (!(await fileExists(metaPath))) {
+        return null
+    }
+    try {
+        const parsed = JSON.parse(await readFile(metaPath, 'utf8')) as MetaFile
+        if (
+            typeof parsed.width === 'number' &&
+            typeof parsed.height === 'number'
+        ) {
+            return { width: parsed.width, height: parsed.height }
+        }
+    } catch {
+        return null
+    }
+    return null
+}

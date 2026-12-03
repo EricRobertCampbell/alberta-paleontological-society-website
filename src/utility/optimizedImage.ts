@@ -1,4 +1,5 @@
 import { normalize, relative, resolve, sep } from 'path'
+import optimizedImageMeta from '../generated/optimizedImageMeta.json'
 import {
     OPTIMIZED_ROOT,
     buildProgressiveImageHtml,
@@ -148,6 +149,36 @@ export function canRetryDisplayWithSmallerLongEdge(
     minLongEdge = 640
 ): boolean {
     return kind === 'photo' && longEdge >= minLongEdge
+}
+
+export type OptimizedImageMetaEntry = {
+    width: number
+    height: number
+}
+
+/**
+ * Looks up build-generated display dimensions without touching the filesystem.
+ * Runtime `fs` checks under `public/` pull the whole tree into the Netlify SSR
+ * function bundle.
+ */
+export function lookupOptimizedImageMeta(
+    sitePath: string
+): OptimizedImageMetaEntry | undefined {
+    const key = normalizeSiteImagePath(sitePath)
+    if (!key) {
+        return undefined
+    }
+    const entry = (
+        optimizedImageMeta as Record<string, OptimizedImageMetaEntry>
+    )[key]
+    if (
+        !entry ||
+        typeof entry.width !== 'number' ||
+        typeof entry.height !== 'number'
+    ) {
+        return undefined
+    }
+    return entry
 }
 
 /**

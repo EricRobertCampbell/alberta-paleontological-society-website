@@ -2,13 +2,12 @@
 /**
  * Blurred LQIP stand-in that upgrades to a WebP/JPEG display derivative.
  * Derivatives come from `npm run generate-optimized-images` under /_opt/.
+ * Dimensions come from the generated meta JSON (no runtime fs under public/).
  */
-import { existsSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
 import {
 	getOptimizedDerivativeUrls,
+	lookupOptimizedImageMeta,
 	normalizeSiteImagePath,
-	resolvePublicFilePath,
 } from '../utility/optimizedImage'
 
 interface Props {
@@ -38,82 +37,41 @@ if (!sitePath) {
 }
 
 const urls = getOptimizedDerivativeUrls(sitePath)
-const publicRoot = join(process.cwd(), 'public')
-const metaFs = resolvePublicFilePath(urls.metaSrc, publicRoot)
-
-let width: number | undefined
-let height: number | undefined
-if (metaFs && existsSync(metaFs)) {
-	try {
-		const meta = JSON.parse(readFileSync(metaFs, 'utf8')) as {
-			width?: number
-			height?: number
-		}
-		width = meta.width
-		height = meta.height
-	} catch {
-		// meta optional at first paint in odd local states
-	}
-}
+const meta = lookupOptimizedImageMeta(sitePath)
+const width = meta?.width
+const height = meta?.height
 
 const resolvedLoading = priority ? 'eager' : loading ?? 'lazy'
 const resolvedFetch =
 	fetchpriority ?? (priority ? 'high' : undefined)
-
-const blurFs = resolvePublicFilePath(urls.blurSrc, publicRoot)
-const webpFs = resolvePublicFilePath(urls.webpSrc, publicRoot)
-const jpegFs = resolvePublicFilePath(urls.jpegSrc, publicRoot)
-const derivativesReady =
-	!!blurFs &&
-	!!webpFs &&
-	!!jpegFs &&
-	existsSync(blurFs) &&
-	existsSync(webpFs) &&
-	existsSync(jpegFs)
 ---
 
-{
-	derivativesReady ? (
-		<span class:list={['progressive-image', className]} id={id}>
-			<img
-				class="progressive-image__blur"
-				src={urls.blurSrc}
-				alt=""
-				aria-hidden="true"
-				width={width}
-				height={height}
-				decoding="async"
-			/>
-			<picture>
-				<source type="image/webp" srcset={urls.webpSrc} />
-				<source type="image/jpeg" srcset={urls.jpegSrc} />
-				<img
-					class="progressive-image__full"
-					src={urls.jpegSrc}
-					alt={alt}
-					width={width}
-					height={height}
-					loading={resolvedLoading}
-					decoding="async"
-					fetchpriority={resolvedFetch}
-					data-progressive-full="true"
-				/>
-			</picture>
-		</span>
-	) : (
+<span class:list={['progressive-image', className]} id={id}>
+	<img
+		class="progressive-image__blur"
+		src={urls.blurSrc}
+		alt=""
+		aria-hidden="true"
+		width={width}
+		height={height}
+		decoding="async"
+	/>
+	<picture>
+		<source type="image/webp" srcset={urls.webpSrc} />
+		<source type="image/jpeg" srcset={urls.jpegSrc} />
 		<img
-			class={className}
-			id={id}
-			src={sitePath}
+			class="progressive-image__full"
+			src={urls.jpegSrc}
 			alt={alt}
 			width={width}
 			height={height}
 			loading={resolvedLoading}
 			decoding="async"
 			fetchpriority={resolvedFetch}
+			data-progressive-full="true"
 		/>
-	)
-}
+	</picture>
+</span>
 
 <style>
 	.progressive-image {

@@ -1,0 +1,1234 @@
+{
+  "/acrobat.gif": {
+    "width": 88,
+    "height": 31
+  },
+  "/announcement-media/APSShirt2-low.png": {
+    "width": 500,
+    "height": 403
+  },
+  "/announcement-media/APSShirt2-medium.png": {
+    "width": 1600,
+    "height": 1291
+  },
+  "/announcement-media/APSShirt2-shirt-cropped.jpg": {
+    "width": 1600,
+    "height": 1552
+  },
+  "/announcement-media/APSShirt2.png": {
+    "width": 1600,
+    "height": 1291
+  },
+  "/announcement-media/JurassicParkPoster.jpg": {
+    "width": 790,
+    "height": 1024
+  },
+  "/announcement-media/LizardJaw3ByAtharvaRoy-resized.png": {
+    "width": 1373,
+    "height": 1540
+  },
+  "/announcement-media/LizardJaw3ByAtharvaRoy.jpg": {
+    "width": 1200,
+    "height": 1600
+  },
+  "/announcement-media/MikeClarkeMemorialScholarshipFund.jpg": {
+    "width": 850,
+    "height": 1400
+  },
+  "/announcement-media/dinoShowAnnouncement.png": {
+    "width": 1236,
+    "height": 1600
+  },
+  "/announcement-media/jobPostingDinosaurProvincialPark.png": {
+    "width": 1067,
+    "height": 800
+  },
+  "/announcement-media/mollieBlackPoster.png": {
+    "width": 1200,
+    "height": 1600
+  },
+  "/announcement-media/philipJCurrie.jpg": {
+    "width": 1600,
+    "height": 1067
+  },
+  "/assets/University_of_Alberta_sign.jpg": {
+    "width": 1600,
+    "height": 1047
+  },
+  "/assets/trip2021-1tyndallbig.jpg": {
+    "width": 757,
+    "height": 733
+  },
+  "/assets/warner_1.jpg": {
+    "width": 1360,
+    "height": 1020
+  },
+  "/assets/warner_1_low.jpg": {
+    "width": 1360,
+    "height": 1020
+  },
+  "/events/20231105_fossilSorting.jpg": {
+    "width": 1600,
+    "height": 1200
+  },
+  "/events/2025/external/CPC_2025_SaveTheDate.png": {
+    "width": 1276,
+    "height": 856
+  },
+  "/events/2025/external/PJCDM2.png": {
+    "width": 1600,
+    "height": 900
+  },
+  "/events/2025/external/airdrie-rock-fossil-show.png": {
+    "width": 1600,
+    "height": 1037
+  },
+  "/events/2025/external/barneys-scared.jpg": {
+    "width": 720,
+    "height": 828
+  },
+  "/events/2025/external/devilsCouleeEvening.jpg": {
+    "width": 940,
+    "height": 788
+  },
+  "/events/2025/external/devilsCouleeNightAtMuseum.jpg": {
+    "width": 1280,
+    "height": 1600
+  },
+  "/events/2025/external/esfs.png": {
+    "width": 1264,
+    "height": 1600
+  },
+  "/events/2025/external/gacpd/callForPosters.png": {
+    "width": 794,
+    "height": 760
+  },
+  "/events/2025/external/ice-age-alberta-2025_full_720.png": {
+    "width": 720,
+    "height": 960
+  },
+  "/events/2025/external/palaeopalooza.jpg": {
+    "width": 1545,
+    "height": 1545
+  },
+  "/events/2025/external/pjcdm-documentary.jpg": {
+    "width": 1281,
+    "height": 1281
+  },
+  "/events/2025/external/pjcdm-noon-years-eve.jpg": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/events/2025/external/pjcdm-paintnight.jpg": {
+    "width": 1080,
+    "height": 1080
+  },
+  "/events/2025/external/ram-dinoDentist.jpg": {
+    "width": 360,
+    "height": 480
+  },
+  "/events/2025/external/ram-iceAgeFossils.jpg": {
+    "width": 480,
+    "height": 320
+  },
+  "/events/2025/external/ram-iceAgeHorses.jpg": {
+    "width": 320,
+    "height": 480
+  },
+  "/events/2025/external/rtmpalbertosaurushike.jpg": {
+    "width": 1600,
+    "height": 800
+  },
+  "/events/2025/external/rtmpsilentdisco.png": {
+    "width": 1600,
+    "height": 800
+  },
+  "/events/2025/external/telusspark-earthscienceweekend.jpg": {
+    "width": 1104,
+    "height": 1600
+  },
+  "/events/2025/external/uofaps-caldwell.jpg": {
+    "width": 1240,
+    "height": 1600
+  },
+  "/events/2025/external/uofaps-gamenight.jpg": {
+    "width": 1240,
+    "height": 1600
+  },
+  "/events/2025/external/uofaps-halloween.jpg": {
+    "width": 1240,
+    "height": 1600
+  },
+  "/events/2025/external/uofaps-speaker-series-snakes.jpg": {
+    "width": 1240,
+    "height": 1600
+  },
+  "/events/2025/external/usask-paint-night.jpg": {
+    "width": 595,
+    "height": 594
+  },
+  "/events/2025/external/usask-pumpkin-carving.jpg": {
+    "width": 720,
+    "height": 960
+  },
+  "/events/2025/fishSkull.jpeg": {
+    "width": 1342,
+    "height": 1336
+  },
+  "/events/2025burgessShaleAnnouncements/telusSpark.png": {
+    "width": 794,
+    "height": 794
+  },
+  "/events/2025burgessShaleAnnouncements/walcott.png": {
+    "width": 794,
+    "height": 794
+  },
+  "/events/2026/JessicaTheodorCheckingFossilThatVaclavFound.jpg": {
+    "width": 1600,
+    "height": 901
+  },
+  "/events/2026/RodentIncisorPhoto.jpg": {
+    "width": 1591,
+    "height": 1600
+  },
+  "/events/2026/christiana-garros-morrin-quarry.jpg": {
+    "width": 930,
+    "height": 982
+  },
+  "/events/2026/external/airdrie-rock-fossil-show.png": {
+    "width": 1200,
+    "height": 1600
+  },
+  "/events/2026/external/apega-rock-fossil.png": {
+    "width": 200,
+    "height": 200
+  },
+  "/events/2026/external/boneandbrewsplesiosaurs.jpg": {
+    "width": 730,
+    "height": 400
+  },
+  "/events/2026/external/calgary-rock-gem.jpg": {
+    "width": 1080,
+    "height": 905
+  },
+  "/events/2026/external/currie-feb-magnets.jpg": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/events/2026/external/dcdm_museum_days.jpg": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/events/2026/external/frankslectures-pjc-sept.jpg": {
+    "width": 800,
+    "height": 1000
+  },
+  "/events/2026/external/frankslectures-pjc.jpg": {
+    "width": 800,
+    "height": 1000
+  },
+  "/events/2026/external/geoscience-open-house.jpg": {
+    "width": 1080,
+    "height": 1440
+  },
+  "/events/2026/external/inglewood-ammonites.jpg": {
+    "width": 1080,
+    "height": 1350
+  },
+  "/events/2026/external/pjcdm-april-fossil-identification.jpg": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/events/2026/external/pjcdm-dinovember-baytex.jpg": {
+    "width": 1500,
+    "height": 1500
+  },
+  "/events/2026/external/pjcdm-dinovember-eastlink.jpg": {
+    "width": 1500,
+    "height": 1500
+  },
+  "/events/2026/external/pjcdm-dinovember-grande-cache.jpg": {
+    "width": 1080,
+    "height": 1350
+  },
+  "/events/2026/external/pjcdm-dinovember-grande-prairie-mall.jpg": {
+    "width": 1500,
+    "height": 1500
+  },
+  "/events/2026/external/pjcdm-dinovember-grande-prairie.jpg": {
+    "width": 1500,
+    "height": 1500
+  },
+  "/events/2026/external/pjcdm-dinovember-valleyview.jpg": {
+    "width": 1500,
+    "height": 1500
+  },
+  "/events/2026/external/pjcdm-mystery-dinosaur.jpg": {
+    "width": 1600,
+    "height": 837
+  },
+  "/events/2026/external/pjcdm-night-at-museum-halloween.jpg": {
+    "width": 1080,
+    "height": 1350
+  },
+  "/events/2026/external/pjcdm-night-at-museum.jpg": {
+    "width": 1080,
+    "height": 1350
+  },
+  "/events/2026/external/pjcdm-noon-years-eve.png": {
+    "width": 768,
+    "height": 768
+  },
+  "/events/2026/external/pjcdm-paint-night-april.jpg": {
+    "width": 1080,
+    "height": 1080
+  },
+  "/events/2026/external/pjcdm-palaeopalooza.png": {
+    "width": 1080,
+    "height": 1080
+  },
+  "/events/2026/external/pjcdm-prehistoric-thanksgiving.jpg": {
+    "width": 1080,
+    "height": 1350
+  },
+  "/events/2026/external/pjcdm-santa-saurus.png": {
+    "width": 1500,
+    "height": 1500
+  },
+  "/events/2026/external/ram-ice-age-palaeo.jpg": {
+    "width": 1080,
+    "height": 1350
+  },
+  "/events/2026/external/rock-fossil-campus-tour.jpg": {
+    "width": 1242,
+    "height": 1600
+  },
+  "/events/2026/external/rtmp-first-steps.jpg": {
+    "width": 1600,
+    "height": 900
+  },
+  "/events/2026/external/rtmp-scariest-specimens.jpg": {
+    "width": 640,
+    "height": 480
+  },
+  "/events/2026/external/seven-wonders-of-science.jpg": {
+    "width": 1080,
+    "height": 1080
+  },
+  "/events/2026/external/spark-tale-of-canadian-t-rexes.png": {
+    "width": 600,
+    "height": 450
+  },
+  "/events/2026/external/telusspark-burgess-shale.jpg": {
+    "width": 1200,
+    "height": 648
+  },
+  "/events/2026/external/telusspark-earth-science-weekend.jpg": {
+    "width": 1200,
+    "height": 630
+  },
+  "/events/2026/external/trdm-art-days.jpg": {
+    "width": 1280,
+    "height": 1600
+  },
+  "/events/2026/external/trm-dino-trivia.jpg": {
+    "width": 1600,
+    "height": 1341
+  },
+  "/events/2026/external/trm-dinosaurart.jpg": {
+    "width": 1079,
+    "height": 905
+  },
+  "/events/2026/external/trm-drop-in-challenge.jpg": {
+    "width": 1600,
+    "height": 1341
+  },
+  "/events/2026/external/trm-living-dinos-camp.jpg": {
+    "width": 1600,
+    "height": 1341
+  },
+  "/events/2026/external/trm-may-pd-camp.jpg": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/events/2026/external/trm-spring-break.jpg": {
+    "width": 1080,
+    "height": 1080
+  },
+  "/events/2026/external/trm-trivia-saurus.jpg": {
+    "width": 1600,
+    "height": 1341
+  },
+  "/events/2026/external/uofaps-art-night.jpg": {
+    "width": 640,
+    "height": 791
+  },
+  "/events/2026/external/uofaps-bake-sale.jpg": {
+    "width": 1088,
+    "height": 1344
+  },
+  "/events/2026/external/uofaps-grad-panel-night.jpg": {
+    "width": 1088,
+    "height": 1344
+  },
+  "/events/2026/external/uofaps-halloween-party.jpg": {
+    "width": 1088,
+    "height": 1344
+  },
+  "/events/2026/external/uofaps-researchsymposium.jpg": {
+    "width": 1240,
+    "height": 1600
+  },
+  "/events/2026/external/uofaps-speaker-series-fossils-rocks.jpg": {
+    "width": 1088,
+    "height": 1344
+  },
+  "/events/2026/external/uofapsspeaker-march-bamforth.jpg": {
+    "width": 1237,
+    "height": 1600
+  },
+  "/events/2026/external/usask-november-2026-club-dates.jpg": {
+    "width": 1088,
+    "height": 1344
+  },
+  "/events/2026/external/usask-paint-night.jpg": {
+    "width": 1440,
+    "height": 1440
+  },
+  "/events/2026/external/usask-pbio-march-2026.jpg": {
+    "width": 712,
+    "height": 712
+  },
+  "/events/2026/external/usask-pumpkin-carving.jpg": {
+    "width": 1201,
+    "height": 1600
+  },
+  "/events/2026/tako-koning-driftwood/eosalmo-driftwoodensis.jpg": {
+    "width": 781,
+    "height": 511
+  },
+  "/events/2026/tako-koning-driftwood/metasequoia.jpg": {
+    "width": 799,
+    "height": 637
+  },
+  "/events/2026/tako-koning.jpg": {
+    "width": 696,
+    "height": 654
+  },
+  "/events/2027/christina-barron-ortiz-horse-tooth.jpg": {
+    "width": 1280,
+    "height": 720
+  },
+  "/events/2027/don-brinkman.jpg": {
+    "width": 295,
+    "height": 300
+  },
+  "/events/2027/external/bcpa-symposium-2027.jpg": {
+    "width": 1408,
+    "height": 1264
+  },
+  "/events/2027/external/cppc-2027.jpg": {
+    "width": 1242,
+    "height": 1530
+  },
+  "/events/2027/external/dinotour-2027-pipestone-creek.jpg": {
+    "width": 500,
+    "height": 376
+  },
+  "/events/2027/ilaria-paparella-marine-reptile.jpg": {
+    "width": 730,
+    "height": 400
+  },
+  "/events/2028/external/palynology_save_the_date.jpg": {
+    "width": 795,
+    "height": 535
+  },
+  "/events/LizardJaw3ByAtharvaRoy-cropped-resized.png": {
+    "width": 344,
+    "height": 381
+  },
+  "/events/LizardJaw3ByAtharvaRoy-resized.png": {
+    "width": 687,
+    "height": 761
+  },
+  "/events/champsosaurJaw.jpg": {
+    "width": 1600,
+    "height": 834
+  },
+  "/events/january2025-announcement.png": {
+    "width": 1200,
+    "height": 1600
+  },
+  "/events/paleo2024/auditorium.png": {
+    "width": 1600,
+    "height": 1200
+  },
+  "/fieldTripPictures/2021-1/tyndallBig.jpg": {
+    "width": 757,
+    "height": 733
+  },
+  "/fieldTripPictures/2021-1/tyndallSmall.jpg": {
+    "width": 239,
+    "height": 232
+  },
+  "/fieldTripPictures/2021-2/manyberriesLarge.jpg": {
+    "width": 778,
+    "height": 583
+  },
+  "/fieldTripPictures/2021-2/manyberriesSmall.jpg": {
+    "width": 233,
+    "height": 175
+  },
+  "/fieldTripPictures/2021-3/dryIslandLarge.jpg": {
+    "width": 778,
+    "height": 583
+  },
+  "/fieldTripPictures/2021-3/dryIslandSmall.jpg": {
+    "width": 233,
+    "height": 175
+  },
+  "/fieldTripPictures/2021-4/stanleyLarge.jpg": {
+    "width": 772,
+    "height": 513
+  },
+  "/fieldTripPictures/2021-4/stanleySmall.jpg": {
+    "width": 257,
+    "height": 171
+  },
+  "/fieldTrips/2025/dinosaurTrackwaysAndBonebed-small.png": {
+    "width": 1000,
+    "height": 1000
+  },
+  "/fieldTrips/2025/eocenePlantsAndInsects-small.png": {
+    "width": 1080,
+    "height": 1080
+  },
+  "/fieldTrips/2025/grasshopperGlacier-small.png": {
+    "width": 1080,
+    "height": 1080
+  },
+  "/fieldTrips/2025/kPgBoundary-small.png": {
+    "width": 1080,
+    "height": 1080
+  },
+  "/fieldTrips/2025/sleepIn-confirmed-small.png": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/fieldTrips/2025/sleepIn-small.png": {
+    "width": 1080,
+    "height": 1080
+  },
+  "/fieldTrips/2025/tyndallStone-small.png": {
+    "width": 1080,
+    "height": 1080
+  },
+  "/fieldTrips/2026/1-ramTour.png": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/fieldTrips/2026/3-knudsensFarm.png": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/fieldTrips/2026/4-canyonCreek.png": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/fieldTrips/2026/5-tyndallStone.png": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/fieldTrips/2026/6-pipestoneCreek.png": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/fieldTrips/2026/7-tumblerRidge.png": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/fieldTrips/2026/8-canyonCreek-2.png": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/fieldTrips/2026/rtmpsleepin-deadlineAnnouncement-small.png": {
+    "width": 1024,
+    "height": 1024
+  },
+  "/fossil-sorting-images/2025-11-02-0FA567A9-33F1-4667-81C8-CE30C79745D2_1_105_c.jpeg": {
+    "width": 653,
+    "height": 679
+  },
+  "/fossil-sorting-images/2025-11-02-137961F4-F5EC-4977-B98D-DD444D1FECA7_1_105_c.jpeg": {
+    "width": 691,
+    "height": 694
+  },
+  "/fossil-sorting-images/2025-11-02-13E7FC7C-4CB6-4A66-9EB8-38075C68081E_1_105_c.jpeg": {
+    "width": 699,
+    "height": 713
+  },
+  "/fossil-sorting-images/2025-11-02-1D8F56ED-44AB-4494-A3EC-DEF6E8CFC4AB_1_105_c.jpeg": {
+    "width": 630,
+    "height": 693
+  },
+  "/fossil-sorting-images/2025-11-02-24BCECCE-3030-4DFC-AA05-13B518814FE9_4_5005_c.jpeg": {
+    "width": 288,
+    "height": 293
+  },
+  "/fossil-sorting-images/2025-11-02-2BB3439B-993D-4A72-BFBB-7F24EC5F62FB_1_105_c.jpeg": {
+    "width": 663,
+    "height": 692
+  },
+  "/fossil-sorting-images/2025-11-02-389235AC-1145-4367-93D4-94B521C8EFA3_1_105_c.jpeg": {
+    "width": 656,
+    "height": 651
+  },
+  "/fossil-sorting-images/2025-11-02-460ADCA9-557A-4019-BBE4-20E47E4BF820_4_5005_c.jpeg": {
+    "width": 293,
+    "height": 294
+  },
+  "/fossil-sorting-images/2025-11-02-4E1793EA-3C02-4FDF-A01C-DC4345A6C5B8_1_105_c.jpeg": {
+    "width": 664,
+    "height": 711
+  },
+  "/fossil-sorting-images/2025-11-02-50C0AEC9-01F2-4E35-9C5E-8A6A50AC647B_4_5005_c.jpeg": {
+    "width": 301,
+    "height": 308
+  },
+  "/fossil-sorting-images/2025-11-02-5366C374-7496-4960-B2E9-FCFB966D9F81_1_105_c.jpeg": {
+    "width": 686,
+    "height": 690
+  },
+  "/fossil-sorting-images/2025-11-02-62B2CA4A-6DDA-4601-BE1F-4FF02F6B1AEC_1_105_c.jpeg": {
+    "width": 685,
+    "height": 683
+  },
+  "/fossil-sorting-images/2025-11-02-75C600B9-522F-41FF-8E43-72C563AFE2E3_1_105_c.jpeg": {
+    "width": 687,
+    "height": 692
+  },
+  "/fossil-sorting-images/2025-11-02-78A1F103-2031-4462-89B8-E6AB9C77E3A1_1_105_c.jpeg": {
+    "width": 677,
+    "height": 663
+  },
+  "/fossil-sorting-images/2025-11-02-8BDAC972-4E6B-448D-8655-1156AF5534FE_4_5005_c.jpeg": {
+    "width": 298,
+    "height": 295
+  },
+  "/fossil-sorting-images/2025-11-02-92A3673A-F78F-4E99-854D-7E668D1ACCCC_1_105_c.jpeg": {
+    "width": 706,
+    "height": 707
+  },
+  "/fossil-sorting-images/2025-11-02-98B7AE0C-D22B-4D2A-93EB-D12260AD0426_1_105_c.jpeg": {
+    "width": 714,
+    "height": 707
+  },
+  "/fossil-sorting-images/2025-11-02-9F96EB90-26EB-480C-A578-FC280845A640_1_105_c.jpeg": {
+    "width": 677,
+    "height": 678
+  },
+  "/fossil-sorting-images/2025-11-02-A055BC12-76AB-4408-A355-3AB2AC36CBC3_4_5005_c.jpeg": {
+    "width": 296,
+    "height": 298
+  },
+  "/fossil-sorting-images/2025-11-02-B0899F34-C487-4A4C-BBC7-545E6F697BCB_1_105_c.jpeg": {
+    "width": 704,
+    "height": 644
+  },
+  "/fossil-sorting-images/2025-11-02-BA1598BC-8CBA-485E-940C-A3B367F01E77_1_105_c.jpeg": {
+    "width": 691,
+    "height": 696
+  },
+  "/fossil-sorting-images/2025-11-02-BEA83619-A598-4B0E-A496-8DAACF8261F0_4_5005_c.jpeg": {
+    "width": 277,
+    "height": 294
+  },
+  "/fossil-sorting-images/2025-11-02-C3DD543F-C2C2-4E79-ABE5-1C984E66E771_1_105_c.jpeg": {
+    "width": 708,
+    "height": 686
+  },
+  "/fossil-sorting-images/2025-11-02-C3F26A16-6873-4DBA-9A3E-6A10C005E6AB_1_105_c.jpeg": {
+    "width": 693,
+    "height": 695
+  },
+  "/fossil-sorting-images/2025-11-02-CB804BFB-FED4-4BCA-A0C0-F5EE4D1C9B39_1_105_c.jpeg": {
+    "width": 693,
+    "height": 697
+  },
+  "/fossil-sorting-images/2025-11-02-D100609B-3E9C-4C8B-A9D9-FDFC231EC45F_1_105_c.jpeg": {
+    "width": 608,
+    "height": 704
+  },
+  "/fossil-sorting-images/2025-11-02-D12E7102-9C47-48D4-B95C-B5A2E51BC863_1_105_c.jpeg": {
+    "width": 662,
+    "height": 667
+  },
+  "/fossil-sorting-images/2025-11-02-D4167A70-8998-4A9E-9FC4-02D5684EC3C7_1_105_c.jpeg": {
+    "width": 706,
+    "height": 715
+  },
+  "/fossil-sorting-images/2025-11-02-D4DA2933-7CEF-4828-B14E-C25E5B288E7F_1_105_c.jpeg": {
+    "width": 699,
+    "height": 708
+  },
+  "/fossil-sorting-images/2025-11-02-DFF9529E-2CA9-4A60-8FF1-09FD5C299128_1_105_c.jpeg": {
+    "width": 673,
+    "height": 699
+  },
+  "/fossil-sorting-images/2025-11-02-F3742FA3-F407-42FE-87D1-FD2EFB236872_1_105_c.jpeg": {
+    "width": 666,
+    "height": 698
+  },
+  "/fossil-sorting-images/2025-11-02-F389D00A-67A5-4DDA-B288-CD0D25E523F5_4_5005_c.jpeg": {
+    "width": 298,
+    "height": 303
+  },
+  "/fossil-sorting-images/2025-11-02-FA589ED5-53CA-4C79-B754-E91987D84584_1_105_c.jpeg": {
+    "width": 664,
+    "height": 680
+  },
+  "/fossil-sorting-images/2025-11-23-eric/2176C691-E28D-46D0-82AD-1307A658C851_1_105_c-amphibianVertabra-jolindaBotha.jpeg": {
+    "width": 688,
+    "height": 690
+  },
+  "/fossil-sorting-images/2025-11-23-eric/287DB3A2-83C6-43FD-9166-236BE9B7551C_1_105_c-multituberculateMolar-ericCampbell.jpeg": {
+    "width": 683,
+    "height": 694
+  },
+  "/fossil-sorting-images/2025-11-23-eric/350401E7-2844-4DE3-8AD3-A5FA0C8F3FBE_1_105_c-marsupialMolar-vaclavMarsovsky.jpeg": {
+    "width": 694,
+    "height": 699
+  },
+  "/fossil-sorting-images/2025-11-23-eric/442F488B-C147-44BB-8AD3-CC79A2B50AA3_1_105_c-rodentMolar-vaclavMarsovsky.jpeg": {
+    "width": 696,
+    "height": 702
+  },
+  "/fossil-sorting-images/2025-11-23-eric/7525A3F0-0102-4D3A-9365-BB24C1FB245B_1_105_c-amphibianVertabra-jolindaBotha.jpeg": {
+    "width": 676,
+    "height": 687
+  },
+  "/fossil-sorting-images/2025-11-23-eric/830969E7-4BDB-49F6-A419-8B8AB1F2094F_1_105_c-rodentMolar-ericCampbell.jpeg": {
+    "width": 686,
+    "height": 696
+  },
+  "/fossil-sorting-images/2025-11-23-eric/94F904F3-E00E-43F7-A919-08AA9B74D6EF_1_105_c-rodentMolar-vaclavMarsovsky.jpeg": {
+    "width": 659,
+    "height": 661
+  },
+  "/fossil-sorting-images/2025-11-23-eric/A2776814-C26D-4A0F-AD06-037C3771D67E_1_105_c-fishBarbSpine-vaclavMarsovsky.jpeg": {
+    "width": 662,
+    "height": 667
+  },
+  "/fossil-sorting-images/2025-11-23-eric/A3938DDC-2B0C-4179-96B8-56C72A41C38F_1_105_c-rodentMolar-vaclavMarsovsky.jpeg": {
+    "width": 665,
+    "height": 698
+  },
+  "/fossil-sorting-images/2025-11-23-eric/A96225B0-B0C5-4B13-BE83-19E77BDD8463_1_105_c-fishFinSpine-ericCampbell.jpeg": {
+    "width": 698,
+    "height": 699
+  },
+  "/fossil-sorting-images/2025-11-23-eric/C86ECE2E-532C-4CF4-83FA-CA5194C32EE0_1_105_c-ectypodusMultituberculateUpperMolar-ericCampbell.jpeg": {
+    "width": 696,
+    "height": 696
+  },
+  "/fossil-sorting-images/2025-11-23-eric/CADE6370-D392-452C-AF4B-FEEE05BFB884_1_105_c-ungualPhalanx-vaclavMarsovsky.jpeg": {
+    "width": 615,
+    "height": 707
+  },
+  "/fossil-sorting-images/2025-11-23-eric/F61A7E29-4A16-4185-876F-27582870589D_1_105_c-condylarthMolar-ericCampbell.jpeg": {
+    "width": 690,
+    "height": 697
+  },
+  "/fossil-sorting-images/2025-11-23-gerhard/P1160826.JPG": {
+    "width": 1600,
+    "height": 1067
+  },
+  "/fossil-sorting-images/2025-11-23-gerhard/P1170051.JPG": {
+    "width": 1600,
+    "height": 1139
+  },
+  "/fossil-sorting-images/2025-11-23-gerhard/P1170052_Fish_Palatine_Tooth_Plate.JPG": {
+    "width": 1600,
+    "height": 1067
+  },
+  "/fossil-sorting-images/2025-11-23-gerhard/P1210450_Ray_Tooth.JPG": {
+    "width": 1600,
+    "height": 1067
+  },
+  "/fossil-sorting-images/2025-11-23-gerhard/P1210454.JPG": {
+    "width": 1600,
+    "height": 1067
+  },
+  "/fossil-sorting-images/2025-11-23-gerhard/P1210571.JPG": {
+    "width": 1600,
+    "height": 1134
+  },
+  "/fossil-sorting-images/2025-11-23-gerhard/P1210576_1.jpg": {
+    "width": 1600,
+    "height": 1048
+  },
+  "/fossil-sorting-images/2025-11-23-gerhard/P1210577_1.jpg": {
+    "width": 1600,
+    "height": 1095
+  },
+  "/fossil-sorting-images/2025-11-23-matthew/20251123_151351 mammalMolar.jpg": {
+    "width": 946,
+    "height": 814
+  },
+  "/fossil-sorting-images/2025-11-23-matthew/20251123_151351-lizardJawFragment.jpg": {
+    "width": 1086,
+    "height": 981
+  },
+  "/fossil-sorting-images/2025-11-23-matthew/20251123_151351-rodentIncisor.jpg": {
+    "width": 1363,
+    "height": 1157
+  },
+  "/fossilfriday/2025-08-01-edmontosaurus/hadrosaurCaudal.png": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/fossilfriday/2025-08-08-tyndallStoneNautiloid/2025-08-08.png": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/fossilfriday/2025-08-29-cotylocaraWhale/D9C05927-66EB-467C-8BED-7FB329DEE107_1_102_o.jpeg": {
+    "width": 1600,
+    "height": 1200
+  },
+  "/fossilfriday/2025-09-05-tyndallStoneRugoseCoral/2396D9E3-F690-4F15-9062-A551F799904E_1_105_c.jpeg": {
+    "width": 1024,
+    "height": 768
+  },
+  "/fossilfriday/2025-09-12-ammonite/A029E7AA-0826-45FB-8D4B-2F5A63735AFD_1_102_o.jpeg": {
+    "width": 1600,
+    "height": 1200
+  },
+  "/fossilfriday/2025-09-25-pachyrhinosaurus/pachyrhinosaurus.png": {
+    "width": 1240,
+    "height": 1240
+  },
+  "/fossilfriday/2025-10-03-mastodon/mastodon.png": {
+    "width": 1600,
+    "height": 1068
+  },
+  "/fossilfriday/2025-10-10-hadrosaurChunk/4DD0B57B-16BB-4778-8347-25D502287A61_1_102_o.jpeg": {
+    "width": 1600,
+    "height": 1200
+  },
+  "/fossilfriday/2025-10-17-corythosaurusSkull/drawing.png": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/fossilfriday/2025-10-24-rodentCalcaneum/drawing.png": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/fossilfriday/2025-10-31-nanotyrannus/2206DAA6-D4D0-4232-B759-6335449D3DE5_1_105_c.jpeg": {
+    "width": 1024,
+    "height": 768
+  },
+  "/fossilfriday/2025-10-31-nanotyrannus/60221E17-4117-4B1C-B918-865224069E53_1_105_c.jpeg": {
+    "width": 1024,
+    "height": 768
+  },
+  "/fossilfriday/2025-11-14-gorgosaurus/5F7BE96E-5EE9-43DD-9136-AB1042D80FC4_1_105_c.jpeg": {
+    "width": 1024,
+    "height": 768
+  },
+  "/fossilfriday/2025-11-14-gorgosaurus/C00EBEA1-2DC2-4115-9255-6CABFBAB84D0_1_105_c.jpeg": {
+    "width": 1024,
+    "height": 768
+  },
+  "/fossilfriday/2025-11-21-paskapooBivalve/2AF3A9BE-1F94-4F4E-8ABD-46BB701462AC_1_102_o.jpeg": {
+    "width": 1600,
+    "height": 1068
+  },
+  "/fossilfriday/2025-11-28-huxleyTRex/49d609fce760e454.jpeg": {
+    "width": 1600,
+    "height": 1068
+  },
+  "/fossilfriday/2025-11-28-huxleyTRex/c81c476192be0882.jpeg": {
+    "width": 1600,
+    "height": 1068
+  },
+  "/fossilfriday/2025-12-05-compositaBrachiopod/Beekite.jpg": {
+    "width": 1154,
+    "height": 1154
+  },
+  "/fossilfriday/2025-12-05-compositaBrachiopod/composita.jpeg": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/fossilfriday/2025-12-05-compositaBrachiopod/compositaWithKnife.jpeg": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/fossilfriday/2025-12-12-birdTrackGrandeCache/06DF8A01-0D99-408C-88A7-BAD10A7A5CFB_4_5005_c.jpeg": {
+    "width": 323,
+    "height": 294
+  },
+  "/fossilfriday/2025-12-19-dicotLeaf/22D9F1D2-FBBF-49C9-A551-C89724809FAB_1_105_c.jpeg": {
+    "width": 767,
+    "height": 767
+  },
+  "/fossilfriday/2026-03-13-coprolites/aps-1990-04-coprolites.png": {
+    "width": 1600,
+    "height": 1064
+  },
+  "/fossilfriday/2026-03-20-ammonite-in-ironstone/aps-1984-03.png": {
+    "width": 1600,
+    "height": 1064
+  },
+  "/fossilfriday/2026-03-27-acanthodian/1-DSC01741.jpeg": {
+    "width": 1600,
+    "height": 1585
+  },
+  "/fossilfriday/2026-03-27-acanthodian/2-IMG_8519.jpeg": {
+    "width": 1084,
+    "height": 1156
+  },
+  "/fossilfriday/2026-03-27-acanthodian/3-IMG_8509.jpeg": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/fossilfriday/2026-03-27-acanthodian/4-IMG_8607.jpeg": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/fossilfriday/2026-04-03-ankylosaurScute/IMG_9204.jpeg": {
+    "width": 1600,
+    "height": 1200
+  },
+  "/fossilfriday/2026-04-10-gar-scales/aps2006.050.garscales.png": {
+    "width": 1600,
+    "height": 1064
+  },
+  "/fossilfriday/2026-04-17-trilobite/trilobite.png": {
+    "width": 1600,
+    "height": 1064
+  },
+  "/fossilfriday/2026-04-25-crocodileCentrum/crocodileCentrum.png": {
+    "width": 1600,
+    "height": 1064
+  },
+  "/fossilfriday/2026-05-01-saurornitholestesTooth/saurornitholestesTooth.png": {
+    "width": 1600,
+    "height": 1064
+  },
+  "/fossilfriday/2026-05-08-crayfishCast/crayfishcast.1990.011.png": {
+    "width": 1600,
+    "height": 1064
+  },
+  "/fossilfriday/2026-05-15-sharkTooth/sharkTooth.png": {
+    "width": 1600,
+    "height": 1064
+  },
+  "/fossilfriday/2026-05-22-seaStar/seaStar-arrow.png": {
+    "width": 1600,
+    "height": 1066
+  },
+  "/fossilfriday/2026-05-22-seaStar/seaStar-original.png": {
+    "width": 1600,
+    "height": 1066
+  },
+  "/fossilfriday/2026-06-12-anomalocaris/anomalocaris-annotated.png": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/fossilfriday/2026-06-12-anomalocaris/anomalocaris-square.jpeg": {
+    "width": 1156,
+    "height": 1156
+  },
+  "/fossilfriday/2026-06-19-theropodUngual/Document-2006.071.png": {
+    "width": 1600,
+    "height": 1064
+  },
+  "/fossilfriday/2026-06-26-dawnRedwoodNeedles/Dawn Redwood1999.001.png": {
+    "width": 1600,
+    "height": 1064
+  },
+  "/guidetofossilssmall.jpg": {
+    "width": 294,
+    "height": 380
+  },
+  "/headingBackgrounds/canyonCreek1.jpg": {
+    "width": 1600,
+    "height": 160
+  },
+  "/headingBackgrounds/canyonCreek2.jpg": {
+    "width": 1600,
+    "height": 160
+  },
+  "/headingBackgrounds/devilsCoulee.jpg": {
+    "width": 1600,
+    "height": 160
+  },
+  "/headingBackgrounds/devilsCouleeGroup1.jpg": {
+    "width": 1600,
+    "height": 160
+  },
+  "/headingBackgrounds/devilsCouleeMuseum.jpg": {
+    "width": 1600,
+    "height": 160
+  },
+  "/headingBackgrounds/field1.jpg": {
+    "width": 1600,
+    "height": 160
+  },
+  "/headingBackgrounds/fishSkull.jpg": {
+    "width": 1600,
+    "height": 160
+  },
+  "/headingBackgrounds/knudsensFarmIntro.jpg": {
+    "width": 1600,
+    "height": 160
+  },
+  "/headingBackgrounds/kpgBoundary.jpg": {
+    "width": 1600,
+    "height": 160
+  },
+  "/headingBackgrounds/noseHill1.jpg": {
+    "width": 1600,
+    "height": 160
+  },
+  "/headingBackgrounds/noseHill2.jpg": {
+    "width": 1600,
+    "height": 160
+  },
+  "/headingBackgrounds/pointCampground1.jpg": {
+    "width": 1600,
+    "height": 160
+  },
+  "/headingBackgrounds/redDeerRiverValley1.jpg": {
+    "width": 1600,
+    "height": 160
+  },
+  "/headingBackgrounds/rtmpDinos1.jpg": {
+    "width": 1600,
+    "height": 160
+  },
+  "/headingBackgrounds/tinyFossil1.jpg": {
+    "width": 1600,
+    "height": 160
+  },
+  "/headingBackgrounds/uofaDunkleosteus.jpg": {
+    "width": 1600,
+    "height": 160
+  },
+  "/headingBackgrounds/uofaMuseum1.jpg": {
+    "width": 1600,
+    "height": 160
+  },
+  "/headingBackgrounds/upperKananaskisLake1.jpg": {
+    "width": 1600,
+    "height": 160
+  },
+  "/headingBackgrounds/upperKananaskisShale1.jpg": {
+    "width": 1600,
+    "height": 160
+  },
+  "/headingBackgrounds/wayne1.jpg": {
+    "width": 1600,
+    "height": 160
+  },
+  "/headingBackgrounds/wayneNodule1.jpg": {
+    "width": 1600,
+    "height": 160
+  },
+  "/headingBackgrounds/waynePetrifiedWood1.jpg": {
+    "width": 1600,
+    "height": 160
+  },
+  "/interstitial/20250509/dinosaurTrackwaysAndBonebed-small.png": {
+    "width": 1000,
+    "height": 1000
+  },
+  "/interstitial/20250509/eocenePlantsAndInsects-small.png": {
+    "width": 1080,
+    "height": 1080
+  },
+  "/interstitial/20250509/grasshopperGlacier-small.png": {
+    "width": 1080,
+    "height": 1080
+  },
+  "/interstitial/20250509/kPgBoundary-small.png": {
+    "width": 1080,
+    "height": 1080
+  },
+  "/interstitial/20250509/sleepIn-small.png": {
+    "width": 1080,
+    "height": 1080
+  },
+  "/interstitial/20250509/tyndallStone-small.png": {
+    "width": 1080,
+    "height": 1080
+  },
+  "/interstitial/APSShirt2-shirt-cropped.jpg": {
+    "width": 1600,
+    "height": 1552
+  },
+  "/interstitial/Chicxulub_impact.jpg": {
+    "width": 1600,
+    "height": 1280
+  },
+  "/interstitial/aps-classic-tshirt-image.jpg": {
+    "width": 348,
+    "height": 348
+  },
+  "/interstitial/bluesky_qr_code.png": {
+    "width": 2048,
+    "height": 2048
+  },
+  "/interstitial/facebook_qr_code.png": {
+    "width": 410,
+    "height": 410
+  },
+  "/interstitial/geologicsystems_logo.png": {
+    "width": 988,
+    "height": 392
+  },
+  "/interstitial/guidetofossilssmall.jpg": {
+    "width": 294,
+    "height": 380
+  },
+  "/interstitial/instagram_qr_code.png": {
+    "width": 410,
+    "height": 410
+  },
+  "/interstitial/mastodon_qr_code.png": {
+    "width": 410,
+    "height": 410
+  },
+  "/interstitial/youtube_qr_code.png": {
+    "width": 370,
+    "height": 370
+  },
+  "/ladycoversmall.jpg": {
+    "width": 294,
+    "height": 380
+  },
+  "/logos/CEGA_logo.png": {
+    "width": 300,
+    "height": 99
+  },
+  "/logos/MRU_logo1.png": {
+    "width": 434,
+    "height": 285
+  },
+  "/logos/UofAPS_logo.jpg": {
+    "width": 600,
+    "height": 533
+  },
+  "/logos/aps-logo-black-transparent.png": {
+    "width": 1729,
+    "height": 1729
+  },
+  "/logos/aps-logo-black.png": {
+    "width": 1729,
+    "height": 1729
+  },
+  "/logos/aps-logo.gif": {
+    "width": 120,
+    "height": 120
+  },
+  "/logos/aps2.gif": {
+    "width": 562,
+    "height": 54
+  },
+  "/logos/devils_coulee_logo.png": {
+    "width": 536,
+    "height": 108
+  },
+  "/logos/f_logo_RGB-Blue_58.png": {
+    "width": 130,
+    "height": 130
+  },
+  "/logos/ram_logo.png": {
+    "width": 1473,
+    "height": 536
+  },
+  "/logos/rtmp_logo.jpg": {
+    "width": 768,
+    "height": 525
+  },
+  "/logos/socials/Facebook_Logo_Primary.png": {
+    "width": 2084,
+    "height": 2084
+  },
+  "/logos/socials/Instagram_Glyph_Gradient.png": {
+    "width": 256,
+    "height": 256
+  },
+  "/logos/socials/bluesky_media_kit_logo_transparent_1.png": {
+    "width": 2048,
+    "height": 2048
+  },
+  "/logos/socials/youtube_social_icon_red.png": {
+    "width": 64,
+    "height": 45
+  },
+  "/logos/tumbler-ridge-museum.png": {
+    "width": 185,
+    "height": 160
+  },
+  "/logos/usask_pbio_logo.jpg": {
+    "width": 500,
+    "height": 500
+  },
+  "/logos/yt_logo_rgb_light.png": {
+    "width": 794,
+    "height": 178
+  },
+  "/membership/guide9cover.jpg": {
+    "width": 294,
+    "height": 380
+  },
+  "/openSourcePublications/Now There Was a Lady.png": {
+    "width": 1020,
+    "height": 1320
+  },
+  "/presentationAbstracts/2025/Chicxulub_impact.jpg": {
+    "width": 1600,
+    "height": 1280
+  },
+  "/presentationAbstracts/2025/Dryosaurus nesting Mike Skrepnick 1993.jpg": {
+    "width": 1600,
+    "height": 1058
+  },
+  "/store/2026 T shirt image close up on medium.jpg": {
+    "width": 1600,
+    "height": 900
+  },
+  "/store/guidetofossilssmall.jpg": {
+    "width": 294,
+    "height": 380
+  },
+  "/store/ladycoversmall.jpg": {
+    "width": 294,
+    "height": 380
+  },
+  "/symposium/2025/Paleo2025Flyer.png": {
+    "width": 1236,
+    "height": 1600
+  },
+  "/symposium/2026/abstracts-first-page.png": {
+    "width": 976,
+    "height": 1228
+  },
+  "/symposium/2026/callForPosters.png": {
+    "width": 1600,
+    "height": 1600
+  },
+  "/symposium/2026/logoContest/paleo2026LogoContest.png": {
+    "width": 794,
+    "height": 794
+  },
+  "/symposium/2026/survey_qr_code.png": {
+    "width": 2048,
+    "height": 2048
+  },
+  "/trivia/2024/fishFinSpine.jpeg": {
+    "width": 1598,
+    "height": 1600
+  }
+}
