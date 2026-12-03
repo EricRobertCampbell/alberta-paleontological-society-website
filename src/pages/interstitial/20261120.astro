@@ -1,5 +1,6 @@
 ---
 import { SOCIAL_MEDIA_LINKS } from '../../utility/constants'
+import ProgressiveImage from '../../components/ProgressiveImage.astro'
 const title = 'November Meeting!'
 const subtitle = ''
 
@@ -31,19 +32,11 @@ const insertZeroWidthSpace = (s: string) => {
                     <h2>
                         {subtitle}
                     </h2>
-                    <img
-                        style="height: 150px;"
-                        src="/logos/aps-logo-black-transparent.png"
-                        alt="Alberta Palaeontological Society logo"
-                    />
+                    <span style="height: 150px; display: inline-block;"><ProgressiveImage src="/logos/aps-logo-black-transparent.png" alt="Alberta Palaeontological Society logo" /></span>
                 </section>
                 <section>
                     <h2>Alberta Palaeontological Society</h2>
-                    <img
-                        style="height: 300px"
-                        src="/logos/aps-logo-black-transparent.png"
-                        alt=""
-                    />
+                    <span style="height: 300px; display: inline-block;"><ProgressiveImage src="/logos/aps-logo-black-transparent.png" alt="" /></span>
                     <p>
                         Find us online at <a href="https://albertapaleo.org">
                             albertapaleo.org
@@ -70,10 +63,7 @@ const insertZeroWidthSpace = (s: string) => {
                                         )
                                     }
                                 </p>
-                                <img
-                                    src="/interstitial/mastodon_qr_code.png"
-                                    alt="QR code for the Alberta Palaeontological Society Mastodon page"
-                                />
+                                <ProgressiveImage src="/interstitial/mastodon_qr_code.png" alt="QR code for the Alberta Palaeontological Society Mastodon page" />
                             </div>
                         </div>
                     </section>
@@ -81,10 +71,7 @@ const insertZeroWidthSpace = (s: string) => {
                         <h3>Instagram</h3>
                         <div class="social-media-container">
                             <div class="social-media">
-                                <img
-                                    src="/logos/socials/Instagram_Glyph_Gradient.png"
-                                    alt=""
-                                />
+                                <ProgressiveImage src="/logos/socials/Instagram_Glyph_Gradient.png" alt="" />
                                 <p>
                                     {
                                         insertZeroWidthSpace(
@@ -92,10 +79,7 @@ const insertZeroWidthSpace = (s: string) => {
                                         )
                                     }
                                 </p>
-                                <img
-                                    src="/interstitial/instagram_qr_code.png"
-                                    alt="QR code for the Alberta Palaeontological Society Instagram account"
-                                />
+                                <ProgressiveImage src="/interstitial/instagram_qr_code.png" alt="QR code for the Alberta Palaeontological Society Instagram account" />
                             </div>
                         </div>
                     </section>
@@ -103,10 +87,7 @@ const insertZeroWidthSpace = (s: string) => {
                         <h3>Facebook</h3>
                         <div class="social-media-container">
                             <div class="social-media">
-                                <img
-                                    src="/logos/socials/Facebook_Logo_Primary.png"
-                                    alt=""
-                                />
+                                <ProgressiveImage src="/logos/socials/Facebook_Logo_Primary.png" alt="" />
                                 <p class="word-break">
                                     {
                                         insertZeroWidthSpace(
@@ -114,10 +95,7 @@ const insertZeroWidthSpace = (s: string) => {
                                         )
                                     }
                                 </p>
-                                <img
-                                    src="/interstitial/facebook_qr_code.png"
-                                    alt="QR code for the Alberta Palaeontological Society Facebook page"
-                                />
+                                <ProgressiveImage src="/interstitial/facebook_qr_code.png" alt="QR code for the Alberta Palaeontological Society Facebook page" />
                             </div>
                         </div>
                     </section>
@@ -125,10 +103,7 @@ const insertZeroWidthSpace = (s: string) => {
                         <h3>Bluesky</h3>
                         <div class="social-media-container">
                             <div class="social-media">
-                                <img
-                                    src="/logos/socials/bluesky_media_kit_logo_transparent_1.png"
-                                    alt=""
-                                />
+                                <ProgressiveImage src="/logos/socials/bluesky_media_kit_logo_transparent_1.png" alt="" />
                                 <p class="word-break">
                                     {
                                         insertZeroWidthSpace(
@@ -136,10 +111,7 @@ const insertZeroWidthSpace = (s: string) => {
                                         )
                                     }
                                 </p>
-                                <img
-                                    src="/interstitial/bluesky_qr_code.png"
-                                    alt="QR code for the Alberta Palaeontological Society Bluesky account"
-                                />
+                                <ProgressiveImage src="/interstitial/bluesky_qr_code.png" alt="QR code for the Alberta Palaeontological Society Bluesky account" />
                             </div>
                         </div>
                     </section>
@@ -147,10 +119,7 @@ const insertZeroWidthSpace = (s: string) => {
                         <h3>YouTube</h3>
                         <div class="social-media-container">
                             <div class="social-media">
-                                <img
-                                    src="/logos/socials/youtube_social_icon_red.png"
-                                    alt=""
-                                />
+                                <ProgressiveImage src="/logos/socials/youtube_social_icon_red.png" alt="" />
                                 <p class="word-break">
                                     {
                                         insertZeroWidthSpace(
@@ -158,10 +127,7 @@ const insertZeroWidthSpace = (s: string) => {
                                         )
                                     }
                                 </p>
-                                <img
-                                    src="/interstitial/youtube_qr_code.png"
-                                    alt="QR code for the Alberta Palaeontological Society YouTube channel"
-                                />
+                                <ProgressiveImage src="/interstitial/youtube_qr_code.png" alt="QR code for the Alberta Palaeontological Society YouTube channel" />
                             </div>
                         </div>
                     </section>
@@ -182,45 +148,26 @@ const insertZeroWidthSpace = (s: string) => {
                             <li>Canadian Energy Geoscience Association</li>
                         </ul>
                         <div class="white-container sponsor-logo-container">
-                            <img
-                                src="/logos/aps-logo.gif"
-                                style="max-height: 200px;"
-                                alt="Alberta Palaeontological Society Logo"
-                            />
-                            <img
-                                src="/logos/MRU_logo1.png"
-                                alt="Mount Royal University Logo"
-                            />
-                            <img
-                                src="/logos/CEGA_logo.png"
-                                alt="Canadian Energy Geoscience Association logo"
-                            />
+                            <span style="max-height: 200px; display: inline-block;"><ProgressiveImage src="/logos/aps-logo.gif" alt="Alberta Palaeontological Society Logo" /></span>
+                            <ProgressiveImage src="/logos/MRU_logo1.png" alt="Mount Royal University Logo" />
+                            <ProgressiveImage src="/logos/CEGA_logo.png" alt="Canadian Energy Geoscience Association logo" />
                         </div>
                     </section>
                     <section>
                         <h3>Mount Royal University</h3>
                         <div style="background-color: white; padding: 0.5rem;">
-                            <img
-                                src="/logos/MRU_logo1.png"
-                                alt="Mount Royal University Logo"
-                            />
+                            <ProgressiveImage src="/logos/MRU_logo1.png" alt="Mount Royal University Logo" />
                         </div>
                     </section>
                     <section>
                         <h3>Canadian Energy Geoscience Association</h3>
                         <div style="background-color: white; padding: 0.5rem;">
-                            <img
-                                src="/logos/CEGA_logo.png"
-                                alt="Canadian Energy Geoscience Association logo"
-                            />
+                            <ProgressiveImage src="/logos/CEGA_logo.png" alt="Canadian Energy Geoscience Association logo" />
                         </div>
                     </section>
                     <section>
                         <h3>CEGA TECHNICAL DIVISION SPONSOR</h3>
-                        <img
-                            src="/interstitial/geologicsystems_logo.png"
-                            alt="GeoLogic Systems Logo"
-                        />
+                        <ProgressiveImage src="/interstitial/geologicsystems_logo.png" alt="GeoLogic Systems Logo" />
                     </section>
                 </section>
                 <section>
@@ -259,11 +206,7 @@ const insertZeroWidthSpace = (s: string) => {
                     <section>
                         <h3>Dr. Ilaria Paparella</h3>
                         <div class="merchandise-container">
-                            <img
-                                src="/events/2027/ilaria-paparella-marine-reptile.jpg"
-                                alt="Ilaria Paparella writes in a notebook while resting a hand on a long-snouted fossil marine reptile skull in a collections room."
-                                style="max-height: 18rem; max-width: 48%;"
-                            />
+                            <span style="max-height: 18rem; max-width: 48%; display: inline-block;"><ProgressiveImage src="/events/2027/ilaria-paparella-marine-reptile.jpg" alt="Ilaria Paparella writes in a notebook while resting a hand on a long-snouted fossil marine reptile skull in a collections room." /></span>
                             <div>
                                 <p>Curator of Fossil Marine Reptiles</p>
                                 <p>
@@ -290,11 +233,7 @@ const insertZeroWidthSpace = (s: string) => {
                     <section>
                         <h3>Dr. Christina Barron-Ortiz</h3>
                         <div class="merchandise-container">
-                            <img
-                                src="/events/2027/christina-barron-ortiz-horse-tooth.jpg"
-                                alt="Christina Barron-Ortiz’s gloved hands hold a fossil horse premolar beside a modern horse skull. Her face is outside the frame."
-                                style="max-height: 18rem; max-width: 48%;"
-                            />
+                            <span style="max-height: 18rem; max-width: 48%; display: inline-block;"><ProgressiveImage src="/events/2027/christina-barron-ortiz-horse-tooth.jpg" alt="Christina Barron-Ortiz’s gloved hands hold a fossil horse premolar beside a modern horse skull. Her face is outside the frame." /></span>
                             <div>
                                 <p>
                                     Assistant Curator of Quaternary
@@ -323,11 +262,7 @@ const insertZeroWidthSpace = (s: string) => {
                         <figure
                             style="display:flex; align-items: center; justify-content: center; flex-direction: column;"
                         >
-                            <img
-                                src="/events/2026/RodentIncisorPhoto.jpg"
-                                alt="A rodent incisor as seen through the microscope."
-                                style="max-width: 20%;"
-                            />
+                            <span style="max-width: 20%; display: inline-block;"><ProgressiveImage src="/events/2026/RodentIncisorPhoto.jpg" alt="A rodent incisor as seen through the microscope." /></span>
                         </figure>
                         <p>Mount Royal University Rm. B140</p>
                         <p>
@@ -394,10 +329,7 @@ const insertZeroWidthSpace = (s: string) => {
                             Cretaceous of Alberta
                         </h3>
                         <div class="merchandise-container">
-                            <img
-                                src="/interstitial/guidetofossilssmall.jpg"
-                                alt="Cover of the Guide to Common Vertebrate Fossils from the Cretaceous of Alberta"
-                            />
+                            <ProgressiveImage src="/interstitial/guidetofossilssmall.jpg" alt="Cover of the Guide to Common Vertebrate Fossils from the Cretaceous of Alberta" />
                             <ul>
                                 <li>Member: $30</li>
                                 <li>Non-Member: $35</li>
@@ -412,11 +344,7 @@ const insertZeroWidthSpace = (s: string) => {
                         <h3>2026 APS T-Shirt</h3>
                         <p>Colour design by Maxwell Bley, on white fabric</p>
                         <div class="merchandise-container">
-                            <img
-                                src="/store/2026 T shirt image close up on medium.jpg"
-                                alt="White t-shirt with the 2026 Alberta Palaeontological Society design"
-                                style="max-height: 18rem; max-width: 48%;"
-                            />
+                            <span style="max-height: 18rem; max-width: 48%; display: inline-block;"><ProgressiveImage src="/store/2026 T shirt image close up on medium.jpg" alt="White t-shirt with the 2026 Alberta Palaeontological Society design" /></span>
                             <ul style="white-space: nowrap;">
                                 <li>Member: $15</li>
                                 <li>Non-Member: $20</li>
@@ -426,11 +354,7 @@ const insertZeroWidthSpace = (s: string) => {
                     <section>
                         <h3>2023 APS T-Shirt</h3>
                         <div class="merchandise-container">
-                            <img
-                                src="/interstitial/APSShirt2-shirt-cropped.jpg"
-                                alt="Forest green 2023 APS t-shirt"
-                                style="max-height: 25rem;"
-                            />
+                            <span style="max-height: 25rem; display: inline-block;"><ProgressiveImage src="/interstitial/APSShirt2-shirt-cropped.jpg" alt="Forest green 2023 APS t-shirt" /></span>
                             <ul>
                                 <li>Member: $15</li>
                                 <li>Non-Member: $20</li>

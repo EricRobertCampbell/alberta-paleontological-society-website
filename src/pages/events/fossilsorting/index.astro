@@ -12,6 +12,7 @@ import PhoneLink from "../../../components/PhoneLink.astro";
 import HeadingWithBackground from "../../../components/HeadingWithBackground.astro";
 import Event from "../../../components/Event.astro";
 import Alert from '../../../components/Alert.astro';
+import ProgressiveImage from '../../../components/ProgressiveImage.astro';
 import { roles} from '../../../utility/constants';
 
 const { giftShop } = roles;
@@ -82,7 +83,7 @@ const { upcomingEvents, pastEvents } = sortEventsByDate(
 		<section class="random-fossil">
 			<h2>Featured Discovery</h2>
 			<div class="random-fossil__content">
-				<img
+				<ProgressiveImage
 					src={randomImage.src}
 					alt={randomSpecimen.description}
 					class="random-fossil__image"

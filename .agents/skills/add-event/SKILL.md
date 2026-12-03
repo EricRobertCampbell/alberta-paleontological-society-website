@@ -56,7 +56,7 @@ The description supplies every fact it states. The URL fills gaps, supplies `det
 4. Search `src/content/events/` for this event (see [Existing events](#existing-events)). When it is already there, update that file. Do not add a second copy.
 5. Otherwise add the markdown file under `src/content/events/`.
 6. Add a talk file only when this event has a speaker abstract, bio, or YouTube link that should render in the talk block. When updating an existing event, update its talk file too if one already exists.
-7. Save images and PDFs under `public/` (see [Files](#files)). `image.src` is a site path, never a remote URL.
+7. Save images and PDFs under `public/` (see [Files](#files)). `image.src` is a site path, never a remote URL. Do not create hand-made `-small` / `_low` copies for progressive loading — `npm run generate-optimized-images` (run as part of `npm run build` / `npm run dev`) writes blur and display derivatives under `public/_opt/`.
 8. Check the entry against [Checks](#checks), then open the calendar month and the stable permalink in the browser.
 
 ## Existing events

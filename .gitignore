@@ -2,6 +2,9 @@ node_modules
 .astro
 dist
 
+# Generated progressive-image derivatives (npm run generate-optimized-images)
+public/_opt/
+
 # local Netlify build output
 .netlify/build/
 .netlify/v1/

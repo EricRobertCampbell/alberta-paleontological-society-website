@@ -11,6 +11,7 @@ import {
 	isRegistrationDeadlineOpen,
 } from '../utility/registrationDeadline'
 import Talk from './Talk.astro'
+import ProgressiveImage from './ProgressiveImage.astro'
 interface Props {
     frontmatter: EventFrontmatter;
 	last: boolean;
@@ -92,7 +93,7 @@ const attributionParts = image?.attribution
 	<div class="event-header">
 		<div class="event-header-main">
 			{hostLogoLocation && (
-				<img
+				<ProgressiveImage
 					class="event-host-logo"
 					src={hostLogoLocation}
 					alt=""
@@ -117,7 +118,7 @@ const attributionParts = image?.attribution
 	{
 		image && (
 			<figure class="hero-figure">
-				<img
+				<ProgressiveImage
 					class="event-hero-image"
 					src={image.src}
 					alt={image.alt}

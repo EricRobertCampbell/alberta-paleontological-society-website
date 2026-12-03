@@ -2,6 +2,7 @@
 import Layout from "../../layouts/Layout.astro";
 import HeadingWithBackground from "../../components/HeadingWithBackground.astro";
 import EmailLink from "../../components/EmailLink.astro";
+import ProgressiveImage from "../../components/ProgressiveImage.astro";
 import { roles } from "../../utility/constants";
 
 const { editor } = roles;
@@ -25,7 +26,7 @@ const { editor } = roles;
 		view and print.
 	</p>
 	<a class="reset-link-style" href="http://www.adobe.com/products/acrobat/readstep2.html">
-		<img src="/acrobat.gif" alt="Get Adobe Reader" />
+		<ProgressiveImage src="/acrobat.gif" alt="Get Adobe Reader" />
 	</a>
 	<p>Click image to download this free software.</p>
 

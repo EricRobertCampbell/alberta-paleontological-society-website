@@ -1,6 +1,7 @@
 ---
 import NavMenuDesktop from "./NavMenuDesktop.astro";
 import NavMenuMobile from "./NavMenuMobile.astro";
+import ProgressiveImage from "./ProgressiveImage.astro";
 ---
 
 <header>
@@ -16,21 +17,22 @@ import NavMenuMobile from "./NavMenuMobile.astro";
 		</div>
 		<div id="other-logos">
 			<a class="reset-link-style" href="/">
-				<img
+				<ProgressiveImage
 					src="/logos/aps-logo.gif"
 					alt="Alberta Palaeontological Society Logo"
 					class="logo"
+					priority
 				/>
 			</a>
 			<a class="reset-link-style" href="https://www.cspg.org/">
-				<img
+				<ProgressiveImage
 					src="/logos/CEGA_logo.png"
 					alt="Canadian Energy Geoscience Association Logo"
 					class="logo"
 				/>
 			</a>
 			<a class="reset-link-style" href="https://www.mtroyal.ca/">
-				<img
+				<ProgressiveImage
 					src="/logos/MRU_logo1.png"
 					alt="Mount Royal Univerity Logo"
 					class="logo"
