@@ -33,6 +33,7 @@ Cause: `displayScan` starts `renderer.setAnimationLoop(animate)` and never cance
 4. **Implied.** Opening the same or another scan after a previous close does not leave an earlier scan’s render loop running in the background.
 5. **Implied.** While the dialog is open, the scan still renders and orbit controls still work as they do today.
 6. **Implied.** Fossils with more than one scan (multiple Open buttons) each stop rendering when their own dialog is closed.
+7. **Requested.** On close, Three.js GPU resources for that scan (geometries, materials, renderer, and related controls) are disposed so repeated open/close cycles do not leave orphaned WebGL resources.
 
 ## Non-functional Requirements
 
@@ -68,10 +69,9 @@ Cause: `displayScan` starts `renderer.setAnimationLoop(animate)` and never cance
 
 ## Suggested Improvements
 
-1. **Technical.** On close, fully dispose Three.js GPU resources for that scan (geometries, materials, textures, renderer) in addition to stopping the animation loop, so repeated open/close cycles do not grow WebGL memory use. Addresses the same lifecycle gap as the CPU leak.
-2. **Technical.** Surface load and error states in the dialog (progress or a clear failure message). Today load progress and errors are only console-side, and the error callback references an undefined name, so failed loads are hard for visitors to understand.
-3. **User experience.** Show a short loading indicator in the dialog until the model first paints, so a slow `.glb` is not mistaken for a blank or broken viewer.
-4. **Technical.** Reuse or reset a single renderer per dialog across opens instead of constructing a new full stack every click once cleanup exists, to reduce open latency and context churn. Non-binding suggestion only.
+1. **Technical.** Surface load and error states in the dialog (progress or a clear failure message). Today load progress and errors are only console-side, so failed loads are hard for visitors to understand.
+2. **User experience.** Show a short loading indicator in the dialog until the model first paints, so a slow `.glb` is not mistaken for a blank or broken viewer.
+3. **Technical.** Reuse or reset a single renderer per dialog across opens instead of constructing a new full stack every click once cleanup exists, to reduce open latency and context churn. Non-binding suggestion only.
 
 ## Open Questions
 
@@ -83,3 +83,7 @@ None that block planning. Root cause is known from reproduction above.
 2. “The website might be rendering the scans even after clicking escape” is accepted as the product problem; the measured leftover animation loops are that problem’s mechanism.
 3. Approximate return to the pre-open baseline is enough; exact CPU percentages vary by device and are not part of acceptance.
 4. No change is required to the set of fossils or `.glb` files themselves.
+
+## Update
+
+3 December 2026. During `/runthrough-feature`, the technical suggestion to dispose Three.js GPU resources on close was accepted and moved into Functional Requirements. Load/error UI, a loading indicator, and renderer reuse remain suggestions only. Plan and review-plan were skipped as a disproportionate process for this isolated bug fix.
