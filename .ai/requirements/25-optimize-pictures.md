@@ -36,7 +36,7 @@ Partial size work already exists in places, but it is not the requested progress
 
 Issue: [#25](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/issues/25).
 
-Stakeholder decisions (3 December 2026): every image surface is in scope; a reusable approach must cover all of them; stand-in style is locked to blurred; all earlier suggested improvements were accepted into requirements. Display size/quality bounds are proposed below and await acceptance.
+Stakeholder decisions (3 December 2026): every image surface is in scope; a reusable approach must cover all of them; stand-in style is locked to blurred; display/stand-in size bounds below were accepted; all suggested improvements were accepted into requirements.
 
 ## Functional Requirements
 
@@ -46,25 +46,31 @@ Stakeholder decisions (3 December 2026): every image surface is in scope; a reus
 4. **Requested.** After the larger picture has loaded, it replaces the stand-in in the same place so the visitor sees the full display picture.
 5. **Requested.** The build process generates the stand-in files from the source pictures. Authors do not have to create the stand-ins by hand for the progressive behaviour to work.
 6. **Requested.** The build also compresses or resizes oversized full-size pictures into reasonably sized display derivatives. Visitors must not be left downloading multi-megabyte originals as the “larger” picture after the stand-in upgrades.
-7. **Requested.** Where browsers allow it, the larger on-page pictures are served in a modern format such as WebP (with a suitable fallback), similar in spirit to the heading-background strips.
-8. **Requested.** Below-the-fold pictures are lazy-loaded so off-screen large files are not requested until needed.
-9. **Requested.** Delivery order prioritizes the heaviest public surfaces first—event heroes, Fossil Friday, field-trip posters, announcement media, and the home page hero—while the reusable approach remains applicable to every image surface.
-10. **Requested.** The build fails when an in-scope picture is missing its generated stand-in (or other required generated derivative), so deploy cannot ship a broken progressive image.
-11. **Requested.** The home page hero uses a true tiny stand-in instead of serving `warner_1_low.jpg` (~1 MB) as the first paint.
-12. **Requested.** Content-author documentation and `/add-event` state where originals live and that stand-ins (and display derivatives) are generated, so new large uploads keep working without hand-made `-small` files.
-13. **Implied.** Until the larger picture has loaded, the layout still reserves space for the picture so the page does not jump when the larger file appears.
-14. **Implied.** A picture that fails to load the larger file still leaves the stand-in (or an equivalent fallback) visible; the stand-in is not removed before a usable larger picture is available.
-15. **Implied.** Text alternatives and captions that already describe the picture continue to describe it after the upgrade; the stand-in does not invent a different meaning.
-16. **Implied.** Pictures that already use a deliberate small/large pair for a different interaction (for example field-trip thumbnails that link to a separate large file, or fossil-sorting gallery tiles that open a detail view) keep that interaction. Progressive stand-ins apply to the on-page picture itself.
-17. **Implied.** Already-optimized paths (heading-background strips, fossil-sorting `-thumbnail` tiles, hand-made field-trip Small/Big pairs, ad hoc `-small` / `_low` files) are brought under the same progressive approach rather than left as permanent exceptions.
-18. **Implied.** Client-rendered Fossil Friday images on the home page still show a stand-in before the display file loads after the fetch.
+7. **Requested.** A display derivative’s long edge is at most 1600 px. Sources already smaller than that are not upscaled.
+8. **Requested.** A photographic or poster display derivative is at most 200 KB as WebP, and at most 250 KB as the JPEG fallback.
+9. **Requested.** Lossy display derivatives stay at or below 0.5 bytes per pixel (plus a small fixed overhead). Prefer tighter when WebP allows without obvious artifacts.
+10. **Requested.** A blurred stand-in is at most 5 KB, typically on the order of 20–40 px on the long edge.
+11. **Requested.** Where browsers allow it, the larger on-page pictures are served in a modern format such as WebP (with a suitable fallback), similar in spirit to the heading-background strips.
+12. **Requested.** Below-the-fold pictures are lazy-loaded so off-screen large files are not requested until needed.
+13. **Requested.** Delivery order prioritizes the heaviest public surfaces first—event heroes, Fossil Friday, field-trip posters, announcement media, and the home page hero—while the reusable approach remains applicable to every image surface.
+14. **Requested.** The build fails when an in-scope picture is missing its generated stand-in (or other required generated derivative), so deploy cannot ship a broken progressive image.
+15. **Requested.** The home page hero uses a true tiny stand-in instead of serving `warner_1_low.jpg` (~1 MB) as the first paint.
+16. **Requested.** Content-author documentation and `/add-event` state where originals live and that stand-ins (and display derivatives) are generated, so new large uploads keep working without hand-made `-small` files.
+17. **Implied.** Until the larger picture has loaded, the layout still reserves space for the picture so the page does not jump when the larger file appears.
+18. **Implied.** A picture that fails to load the larger file still leaves the stand-in (or an equivalent fallback) visible; the stand-in is not removed before a usable larger picture is available.
+19. **Implied.** Text alternatives and captions that already describe the picture continue to describe it after the upgrade; the stand-in does not invent a different meaning.
+20. **Implied.** Pictures that already use a deliberate small/large pair for a different interaction (for example field-trip thumbnails that link to a separate large file, or fossil-sorting gallery tiles that open a detail view) keep that interaction. Progressive stand-ins apply to the on-page picture itself.
+21. **Implied.** Already-optimized paths (heading-background strips, fossil-sorting `-thumbnail` tiles, hand-made field-trip Small/Big pairs, ad hoc `-small` / `_low` files) are brought under the same progressive approach rather than left as permanent exceptions.
+22. **Implied.** Client-rendered Fossil Friday images on the home page still show a stand-in before the display file loads after the fetch.
+23. **Implied.** Logos and icons that are already small keep their intrinsic size. QR codes prioritize scannability over the photographic 200 KB target.
 
 ## Non-functional Requirements
 
-1. The stand-in is small enough to appear quickly on a typical visitor connection; the issue describes it as “super quick” and “super-small.”
+1. The stand-in is at most 5 KB so it appears quickly on a typical visitor connection.
 2. Generating stand-ins and display derivatives is part of the process that produces a deployable site build, so a fresh build does not ship pictures that expect those files without having them.
 3. Existing page content that already shows pictures continues to show those same pictures; only the loading presentation and served file sizes/formats change.
 4. The reusable approach can be applied uniformly as remaining surfaces are wired, including surfaces adopted after the heaviest ones.
+5. Display derivatives meet the 1600 px, 200 KB WebP / 250 KB JPEG, and 0.5 bytes-per-pixel bounds above so “reasonably sized” is checkable in the build and in review.
 
 ## Business Rules
 
@@ -73,6 +79,7 @@ Stakeholder decisions (3 December 2026): every image surface is in scope; a reus
 3. Scope is every visitor-facing site image surface listed above, including non-photographic raster assets such as partner logos, social icons, and QR codes.
 4. The stand-in style is blurred.
 5. Oversized originals are not an acceptable long-term “larger” picture for the upgrade step; a compressed or resized display derivative is required.
+6. Display and stand-in size bounds are: long edge ≤ 1600 px (no upscaling); WebP ≤ 200 KB and JPEG fallback ≤ 250 KB for photographic/poster display files; lossy density ≤ 0.5 bytes per pixel; blurred stand-in ≤ 5 KB. Logos/icons are not upscaled when already small; QR codes stay scannable.
 
 ## Acceptance Criteria
 
@@ -88,6 +95,8 @@ Stakeholder decisions (3 December 2026): every image surface is in scope; a reus
 10. The home page hero’s first paint is a true tiny stand-in, not `warner_1_low.jpg` as the only served file.
 11. `/add-event` and author-facing docs describe originals versus generated stand-ins/display derivatives.
 12. Event heroes, Fossil Friday, field-trip posters, announcement media, and the home page hero are covered no later than other surfaces in the delivery order.
+13. A generated photographic or poster display derivative is at most 1600 px on the long edge, at most 200 KB as WebP (250 KB as JPEG fallback), and at most 0.5 bytes per pixel when lossy.
+14. A generated blurred stand-in is at most 5 KB.
 
 ## Edge Cases
 
@@ -106,16 +115,11 @@ Stakeholder decisions (3 December 2026): every image surface is in scope; a reus
 
 ## Suggested Improvements
 
-1. **Technical.** Adopt these default display and stand-in bounds (checkable; awaiting acceptance):
-    - **Display max long edge: 1600 px.** Do not upscale smaller sources. Rationale: [web.dev](https://web.dev/articles/serve-images-with-correct-dimensions) and [Lighthouse](https://developer.chrome.com/docs/lighthouse/performance/uses-responsive-images) say serve near the rendered CSS size × device pixel ratio, typically capping about 2×. This site’s content is usually around 1000 CSS px wide (event heroes often ~60% of that). 1600 px covers about 800 CSS px at 2× and leaves headroom for near-full-width figures without shipping 4K camera originals.
-    - **Display file-size target: ≤ 200 KB** for photographic and poster WebP display derivatives; JPEG fallback ≤ 250 KB. Rationale: common LCP/hero budgets land around 150–180 KB on a warm connection; 200 KB is a practical ceiling for this site’s mixed photos and posters while remaining far below today’s multi-megabyte files.
-    - **Lossy density ceiling: ≤ 0.5 bytes per pixel** (plus a small fixed overhead), matching [web.dev’s recommended `unoptimized-lossy-images` threshold](https://web.dev/articles/image-policies). Prefer tighter when WebP allows without obvious artifacts.
-    - **Blurred stand-in: ≤ 5 KB**, typically on the order of 20–40 px on the long edge (classic LQIP scale), so first paint stays “super-small.”
-    - **Exceptions:** logos/icons keep intrinsic size when already small; QR codes prioritize scannability over the 200 KB photo target.
+None currently. The display/stand-in size bounds proposed on 3 December 2026 were accepted and moved into Functional Requirements.
 
 ## Open Questions
 
-1. **High.** Accept or adjust the Suggested Improvements display/stand-in bounds (1600 px long edge, ≤200 KB WebP / ≤250 KB JPEG, ≤0.5 bytes/pixel lossy, ≤5 KB blurred stand-in)? Planning needs a yes, a revised number, or an explicit alternate rule before implementation can treat “reasonably sized” as checkable.
+None currently. The specification is ready for `/plan-feature`.
 
 ## Assumptions
 
@@ -126,9 +130,11 @@ Stakeholder decisions (3 December 2026): every image surface is in scope; a reus
 5. Existing partial optimizations (heading strips, fossil-sorting thumbnails, ad hoc `-small` / `_low` files) do not close the issue; they must be folded into or replaced by the site-wide progressive approach.
 6. “All” surfaces means every visitor-facing raster image use on the site, including logos, icons, and QR codes, delivered with heaviest surfaces first.
 7. Locking “blurred” means the stand-in is a soft/blurred preview of the same picture, not a solid colour block or unrelated placeholder.
+8. The accepted size bounds (1600 px; 200 KB WebP / 250 KB JPEG; 0.5 bytes/pixel; 5 KB stand-in) come from web.dev / Lighthouse practice applied to this site’s ~1000 CSS px content widths.
 
 ## Change log
 
 - **3 December 2026:** Initial specification from issue #25.
 - **3 December 2026:** Stakeholder answers: scope is all image surfaces with a reusable approach; blurred stand-in preferred, confirm before locking another style; accepted all suggested improvements (display compression/resize, modern formats, lazy-load, heaviest-first delivery, build failure on missing derivatives, home hero tiny stand-in, author/`/add-event` docs). Moved those into Functional Requirements. Resolved prior scope, migration, display-derivative, and non-photographic open questions. Left stand-in-style confirmation and display size/quality bounds open.
 - **3 December 2026:** Locked stand-in style to blurred. Proposed checkable display/stand-in bounds from web.dev / Lighthouse practice and this site’s ~1000 CSS px content widths (1600 px long edge; ≤200 KB WebP / ≤250 KB JPEG; ≤0.5 bytes/pixel; ≤5 KB stand-in). Left acceptance of those bounds as the remaining High open question.
+- **3 December 2026:** Stakeholder accepted the display/stand-in size bounds. Moved them into Functional Requirements, Business Rules, Non-functional Requirements, and Acceptance Criteria. Cleared Suggested Improvements and Open Questions. Spec ready for `/plan-feature`.
