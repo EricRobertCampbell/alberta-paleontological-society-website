@@ -49,7 +49,9 @@ export function wireThreeDScanDialog({
     dialog.addEventListener('close', stopSession)
 
     openButton.addEventListener('click', () => {
-        const canvas = dialog.querySelector('canvas') as HTMLCanvasElement | null
+        const canvas = dialog.querySelector(
+            'canvas'
+        ) as HTMLCanvasElement | null
         if (!canvas) {
             console.error('No canvas found in modal!')
             return
