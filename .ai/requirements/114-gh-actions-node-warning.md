@@ -82,26 +82,26 @@ Reproduced on a recent successful **Release** run ([run 46781750311](https://git
 
 1. **Low.** Should this work also change the **installed** Node version in the lint job (`node-version: "16"`, currently resolving to 16.20.2), or leave it alone?
 
-   These are different levers from the action-runtime warning:
+    These are different levers from the action-runtime warning:
 
-   | Lever | What it is | Needed to clear #114’s annotation? |
-   | --- | --- | --- |
-   | Action pins (`checkout`, `setup-node`, release-please, push action) | The Node version **inside** each GitHub Action’s own `action.yml` | **Yes** |
-   | Lint job `node-version` | The Node binary Prettier runs under after setup-node finishes | **No** |
-   | Netlify / [#297](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/issues/297) | The Node that builds and serves the site, including tzdata for `America/Edmonton` | **No** (out of scope here) |
+    | Lever                                                                                                      | What it is                                                                        | Needed to clear #114’s annotation? |
+    | ---------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | ---------------------------------- |
+    | Action pins (`checkout`, `setup-node`, release-please, push action)                                        | The Node version **inside** each GitHub Action’s own `action.yml`                 | **Yes**                            |
+    | Lint job `node-version`                                                                                    | The Node binary Prettier runs under after setup-node finishes                     | **No**                             |
+    | Netlify / [#297](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/issues/297) | The Node that builds and serves the site, including tzdata for `America/Edmonton` | **No** (out of scope here)         |
 
-   Facts for the decision:
+    Facts for the decision:
 
-   - Prettier in this repo (`^2.8.8`) only requires Node `>=10.13.0`, so Node 16, 18, 20, or 22 all run it.
-   - Local/cloud agent Node here is already **22.x**; CI lint still installs **16.x**.
-   - Astro 5’s engines field allows Node 18.17.1+, 20.3.0+, or 22+. The lint job does not run Astro or Vitest today (the `tests` job is commented out), so that engines field does not force the lint job Node by itself.
-   - [#297](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/issues/297) is about **Netlify** Node / tzdata and removing the Edmonton permanent-UTC-6 band-aid in `src/utility/functions.ts`. Changing CI lint’s `node-version` does not deploy a new Netlify Node and does not remove that band-aid. `netlify.toml` sets `TZ` but does not pin `NODE_VERSION`.
+    - Prettier in this repo (`^2.8.8`) only requires Node `>=10.13.0`, so Node 16, 18, 20, or 22 all run it.
+    - Local/cloud agent Node here is already **22.x**; CI lint still installs **16.x**.
+    - Astro 5’s engines field allows Node 18.17.1+, 20.3.0+, or 22+. The lint job does not run Astro or Vitest today (the `tests` job is commented out), so that engines field does not force the lint job Node by itself.
+    - [#297](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/issues/297) is about **Netlify** Node / tzdata and removing the Edmonton permanent-UTC-6 band-aid in `src/utility/functions.ts`. Changing CI lint’s `node-version` does not deploy a new Netlify Node and does not remove that band-aid. `netlify.toml` sets `TZ` but does not pin `NODE_VERSION`.
 
-   Options:
+    Options:
 
-   - **A — Leave Node 16 in the lint job.** Smallest change for #114. Only upgrade action pins (and Release). Job Node stays EOL but Prettier still works. A later CI or #297-related pass can raise job Node deliberately.
-   - **B — Raise lint job Node as part of #114 (suggested: current LTS such as 22, matching local).** One PR clears the annotation and stops CI from installing an EOL Node for Prettier. Still does not change Netlify or remove the timezone band-aid. Slightly more than the minimum for #114; low risk because the job only runs Prettier.
-   - **C — Defer explicitly and track with #297 / a Node-alignment issue.** Same as A for this PR’s diff, but the plan records that job Node, Netlify Node, and the band-aid are one follow-up theme so they are not forgotten.
+    - **A — Leave Node 16 in the lint job.** Smallest change for #114. Only upgrade action pins (and Release). Job Node stays EOL but Prettier still works. A later CI or #297-related pass can raise job Node deliberately.
+    - **B — Raise lint job Node as part of #114 (suggested: current LTS such as 22, matching local).** One PR clears the annotation and stops CI from installing an EOL Node for Prettier. Still does not change Netlify or remove the timezone band-aid. Slightly more than the minimum for #114; low risk because the job only runs Prettier.
+    - **C — Defer explicitly and track with #297 / a Node-alignment issue.** Same as A for this PR’s diff, but the plan records that job Node, Netlify Node, and the band-aid are one follow-up theme so they are not forgotten.
 
 ## Assumptions
 
