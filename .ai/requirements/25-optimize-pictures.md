@@ -2,7 +2,7 @@
 
 ## Objective
 
-Site pictures load faster for visitors: a very small stand-in appears first, then the larger picture replaces it once it has loaded. The build produces those stand-in files so the behaviour does not depend on hand-made tiny copies.
+Site pictures load faster for visitors: a very small stand-in appears first, then a reasonably sized larger picture replaces it once it has loaded. The build produces stand-ins and display derivatives so the behaviour does not depend on hand-made tiny copies. The same approach applies to every image surface on the site.
 
 ## Background
 
@@ -16,7 +16,7 @@ Public visitors see pictures across the site, including:
 - Field trip posters under `/events/fieldtrips` and related event pages
 - Field trip picture thumbnails on `/events/fieldtrippictures` (each thumbnail links to a larger file)
 - Heading photo strips behind page titles (desktop only)
-- Store, interstitial, logo, and other static pages
+- Store, interstitial, logo, partner logo, social icon, QR code, and other static pages
 
 Almost all of those use plain `<img src="…">` (or equivalent) pointing at files under `public/`. There is no progressive “tiny stand-in, then full picture” behaviour today.
 
@@ -34,75 +34,93 @@ Partial size work already exists in places, but it is not the requested progress
 
 Issue: [#25](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/issues/25).
 
+Stakeholder decisions (3 December 2026): every image surface is in scope; a reusable approach must cover all of them; a blurred stand-in is preferred but other stand-in styles need human confirmation before planning locks one in; all suggested improvements below were accepted into requirements.
+
 ## Functional Requirements
 
-1. **Requested.** Pictures that are in scope show a very small, quickly loading stand-in first. The stand-in is a blurred (or similarly soft) version of the picture.
-2. **Requested.** After the larger picture has loaded, it replaces the stand-in in the same place so the visitor sees the full picture.
-3. **Requested.** The build process generates those very small stand-in files from the larger pictures. Authors do not have to create the stand-ins by hand for the progressive behaviour to work.
-4. **Implied.** Until the larger picture has loaded, the layout still reserves space for the picture so the page does not jump when the larger file appears.
-5. **Implied.** A picture that fails to load the larger file still leaves the stand-in (or an equivalent fallback) visible; the stand-in is not removed before a usable larger picture is available.
-6. **Implied.** Text alternatives and captions that already describe the picture continue to describe it after the upgrade; the stand-in does not invent a different meaning.
-7. **Implied.** Pictures that already use a deliberate small/large pair for a different interaction (for example field-trip thumbnails that link to a separate large file, or fossil-sorting gallery tiles that open a detail view) keep that interaction. Progressive stand-ins apply to the on-page picture itself where this feature covers that surface.
+1. **Requested.** Every site image surface uses the same progressive-loading approach: a very small, quickly loading stand-in first, then the larger display picture in the same place once it has loaded.
+2. **Requested.** That approach applies to all current surfaces: home page hero, event heroes, announcement and other body images, Fossil Friday (including the client-rendered home block), fossil-sorting gallery and detail images, field-trip posters, field-trip picture gallery images, heading backgrounds, store and interstitial photos, partner logos, social icons, QR codes, and other static-page images.
+3. **Requested.** Prefer a blurred stand-in. Other super-small stand-in styles (for example pixelated or solid low-detail) are acceptable in principle, but planning must get human confirmation before locking the stand-in style.
+4. **Requested.** After the larger picture has loaded, it replaces the stand-in in the same place so the visitor sees the full display picture.
+5. **Requested.** The build process generates the stand-in files from the source pictures. Authors do not have to create the stand-ins by hand for the progressive behaviour to work.
+6. **Requested.** The build also compresses or resizes oversized full-size pictures into reasonably sized display derivatives. Visitors must not be left downloading multi-megabyte originals as the “larger” picture after the stand-in upgrades.
+7. **Requested.** Where browsers allow it, the larger on-page pictures are served in a modern format such as WebP (with a suitable fallback), similar in spirit to the heading-background strips.
+8. **Requested.** Below-the-fold pictures are lazy-loaded so off-screen large files are not requested until needed.
+9. **Requested.** Delivery order prioritizes the heaviest public surfaces first—event heroes, Fossil Friday, field-trip posters, announcement media, and the home page hero—while the reusable approach remains applicable to every image surface.
+10. **Requested.** The build fails when an in-scope picture is missing its generated stand-in (or other required generated derivative), so deploy cannot ship a broken progressive image.
+11. **Requested.** The home page hero uses a true tiny stand-in instead of serving `warner_1_low.jpg` (~1 MB) as the first paint.
+12. **Requested.** Content-author documentation and `/add-event` state where originals live and that stand-ins (and display derivatives) are generated, so new large uploads keep working without hand-made `-small` files.
+13. **Implied.** Until the larger picture has loaded, the layout still reserves space for the picture so the page does not jump when the larger file appears.
+14. **Implied.** A picture that fails to load the larger file still leaves the stand-in (or an equivalent fallback) visible; the stand-in is not removed before a usable larger picture is available.
+15. **Implied.** Text alternatives and captions that already describe the picture continue to describe it after the upgrade; the stand-in does not invent a different meaning.
+16. **Implied.** Pictures that already use a deliberate small/large pair for a different interaction (for example field-trip thumbnails that link to a separate large file, or fossil-sorting gallery tiles that open a detail view) keep that interaction. Progressive stand-ins apply to the on-page picture itself.
+17. **Implied.** Already-optimized paths (heading-background strips, fossil-sorting `-thumbnail` tiles, hand-made field-trip Small/Big pairs, ad hoc `-small` / `_low` files) are brought under the same progressive approach rather than left as permanent exceptions.
+18. **Implied.** Client-rendered Fossil Friday images on the home page still show a stand-in before the display file loads after the fetch.
 
 ## Non-functional Requirements
 
 1. The stand-in is small enough to appear quickly on a typical visitor connection; the issue describes it as “super quick” and “super-small.”
-2. Generating stand-ins is part of the process that produces a deployable site build, so a fresh build does not ship pictures that expect stand-ins without having them.
-3. Existing page content that already shows pictures continues to show those same pictures; only the loading presentation changes for in-scope images.
+2. Generating stand-ins and display derivatives is part of the process that produces a deployable site build, so a fresh build does not ship pictures that expect those files without having them.
+3. Existing page content that already shows pictures continues to show those same pictures; only the loading presentation and served file sizes/formats change.
+4. The reusable approach can be applied uniformly as remaining surfaces are wired, including surfaces adopted after the heaviest ones.
 
 ## Business Rules
 
-1. The larger picture remains the authoritative visual. The stand-in is temporary presentation, not a replacement asset authors edit separately as content.
+1. The larger display picture remains the authoritative visual. The stand-in is temporary presentation, not a replacement asset authors edit separately as content.
 2. Stand-ins are derived from the pictures they represent. They are not unrelated placeholders or stock images.
-3. Scope of which picture sets must get this behaviour is not fixed by the issue beyond “most of them” being too large; see Open Questions.
+3. Scope is every visitor-facing site image surface listed above, including non-photographic raster assets such as partner logos, social icons, and QR codes.
+4. A blurred stand-in is the preferred style. Planning must not choose a non-blurred stand-in style without human confirmation.
+5. Oversized originals are not an acceptable long-term “larger” picture for the upgrade step; a compressed or resized display derivative is required.
 
 ## Acceptance Criteria
 
-1. For an in-scope picture, the first paint of that picture slot shows the tiny stand-in, not the multi-megabyte source file alone.
-2. Once the larger file has loaded, the visitor sees that larger picture in the same slot.
-3. Running the site build (or the documented build step that generates stand-ins as part of producing the site) creates the stand-in files for in-scope pictures that need them.
+1. For every in-scope picture surface, the first paint of that picture slot shows the tiny stand-in, not a multi-megabyte source file alone.
+2. Once the larger display file has loaded, the visitor sees that picture in the same slot.
+3. Running the site build creates the stand-in and display-derivative files for pictures that need them.
 4. Removing a hand-made tiny copy is not required for the progressive behaviour when the build generates the stand-in.
 5. An in-scope picture keeps its existing alt text (and caption when it has one) after the larger file appears.
 6. Surfaces that already open a separate larger file from a thumbnail still do so; progressive loading does not remove that link or detail view.
+7. Below-the-fold pictures are not requested until they are needed (lazy-loaded).
+8. Where the browser supports it, the larger on-page picture is available in a modern format such as WebP, with a working fallback.
+9. A build that is missing a required stand-in or display derivative for an in-scope picture fails.
+10. The home page hero’s first paint is a true tiny stand-in, not `warner_1_low.jpg` as the only served file.
+11. `/add-event` and author-facing docs describe originals versus generated stand-ins/display derivatives.
+12. Event heroes, Fossil Friday, field-trip posters, announcement media, and the home page hero are covered no later than other surfaces in the delivery order.
+13. Planning records a human confirmation of the stand-in style before implementation locks blurred versus another accepted style.
 
 ## Edge Cases
 
-1. A picture that is already very small: it may still receive a stand-in, or it may be left as-is if the stand-in would not improve loading; behaviour for already-small files is unresolved (Open Questions).
-2. Vector logos and decorative icons that are not photographic content may be out of scope (Open Questions).
-3. Heading backgrounds already use a different optimization path and may be in or out of this progressive pattern (Open Questions).
-4. Markdown or HTML body images inside event and announcement content use the same public paths as other pictures; whether they are in the first delivery of this feature is unresolved (Open Questions).
-5. Client-rendered Fossil Friday images on the home page load after a fetch; progressive behaviour there must still show a stand-in before the large file if Fossil Friday is in scope.
+1. A picture that is already very small may still receive a stand-in, or may skip a useless stand-in if the stand-in would not improve loading; either is fine as long as the reusable approach decides consistently.
+2. SVG logos and other vector assets are not raster images; they stay outside the stand-in/display-derivative pipeline unless later brought in explicitly.
+3. Heading backgrounds already use a different optimization path; they must still fit the same progressive approach (or an equivalent that meets the same visitor-facing rules) rather than remain a permanent exception.
+4. Markdown or HTML body images inside event and announcement content are in scope and use the same approach.
+5. Client-rendered Fossil Friday images on the home page load after a fetch; progressive behaviour there still shows a stand-in before the display file.
 
 ## Out of Scope
 
-1. Redesigning page layouts, galleries, or lightbox behaviour beyond wiring progressive loading for in-scope pictures.
+1. Redesigning page layouts, galleries, or lightbox behaviour beyond wiring progressive loading, display derivatives, lazy-loading, and format fallbacks for site images.
 2. Changing which pictures authors attach to events, Fossil Friday entries, or announcements.
-3. Guaranteeing a specific maximum byte size for the full-resolution originals (the issue asks for tiny stand-ins and faster perceived loading; compressing or replacing every original is not stated as required).
-4. Non-image media (PDF abstracts, videos, SVGs used as logos) unless later accepted under Suggested Improvements or Open Questions.
+3. Non-image media (PDF abstracts, videos) and SVG assets, unless a later change brings them in.
 
 ## Suggested Improvements
 
-1. **Technical.** Compress or resize the full-size originals that remain several megabytes after progressive loading is added. Stand-ins fix perceived load; visitors still eventually download the large file. That keeps bandwidth and mobile data high on event, Fossil Friday, field-trip, and announcement pages.
-2. **Technical.** Serve modern formats (for example WebP) for the larger on-page pictures where browsers allow it, similar to the heading-background strips. That reduces the eventual payload of the upgrade step.
-3. **Technical.** Lazy-load below-the-fold pictures so off-screen large files are not requested until needed. Fossil sorting already lazy-loads some tiles; most other `<img>` tags do not.
-4. **User experience.** Prioritize the heaviest public surfaces first: event heroes, Fossil Friday, field-trip posters, announcement media, and the home page hero. Those folders hold many of the multi-megabyte files visitors hit on common journeys.
-5. **Technical.** Fail the build when an in-scope picture is missing its generated stand-in, so deploy cannot ship a broken progressive image.
-6. **User experience.** Prefer a true tiny stand-in for the home page hero instead of `warner_1_low.jpg` (~1 MB), which is still large for a first paint.
-7. **Technical.** Document for content authors (and `/add-event`) where originals live and that stand-ins are generated, so new large uploads keep working without hand-made `-small` files.
+None currently. All earlier suggestions were accepted on 3 December 2026 and moved into Functional Requirements.
 
 ## Open Questions
 
-1. **High.** Which picture sets are in scope for the first delivery? Candidates from current usage: event heroes, Fossil Friday, announcement/body images, field-trip posters, home page hero, fossil-sorting full images, field-trip picture gallery, store/interstitial photos, and heading backgrounds. The issue says “most of them” without listing surfaces.
-2. **High.** Must every in-scope picture use a blurred stand-in, or is any super-small stand-in (blurred, pixelated, or solid low-detail) acceptable as long as it loads quickly and upgrades to the larger picture?
-3. **Medium.** Should already-optimized paths (heading-background strips, fossil-sorting `-thumbnail` tiles, hand-made field-trip Small/Big pairs) be left alone, migrated into the same progressive system, or only partially included?
-4. **Medium.** Should the build also produce a reasonably sized “display” derivative of huge originals, or only the tiny stand-in while continuing to serve today’s full files as the larger picture?
-5. **Low.** Are non-photographic assets (partner logos, social icons, QR codes) explicitly excluded?
+1. **High.** Confirm the stand-in style before implementation locks it: blurred (preferred) versus another super-small style (pixelated, solid low-detail, or similar). Other styles are acceptable in principle only after that confirmation.
+2. **Medium.** What size/quality bounds define a “reasonably sized” display derivative (for example maximum edge length or target byte size)? Needed so compression/resize work is checkable.
 
 ## Assumptions
 
 1. “Blurred versions … display super quick and then display the larger version onload” is the core visitor-facing behaviour requested in the issue checklist.
 2. “Add something to the build process to ensure that this actually works” means stand-in generation is automated and tied to producing the site, not a one-off manual script authors may forget.
 3. **Suggestion (non-binding):** the issue mentions “makefile or something” as an example of how to wire generation. A Makefile is not required; any reliable build-integrated generation satisfies the request.
-4. The problem statement “most of them are too big” refers primarily to photographic and poster images under `public/` that pages load for visitors, not to every binary in the repository.
-5. Existing partial optimizations (heading strips, fossil-sorting thumbnails, ad hoc `-small` / `_low` files) do not close the issue, because they do not provide site-wide progressive stand-in → full image behaviour driven by the build.
-   `)
+4. **Suggestion (non-binding):** stakeholder guidance is to create a reusable component or plan that can be applied to all images, rather than one-off per-page behaviour. That shapes planning; it is not a mandate for a specific component API.
+5. Existing partial optimizations (heading strips, fossil-sorting thumbnails, ad hoc `-small` / `_low` files) do not close the issue; they must be folded into or replaced by the site-wide progressive approach.
+6. “All” surfaces means every visitor-facing raster image use on the site, including logos, icons, and QR codes, delivered with heaviest surfaces first.
+
+## Change log
+
+- **3 December 2026:** Initial specification from issue #25.
+- **3 December 2026:** Stakeholder answers: scope is all image surfaces with a reusable approach; blurred stand-in preferred, confirm before locking another style; accepted all suggested improvements (display compression/resize, modern formats, lazy-load, heaviest-first delivery, build failure on missing derivatives, home hero tiny stand-in, author/`/add-event` docs). Moved those into Functional Requirements. Resolved prior scope, migration, display-derivative, and non-photographic open questions. Left stand-in-style confirmation and display size/quality bounds open.
