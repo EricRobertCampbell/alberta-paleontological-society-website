@@ -1,4 +1,5 @@
 import type { EventFrontmatter } from '../content/config'
+import { getTodayString } from './functions'
 
 export interface RenderedEvent {
     remarkPluginFrontmatter: any
@@ -48,6 +49,36 @@ export const getStartDate = (frontmatter: any): string => {
 }
 
 /**
+ * True when the local calendar date falls on or between the event's start and
+ * end calendar dates (inclusive). Missing end uses start. Missing start is never today.
+ */
+export function eventOverlapsDate(
+    frontmatter: Pick<
+        EventFrontmatter,
+        'start' | 'end' | 'startDate' | 'endDate'
+    >,
+    dateString: string
+): boolean {
+    const startDate = getStartDate(frontmatter)
+    if (!startDate) {
+        return false
+    }
+    const endDate = getEndDate(frontmatter) || startDate
+    return dateString >= startDate && dateString <= endDate
+}
+
+/**
+ * Keep events whose date range includes the given calendar date.
+ */
+export function filterEventsOverlappingDate<
+    T extends { remarkPluginFrontmatter: any },
+>(events: T[], dateString: string): T[] {
+    return events.filter((event) =>
+        eventOverlapsDate(event.remarkPluginFrontmatter, dateString)
+    )
+}
+
+/**
  * Generator function that creates event sorting functions based on sort order
  * @param ascending - true for ascending (earliest first), false for descending (latest first)
  * @returns A sorting function for events
@@ -81,11 +112,7 @@ export const sortEventsDesc = sortEventsGenerator(false)
 export function sortEventsByDate<T extends { remarkPluginFrontmatter: any }>(
     events: T[]
 ): EventsSortResult<T> {
-    // Get current date for server-side filtering
-    const today = new Date()
-    const offset = today.getTimezoneOffset()
-    const todayWithOffset = new Date(today.getTime() - offset * 60 * 1000)
-    const todayString = todayWithOffset.toISOString().split('T')[0]
+    const todayString = getTodayString()
 
     const upcomingEvents: T[] = []
     const pastEvents: T[] = []

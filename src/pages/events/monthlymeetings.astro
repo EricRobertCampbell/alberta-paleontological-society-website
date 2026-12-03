@@ -7,6 +7,7 @@ import Layout from "../../layouts/Layout.astro";
 import EmailLink from "../../components/EmailLink.astro";
 import HeadingWithBackground from "../../components/HeadingWithBackground.astro";
 import Event from "../../components/Event.astro";
+import TodaysEvents from "../../components/TodaysEvents.astro";
 import { roles } from '../../utility/constants'
 
 const allEvents = await getCollection("events");
@@ -80,6 +81,8 @@ if (!programCoordinator) {
 			>Parking map - Lincoln Park Campus, Mount Royal University</a
 		>
 	</p>
+
+	<TodaysEvents events={monthlyMeetingEvents} />
 
 	{upcomingEvents.length > 0 ? (
 		<>

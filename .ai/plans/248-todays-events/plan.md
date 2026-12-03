@@ -1,4 +1,6 @@
-Status: Draft
+Status: Done
+
+Approved 2026-12-03 by `/runthrough-feature` after plan review (non-blocking Important Issues folded into this plan). Implementing 2026-12-03. Done 2026-12-03.
 
 # Plan
 
@@ -11,8 +13,9 @@ Requirements: `.ai/requirements/248-todays-events.md`.
 ## Scope
 
 - Shared calendar-date overlap helper (and filter) on event date utilities.
-- Rewrite `TodaysEvents.astro` as a server-rendered section that renders `Event` cards for overlapping items and hides itself when empty.
+- Rewrite `TodaysEvents.astro` as a server-rendered section that renders `Event` cards for overlapping items and hides itself when empty. Forward the `withRegistrationDeadlines` list-item fields to `Event`: `remarkPluginFrontmatter`, `Content`, `anchorId`, `sourceSlug`, `sourceTitle`, `isRegistrationDeadline`.
 - Wire that component on home, `/events/`, monthly meetings, field trips, and fossil sorting, each passing its existing host/type-filtered list after `withRegistrationDeadlines`.
+- On the home page, build an APS + `withRegistrationDeadlines` pool for today separately from the existing Next Event candidate filter (`start >= now` / `startDate >= today`); do not reuse the Next Event candidate list for today.
 - Colocated Vitest coverage for the overlap helper.
 - Remove the client-side DOM-moving today script.
 

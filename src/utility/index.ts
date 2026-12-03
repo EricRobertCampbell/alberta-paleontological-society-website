@@ -14,4 +14,6 @@ export {
     sortEventsDesc,
     getEndDate,
     getStartDate,
+    eventOverlapsDate,
+    filterEventsOverlappingDate,
 } from './eventSorting'

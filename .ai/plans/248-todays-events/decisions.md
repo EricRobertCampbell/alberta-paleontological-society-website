@@ -51,3 +51,9 @@
 ## Assumption: Home today pool ignores the Next Event time filter
 
 Home Next Event candidates require `start >= now` for timed events. Today’s section instead includes any APS (+ deadline) entry whose calendar range includes today, including an in-progress multi-day event. This matches the requirements’ calendar-date definition and is recorded so implementers do not reuse the Next Event filter for today.
+
+## Decision: `/runthrough-feature` approved the plan after review
+
+**Choice:** Treat the 2026-12-03 plan review recommendation of approve as approval; fold the two Important Issues into `plan.md` / `checklist.md` before coding.
+
+**Why:** Runthrough autonomy override; issues were non-blocking documentation gaps, not product unknowns.

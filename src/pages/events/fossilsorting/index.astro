@@ -10,6 +10,7 @@ import EmailLink from "../../../components/EmailLink.astro";
 import PhoneLink from "../../../components/PhoneLink.astro";
 import HeadingWithBackground from "../../../components/HeadingWithBackground.astro";
 import Event from "../../../components/Event.astro";
+import TodaysEvents from "../../../components/TodaysEvents.astro";
 import Alert from '../../../components/Alert.astro';
 import { roles} from '../../../utility/constants';
 
@@ -60,9 +61,10 @@ const fossilSortingEvents = renderedEvents.filter((e) => {
 	return e.remarkPluginFrontmatter.type === "Fossil Sorting";
 });
 
+const fossilSortingWithDeadlines = withRegistrationDeadlines(fossilSortingEvents)
 // Sort events into past and upcoming using utility function
 const { upcomingEvents, pastEvents } = sortEventsByDate(
-	withRegistrationDeadlines(fossilSortingEvents)
+	fossilSortingWithDeadlines
 );
 ---
 
@@ -170,6 +172,8 @@ const { upcomingEvents, pastEvents } = sortEventsByDate(
 			Prefer pictures instead? Explore the <a href="/events/fossilsorting/images/">Fossil Sorting image gallery</a> for recent highlights.
 		</p>
 	</Alert>
+
+	<TodaysEvents events={fossilSortingWithDeadlines} />
 
 	<h2>Upcoming Fossil Sorting Sessions</h2>
 	{upcomingEvents.length > 0 ? (
