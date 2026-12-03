@@ -105,4 +105,4 @@ Issue: [#25](https://github.com/EricRobertCampbell/alberta-paleontological-socie
 3. **Suggestion (non-binding):** the issue mentions “makefile or something” as an example of how to wire generation. A Makefile is not required; any reliable build-integrated generation satisfies the request.
 4. The problem statement “most of them are too big” refers primarily to photographic and poster images under `public/` that pages load for visitors, not to every binary in the repository.
 5. Existing partial optimizations (heading strips, fossil-sorting thumbnails, ad hoc `-small` / `_low` files) do not close the issue, because they do not provide site-wide progressive stand-in → full image behaviour driven by the build.
-`)
+   `)
