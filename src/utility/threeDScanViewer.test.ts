@@ -1,6 +1,9 @@
+import * as THREE from 'three'
 import { describe, expect, it, vi } from 'vitest'
 import {
     createStoppableRenderLoop,
+    disposeObject3D,
+    handleLoadedGltfScene,
     wireThreeDScanDialog,
 } from './threeDScanViewer'
 
@@ -137,5 +140,68 @@ describe('wireThreeDScanDialog', () => {
 
         dialog.close()
         expect(secondStop).toHaveBeenCalledTimes(1)
+    })
+})
+
+describe('handleLoadedGltfScene', () => {
+    it('discards a late-loaded model when the session is already stopped', () => {
+        const session = createStoppableRenderLoop({
+            setAnimationLoop: vi.fn(),
+            animate: vi.fn(),
+            dispose: vi.fn(),
+        })
+        session.stop()
+
+        const geometry = new THREE.BoxGeometry()
+        const texture = new THREE.Texture()
+        const material = new THREE.MeshBasicMaterial({ map: texture })
+        const root = new THREE.Mesh(geometry, material)
+        const disposeGeometry = vi.spyOn(geometry, 'dispose')
+        const disposeMaterial = vi.spyOn(material, 'dispose')
+        const disposeTexture = vi.spyOn(texture, 'dispose')
+        const onActive = vi.fn()
+
+        handleLoadedGltfScene({
+            session,
+            sceneRoot: root,
+            onActive,
+        })
+
+        expect(onActive).not.toHaveBeenCalled()
+        expect(disposeGeometry).toHaveBeenCalledTimes(1)
+        expect(disposeMaterial).toHaveBeenCalledTimes(1)
+        expect(disposeTexture).toHaveBeenCalledTimes(1)
+    })
+
+    it('adopts the model when the session is still active', () => {
+        const session = createStoppableRenderLoop({
+            setAnimationLoop: vi.fn(),
+            animate: vi.fn(),
+            dispose: vi.fn(),
+        })
+        const root = new THREE.Object3D()
+        const onActive = vi.fn()
+
+        handleLoadedGltfScene({
+            session,
+            sceneRoot: root,
+            onActive,
+        })
+
+        expect(onActive).toHaveBeenCalledWith(root)
+    })
+})
+
+describe('disposeObject3D', () => {
+    it('disposes textures referenced by materials', () => {
+        const geometry = new THREE.BoxGeometry()
+        const texture = new THREE.Texture()
+        const material = new THREE.MeshBasicMaterial({ map: texture })
+        const root = new THREE.Mesh(geometry, material)
+        const disposeTexture = vi.spyOn(texture, 'dispose')
+
+        disposeObject3D(root)
+
+        expect(disposeTexture).toHaveBeenCalledTimes(1)
     })
 })

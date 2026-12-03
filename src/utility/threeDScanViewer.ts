@@ -25,6 +25,12 @@ type CreateThreeDScanSessionParams = {
     filename: string
 }
 
+type HandleLoadedGltfSceneParams = {
+    session: ThreeDScanSession
+    sceneRoot: THREE.Object3D
+    onActive: (root: THREE.Object3D) => void
+}
+
 export function wireThreeDScanDialog({
     dialog,
     openButton,
@@ -110,23 +116,24 @@ export function createThreeDScanSession({
     loader.load(
         modelUrl,
         (gltf) => {
-            if (session.isStopped()) {
-                disposeObject3D(gltf.scene)
-                return
-            }
+            handleLoadedGltfScene({
+                session,
+                sceneRoot: gltf.scene,
+                onActive: (root) => {
+                    model = root
+                    scene.add(model)
 
-            model = gltf.scene
-            scene.add(model)
+                    const box = new THREE.Box3().setFromObject(model)
+                    const center = box.getCenter(new THREE.Vector3())
+                    model.position.sub(center)
 
-            const box = new THREE.Box3().setFromObject(model)
-            const center = box.getCenter(new THREE.Vector3())
-            model.position.sub(center)
-
-            camera.position.set(0.1, 0.1, 0.1)
-            camera.lookAt(new THREE.Vector3(0, 0, 0))
-            camera.updateProjectionMatrix()
-            controls.update()
-            renderer.render(scene, camera)
+                    camera.position.set(0.1, 0.1, 0.1)
+                    camera.lookAt(new THREE.Vector3(0, 0, 0))
+                    camera.updateProjectionMatrix()
+                    controls.update()
+                    renderer.render(scene, camera)
+                },
+            })
         },
         undefined,
         (error) => {
@@ -166,7 +173,19 @@ export function createStoppableRenderLoop({
     }
 }
 
-function disposeObject3D(root: THREE.Object3D): void {
+export function handleLoadedGltfScene({
+    session,
+    sceneRoot,
+    onActive,
+}: HandleLoadedGltfSceneParams): void {
+    if (session.isStopped()) {
+        disposeObject3D(sceneRoot)
+        return
+    }
+    onActive(sceneRoot)
+}
+
+export function disposeObject3D(root: THREE.Object3D): void {
     root.traverse((object) => {
         const mesh = object as THREE.Mesh
         if (mesh.geometry) {
@@ -178,10 +197,19 @@ function disposeObject3D(root: THREE.Object3D): void {
         }
         if (Array.isArray(material)) {
             for (const entry of material) {
-                entry.dispose()
+                disposeMaterial(entry)
             }
             return
         }
-        material.dispose()
+        disposeMaterial(material)
     })
+}
+
+function disposeMaterial(material: THREE.Material): void {
+    for (const value of Object.values(material)) {
+        if (value instanceof THREE.Texture) {
+            value.dispose()
+        }
+    }
+    material.dispose()
 }
