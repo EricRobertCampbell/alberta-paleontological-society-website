@@ -38,9 +38,9 @@ describe('commitlint content type', () => {
         expect(fix.valid).toBe(true)
         expect(feat.valid).toBe(true)
         expect(unknown.valid).toBe(false)
-        expect(
-            unknown.errors.some((error) => error.name === 'type-enum')
-        ).toBe(true)
+        expect(unknown.errors.some((error) => error.name === 'type-enum')).toBe(
+            true
+        )
     })
 })
 
