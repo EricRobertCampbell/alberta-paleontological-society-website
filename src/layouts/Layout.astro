@@ -60,6 +60,26 @@ const ogImageUrl = new URL("/logos/aps-logo-black.png", Astro.url);
 			</main>
 		</div>
 		<Footer />
+		<script>
+			function markProgressiveImagesLoaded() {
+				document
+					.querySelectorAll('[data-progressive-full]')
+					.forEach((node) => {
+						const img = node as HTMLImageElement
+						const mark = () => img.classList.add('is-loaded')
+						if (img.complete && img.naturalWidth > 0) {
+							mark()
+						} else {
+							img.addEventListener('load', mark, { once: true })
+						}
+					})
+			}
+			markProgressiveImagesLoaded()
+			document.addEventListener(
+				'astro:page-load',
+				markProgressiveImagesLoaded
+			)
+		</script>
 	</body>
 </html>
 <style is:global>

@@ -1,0 +1,154 @@
+---
+/**
+ * Blurred LQIP stand-in that upgrades to a WebP/JPEG display derivative.
+ * Derivatives come from `npm run generate-optimized-images` under /_opt/.
+ */
+import { existsSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import {
+	getOptimizedDerivativeUrls,
+	normalizeSiteImagePath,
+	resolvePublicFilePath,
+} from '../utility/optimizedImage'
+
+interface Props {
+	src: string
+	alt: string
+	class?: string
+	id?: string
+	loading?: 'lazy' | 'eager'
+	fetchpriority?: 'high' | 'low' | 'auto'
+	/** When true, omit lazy loading (e.g. LCP hero). */
+	priority?: boolean
+}
+
+const {
+	src,
+	alt,
+	class: className,
+	id,
+	loading,
+	fetchpriority,
+	priority = false,
+} = Astro.props
+
+const sitePath = normalizeSiteImagePath(src)
+if (!sitePath) {
+	throw new Error(`ProgressiveImage: invalid src "${src}"`)
+}
+
+const urls = getOptimizedDerivativeUrls(sitePath)
+const publicRoot = join(process.cwd(), 'public')
+const metaFs = resolvePublicFilePath(urls.metaSrc, publicRoot)
+
+let width: number | undefined
+let height: number | undefined
+if (metaFs && existsSync(metaFs)) {
+	try {
+		const meta = JSON.parse(readFileSync(metaFs, 'utf8')) as {
+			width?: number
+			height?: number
+		}
+		width = meta.width
+		height = meta.height
+	} catch {
+		// meta optional at first paint in odd local states
+	}
+}
+
+const resolvedLoading = priority ? 'eager' : loading ?? 'lazy'
+const resolvedFetch =
+	fetchpriority ?? (priority ? 'high' : undefined)
+
+const blurFs = resolvePublicFilePath(urls.blurSrc, publicRoot)
+const webpFs = resolvePublicFilePath(urls.webpSrc, publicRoot)
+const jpegFs = resolvePublicFilePath(urls.jpegSrc, publicRoot)
+const derivativesReady =
+	!!blurFs &&
+	!!webpFs &&
+	!!jpegFs &&
+	existsSync(blurFs) &&
+	existsSync(webpFs) &&
+	existsSync(jpegFs)
+---
+
+{
+	derivativesReady ? (
+		<span class:list={['progressive-image', className]} id={id}>
+			<img
+				class="progressive-image__blur"
+				src={urls.blurSrc}
+				alt={alt}
+				width={width}
+				height={height}
+				decoding="async"
+			/>
+			<picture>
+				<source type="image/webp" srcset={urls.webpSrc} />
+				<source type="image/jpeg" srcset={urls.jpegSrc} />
+				<img
+					class="progressive-image__full"
+					src={urls.jpegSrc}
+					alt={alt}
+					width={width}
+					height={height}
+					loading={resolvedLoading}
+					decoding="async"
+					fetchpriority={resolvedFetch}
+					data-progressive-full="true"
+				/>
+			</picture>
+		</span>
+	) : (
+		<img
+			class={className}
+			id={id}
+			src={sitePath}
+			alt={alt}
+			width={width}
+			height={height}
+			loading={resolvedLoading}
+			decoding="async"
+			fetchpriority={resolvedFetch}
+		/>
+	)
+}
+
+<style>
+	.progressive-image {
+		display: inline-block;
+		position: relative;
+		max-width: 100%;
+		line-height: 0;
+	}
+
+	.progressive-image__blur,
+	.progressive-image__full {
+		max-width: 100%;
+		height: auto;
+	}
+
+	.progressive-image__blur {
+		display: block;
+		filter: blur(8px);
+		transform: scale(1.05);
+	}
+
+	.progressive-image picture {
+		position: absolute;
+		inset: 0;
+	}
+
+	.progressive-image__full {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+		opacity: 0;
+		transition: opacity 0.25s ease;
+	}
+
+	.progressive-image__full.is-loaded {
+		opacity: 1;
+	}
+</style>

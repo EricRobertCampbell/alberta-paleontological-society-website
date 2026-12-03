@@ -4,6 +4,7 @@ export const prerender = true
 import Layout from '../../../layouts/Layout.astro'
 import HeadingWithBackground from '../../../components/HeadingWithBackground.astro'
 import EmailLink from '../../../components/EmailLink.astro'
+import ProgressiveImage from '../../../components/ProgressiveImage.astro'
 
 const internalNavLinks: Array<{title: string, id: string}> = [
 	{
@@ -146,8 +147,8 @@ Sciences, Arizona State University, Tempe Arizona
 		<td style="vertical-align: top;">3:30 – 4:30 pm</td>
 		<td style="vertical-align: top;">Tyrant Lizard Kings and Queens: A Tale of Canadian T. rexes.<br><em>Dr. Emily Bamforth, Philip J. Currie Dinosaur Museum</em> <br />
 	  <div style="display: flex; flex-direction: row; align-items: center; justify-content: flex-start; gap: calc(4 * var(--theme-spacing-base)); margin-bottom: calc(2 * var(--theme-spacing-base)); padding-top: calc(2 * var(--theme-spacing-base))">
-		<a class="reset-link-style" href="https://www.instagram.com/EL_Bamforth/" style="display: flex; flex-direction: row; align-items: center; gap: var(--theme-spacing-base); text-decoration: none;"><img height="25" src="/logos/socials/Instagram_Glyph_Gradient.png" />@EL_Bamforth</a>
-		<a class="reset-link-style" href="https://www.instagram.com/curriemuseum/" style="display: flex; flex-direction: row; align-items: center; gap: var(--theme-spacing-base); text-decoration: none;"><img height="25" src="/logos/socials/Instagram_Glyph_Gradient.png" />@curriemuseum</a>
+		<a class="reset-link-style" href="https://www.instagram.com/EL_Bamforth/" style="display: flex; flex-direction: row; align-items: center; gap: var(--theme-spacing-base); text-decoration: none;"><span style="height: 25px; display: inline-block;"><ProgressiveImage src="/logos/socials/Instagram_Glyph_Gradient.png" alt="" /></span>@EL_Bamforth</a>
+		<a class="reset-link-style" href="https://www.instagram.com/curriemuseum/" style="display: flex; flex-direction: row; align-items: center; gap: var(--theme-spacing-base); text-decoration: none;"><span style="height: 25px; display: inline-block;"><ProgressiveImage src="/logos/socials/Instagram_Glyph_Gradient.png" alt="" /></span>@curriemuseum</a>
 		<a class="reset-link-style" href="https://dinomuseum.ca/" style="display: flex; flex-direction: row; align-items: center; gap: var(--theme-spacing-base); text-decoration: none;"><img height="25" src="/logos/website.svg" />Philip J. Currie Dinosaur Museum</a>
 		</div>
 	  </td>

@@ -1,3 +1,6 @@
+---
+import ProgressiveImage from '../../../components/ProgressiveImage.astro';
+---
 <!doctype html>
 <html lang="en">
 	<head>
@@ -87,7 +90,9 @@
 							Identify the following fossil found during one of our microfossil sorting sessions.
 						</p>
 						<div class="fragment fade-in">
-							<img style="max-height: 50vh;" src="/trivia/2024/fishFinSpine.jpeg"/>
+							<span style="max-height: 50vh; display: inline-block;">
+								<ProgressiveImage src="/trivia/2024/fishFinSpine.jpeg" alt="" />
+							</span>
 						</div>
 					</section>
 					<section>
@@ -189,8 +194,10 @@
 						<p >
 							Identify the following fossil found during one of our microfossil sorting sessions.
 						</p>
-						<div >
-							<img style="max-height: 30vh;" src="/trivia/2024/fishFinSpine.jpeg"/>
+						<div>
+							<span style="max-height: 30vh; display: inline-block;">
+								<ProgressiveImage src="/trivia/2024/fishFinSpine.jpeg" alt="" />
+							</span>
 						</div>
 						<p style="color: red;" class="fragment fade-in">
 							Fish fin spine

@@ -3,6 +3,7 @@ interface Props {
 	size?: number;
 }
 import { SOCIAL_MEDIA_LINKS } from '../utility/constants';
+import ProgressiveImage from './ProgressiveImage.astro';
 
 const { size = 1 } = Astro.props;
 ---
@@ -12,16 +13,16 @@ const { size = 1 } = Astro.props;
 		<img class="socials-logo" src="/logos/socials/mastodon-logo-purple.svg" alt="Mastodon Logo" />
 	</a>
 	<a class="reset-link-style" href={SOCIAL_MEDIA_LINKS.bsky}>
-		<img class="socials-logo" src="/logos/socials/bluesky_media_kit_logo_transparent_1.png" alt="Bluesky Logo" />
+		<ProgressiveImage class="socials-logo" src="/logos/socials/bluesky_media_kit_logo_transparent_1.png" alt="Bluesky Logo" />
 	</a>
 	<a class="reset-link-style"   href={SOCIAL_MEDIA_LINKS.instagram}>
-		<img class="socials-logo" src="/logos/socials/Instagram_Glyph_Gradient.png" alt="Instgram Logo" />
+		<ProgressiveImage class="socials-logo" src="/logos/socials/Instagram_Glyph_Gradient.png" alt="Instgram Logo" />
 	</a>
 	<a class="reset-link-style" href={SOCIAL_MEDIA_LINKS.facebook}>
-		<img class="socials-logo" src="/logos/socials/Facebook_Logo_Primary.png" alt="Facebook Logo" />
+		<ProgressiveImage class="socials-logo" src="/logos/socials/Facebook_Logo_Primary.png" alt="Facebook Logo" />
 	</a>
 	<a class="reset-link-style" href={SOCIAL_MEDIA_LINKS.youtube}>
-		<img class="socials-logo" src="/logos/socials/youtube_social_icon_red.png" alt="Facebook Logo" />
+		<ProgressiveImage class="socials-logo" src="/logos/socials/youtube_social_icon_red.png" alt="YouTube Logo" />
 	</a>
 </div>
 

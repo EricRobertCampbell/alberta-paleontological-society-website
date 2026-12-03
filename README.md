@@ -78,9 +78,12 @@ src/
 public/                # Static assets
 ├── bulletinArchives/  # PDF bulletins
 ├── assets/            # Images
+├── _opt/              # Generated blur/display derivatives (gitignored; `npm run generate-optimized-images`)
 ├── fossilCollection/  # 3D model files
 └── scripts/           # Client-side JavaScript
 ```
+
+`npm run build` and `npm run dev` run `generate-optimized-images` first so progressive images have blur + WebP/JPEG display files under `public/_opt/`.
 
 ## Content Collections
 

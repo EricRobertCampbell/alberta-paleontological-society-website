@@ -3,6 +3,7 @@ export const prerender = true;
 
 import Layout from "../../layouts/Layout.astro";
 import HeadingWithBackgrounds from "../../components/HeadingWithBackground.astro";
+import ProgressiveImage from "../../components/ProgressiveImage.astro";
 
 interface FieldTripPictures {
 	title: string;
@@ -89,7 +90,7 @@ const allPictures: Array<FieldTripPictures> = [
 									return (
 										<figure>
 											<a class="reset-link-style" href={picture.location}>
-												<img
+												<ProgressiveImage
 													src={picture.thumbnail}
 													alt={picture.caption}
 												/>

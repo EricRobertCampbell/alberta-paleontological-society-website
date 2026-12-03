@@ -3,25 +3,29 @@
     "type": "module",
     "version": "1.223.3",
     "scripts": {
-        "dev": "TZ=UTC astro dev",
+        "dev": "npm run generate-optimized-images && TZ=UTC astro dev",
         "start": "astro dev",
-        "build": "astro build",
+        "build": "npm run generate-optimized-images && astro build",
         "preview": "astro preview",
         "astro": "astro",
         "test": "vitest",
         "coverage": "vitest run --coverage",
         "generate-thumbnails": "tsx scripts/generate-thumbnails.ts",
-        "generate-heading-backgrounds": "tsx scripts/generate-heading-backgrounds.ts"
+        "generate-heading-backgrounds": "tsx scripts/generate-heading-backgrounds.ts",
+        "generate-optimized-images": "tsx scripts/generate-optimized-images.ts"
     },
     "dependencies": {
+        "@astrojs/markdown-remark": "^7.3.10",
         "@astrojs/netlify": "^8.2.14",
         "astro": "^7.4.13",
         "chart.js": "^4.5.1",
-        "three": "^0.167.1"
+        "three": "^0.167.1",
+        "unist-util-visit": "^5.2.0"
     },
     "devDependencies": {
         "@commitlint/cli": "^17.7.2",
         "@commitlint/config-conventional": "^17.7.0",
+        "@types/hast": "^3.0.5",
         "husky": "^8.0.3",
         "prettier": "^3.10.1",
         "prettier-plugin-astro": "^1.1.2",

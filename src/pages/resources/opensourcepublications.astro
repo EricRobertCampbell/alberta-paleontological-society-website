@@ -3,6 +3,7 @@ export const prerender = true;
 
 import Layout from "../../layouts/Layout.astro";
 import HeadingWithBackground from "../../components/HeadingWithBackground.astro";
+import ProgressiveImage from "../../components/ProgressiveImage.astro";
 ---
 
 <Layout subtitle="Open Source Publications">
@@ -28,11 +29,12 @@ import HeadingWithBackground from "../../components/HeadingWithBackground.astro"
 				href="/openSourcePublications/Now%20There%20Was%20a%20Lady.pdf"
 				style="display: inline-block; line-height: 0; text-decoration: none;"
 			>
-				<img
-					src="/openSourcePublications/Now%20There%20Was%20a%20Lady.png"
-					alt="Book cover of Now There Was a Lady!, showing Hope Johnson seated in a grassy field. By Darren H. Tanke, Alberta Palaeontological Society."
-					style="max-width: 16rem; height: auto; display: block;"
-				/>
+				<span style="max-width: 16rem; height: auto; display: inline-block;">
+					<ProgressiveImage
+						src="/openSourcePublications/Now%20There%20Was%20a%20Lady.png"
+						alt="Book cover of Now There Was a Lady!, showing Hope Johnson seated in a grassy field. By Darren H. Tanke, Alberta Palaeontological Society."
+					/>
+				</span>
 			</a>
 			<p>
 				Palaeontology in Alberta owes much to the legion of dedicated

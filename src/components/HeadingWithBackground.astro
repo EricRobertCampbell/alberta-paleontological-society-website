@@ -3,14 +3,15 @@
  * Page heading with a semi-translucent photo strip behind it on desktop.
  * On viewports under 768px the image is not selected/downloaded.
  *
- * Strips are pre-cropped by `npm run generate-heading-backgrounds` using the
- * positions in `scripts/heading-backgrounds.config.ts`.
+ * Strips are pre-cropped by `npm run generate-heading-backgrounds`, then
+ * progressive blur/display derivatives come from `generate-optimized-images`.
  */
+import { getOptimizedDerivativeUrls } from '../utility/optimizedImageUrls'
+
 interface Props {
 	/**
 	 * Background id (e.g. "canyonCreek1") or a legacy path
 	 * (e.g. "/headingBackgrounds/canyonCreek1.jpg").
-	 * Resolved to optimized strip files under /headingBackgrounds/{id}.{webp,jpg}.
 	 */
 	background: string
 	opacity?: number
@@ -21,8 +22,8 @@ interface Props {
 const { background, opacity = 0.3, alt = '' } = Astro.props
 
 const backgroundId = resolveBackgroundId(background)
-const webpSrc = `/headingBackgrounds/${backgroundId}.webp`
-const jpegSrc = `/headingBackgrounds/${backgroundId}.jpg`
+const sourcePath = `/headingBackgrounds/${backgroundId}.jpg`
+const urls = getOptimizedDerivativeUrls(sourcePath)
 
 /**
  * Accepts either a bare id or a legacy public path and returns the stem used
@@ -33,6 +34,7 @@ function resolveBackgroundId(value: string): string {
 	const base = withoutQuery.split('/').pop() ?? withoutQuery
 	return base.replace(/\.(jpe?g|png|webp)$/i, '')
 }
+
 ---
 
 <div class="background-container">
@@ -40,22 +42,23 @@ function resolveBackgroundId(value: string): string {
 		<source
 			media="(min-width: 768px)"
 			type="image/webp"
-			srcset={webpSrc}
+			srcset={urls.webpSrc}
 		/>
 		<source
 			media="(min-width: 768px)"
 			type="image/jpeg"
-			srcset={jpegSrc}
+			srcset={urls.jpegSrc}
 		/>
 		{/* Tiny transparent GIF so mobile does not fetch the photo */}
 		<img
-			class="heading-background-image"
+			class="heading-background-image progressive-image__full is-loaded"
 			src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
 			alt={alt}
-			width="2000"
-			height="200"
+			width="1600"
+			height="160"
 			decoding="async"
 			fetchpriority="low"
+			style={`--heading-blur: url('${urls.blurSrc}')`}
 		/>
 	</picture>
 	<div class="heading-container">
@@ -92,6 +95,9 @@ function resolveBackgroundId(value: string): string {
 			object-position: center;
 			opacity: var(--opacityValue);
 			pointer-events: none;
+			background-image: var(--heading-blur);
+			background-size: cover;
+			background-position: center;
 		}
 
 		.heading-container {
