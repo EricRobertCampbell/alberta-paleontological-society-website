@@ -4,9 +4,9 @@ Source: `/code-review` on branch `cursor/iss-114-fix-gh-actions-node-62b8` (PR #
 
 ## Triage
 
-| ID | Summary | Severity | Likelihood | Effort | Disposition |
-| --- | --- | --- | --- | --- | --- |
-| 1 | Prefer a first-party `git push` over pinned third-party push action | S4 | L3 | E2 | **defer** |
+| ID  | Summary                                                             | Severity | Likelihood | Effort | Disposition |
+| --- | ------------------------------------------------------------------- | -------- | ---------- | ------ | ----------- |
+| 1   | Prefer a first-party `git push` over pinned third-party push action | S4       | L3         | E2     | **defer**   |
 
 ## Notes
 
