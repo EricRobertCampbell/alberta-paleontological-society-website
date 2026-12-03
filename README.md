@@ -92,6 +92,7 @@ The site uses Astro's Content Collections for structured content:
 - **bulletinVolumes**: YAML data organizing bulletins by year
 - **faqs**: Markdown content for frequently asked questions
 - **disclaimers**: Markdown content for legal/privacy sections
+- **links**: YAML data for the Resources → Links page (title, URL, optional description, section)
 - **fossils**: YAML data for the fossil collection
 - **fossilFriday**: Markdown content for Fossil Friday posts
 - **fossilSortingSpecimens**: JSON data for fossil sorting specimens
