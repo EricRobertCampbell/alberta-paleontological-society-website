@@ -14,8 +14,8 @@
 ## Verification
 
 - [x] Confirm `googleapis/release-please-action@v5` (and other pins) `action.yml` declares `node24` (Release job itself only runs on `main`)
-- [ ] Confirm on the implementation PR **Tests and Lint** run: no Node action-runtime deprecation annotation; Node install reports 22.x; job succeeds
+- [x] Confirm on the implementation PR **Tests and Lint** run: no Node action-runtime deprecation annotation; Node install reports 22.x; job succeeds ([run 47156322841](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/actions/runs/47156322841))
 
 ## Delivery
 
-- [ ] Commit on `cursor/iss-114-fix-gh-actions-node-62b8` and open a pull request into `main` that describes the changes and closes #114. Do not merge it.
+- [x] Commit on `cursor/iss-114-fix-gh-actions-node-62b8` and open a pull request into `main` that describes the changes and closes #114. Do not merge it. ([PR #310](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/pull/310))

@@ -1,4 +1,4 @@
-Status: Implementing
+Status: Done
 
 Approved: 3 December 2026 via `/runthrough-feature` (plan-review recommendation: approve; non-blocking review treated as approval).
 
