@@ -3,6 +3,7 @@ import { z } from 'astro/zod'
 import { file, glob } from 'astro/loaders'
 import { isRegistrationDeadline } from './utility/registrationDeadlineValidation'
 import { LINK_SECTIONS } from './utility/linkSections'
+import { isHttpOrHttpsUrl } from './utility/isHttpOrHttpsUrl'
 
 /*
  * Events
@@ -270,7 +271,9 @@ export type FossilFridayImage = z.infer<typeof fossilFridayImageSchema>
  */
 const linksSchema = z.object({
     title: z.string(),
-    url: z.string().url(),
+    url: z.string().refine(isHttpOrHttpsUrl, {
+        message: 'URL must be an http or https address',
+    }),
     description: z.string().optional(),
     section: z.enum(LINK_SECTIONS),
     order: z.number(),

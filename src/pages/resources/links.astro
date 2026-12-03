@@ -12,9 +12,12 @@ const groupedLinks = groupLinksBySection(allLinks);
 const linksDisclaimer = (await getCollection("disclaimers")).find(
 	(entry) => entry.data.id === "external"
 );
-const { Content: LinksDisclaimerContent } = linksDisclaimer
-	? await render(linksDisclaimer)
-	: { Content: null };
+if (!linksDisclaimer) {
+	throw new Error(
+		'Links page requires the "Links to Other Websites" disclaimer (disclaimers entry with id "external").'
+	);
+}
+const { Content: LinksDisclaimerContent } = await render(linksDisclaimer);
 ---
 
 <Layout subtitle="Links">
@@ -25,18 +28,16 @@ const { Content: LinksDisclaimerContent } = linksDisclaimer
 		The following are a collection of useful links about various aspects of
 		palaeontology as selected by members of the APS.
 	</p>
-	{
-		linksDisclaimer && LinksDisclaimerContent ? (
-			<aside class="links-disclaimer" aria-labelledby="links-disclaimer-title">
-				<h2 id="links-disclaimer-title">{linksDisclaimer.data.title}</h2>
-				<LinksDisclaimerContent />
-			</aside>
-		) : null
-	}
+	<aside class="links-disclaimer" aria-labelledby="links-disclaimer-title">
+		<p id="links-disclaimer-title" class="links-disclaimer-title">
+			{linksDisclaimer.data.title}
+		</p>
+		<LinksDisclaimerContent />
+	</aside>
 	{
 		groupedLinks.map(({ section, links }) => (
 			<section>
-				<h3>{section}</h3>
+				<h2>{section}</h2>
 				<ul>
 					{links.map((link) => (
 						<li>
@@ -68,13 +69,19 @@ const { Content: LinksDisclaimerContent } = linksDisclaimer
 		border-bottom: solid 1px black;
 	}
 
-	.links-disclaimer h2 {
+	.links-disclaimer-title {
 		font-size: 1.1rem;
+		font-weight: bold;
 		margin-bottom: calc(1 * var(--theme-spacing-base));
 	}
 
 	section:not(:last-child) {
 		border-bottom: solid 1px black;
 		padding-bottom: calc(4 * var(--theme-spacing-base));
+	}
+
+	section h2 {
+		font-size: 1.17em;
+		font-weight: bold;
 	}
 </style>

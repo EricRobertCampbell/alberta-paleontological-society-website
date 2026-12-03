@@ -2,8 +2,15 @@
 
 ## Commands
 
-- `npm run test -- --run` — 98 passed (including `groupLinksBySection.test.ts`)
-- `npm run build` — succeeded; `/resources/links/index.html` generated without content warnings after loading the disclaimer via `getCollection` + `data.id === "external"`
+- `npm run test -- --run` — 100 passed (including `groupLinksBySection.test.ts` and `isHttpOrHttpsUrl.test.ts`)
+- `npm run build` — succeeded; `/resources/links/index.html` generated; disclaimer required at build via `data.id === "external"`
+
+## Follow-up after code review
+
+- Restrict link URLs to http/https via `isHttpOrHttpsUrl`
+- Section titles are `h2`; disclaimer title is a styled paragraph (not a heading parent)
+- Build throws if the external-links disclaimer entry is missing
+- Renamed truncated UAlberta vertebrate palaeontology YAML filename
 
 ## Browser / HTML spot-check
 

@@ -26,4 +26,4 @@
 
 ## Delivery
 
-- [ ] Commit on `cursor/iss-31-links-page-link-description-cecf` and update the pull request into `main`. Do not merge it.
+- [x] Commit on `cursor/iss-31-links-page-link-description-cecf` and update the pull request into `main`. Do not merge it.
