@@ -19,9 +19,9 @@ The home page (`src/pages/index.astro`) shows a floated hero `#initial-image` be
 
 ```css
 #initial-image {
-	float: left;
-	margin: calc(4 * var(--theme-spacing-base));
-	width: 40%;
+    float: left;
+    margin: calc(4 * var(--theme-spacing-base));
+    width: 40%;
 }
 ```
 
