@@ -37,18 +37,18 @@ Source: `.ai/requirements/114-gh-actions-node-warning.md`
 
 ## Action runtime matrix (checked 3 December 2026)
 
-| Action | Pin | `runs.using` |
-| --- | --- | --- |
-| `actions/checkout@v3` | current | node20 (forced → 24 warning) |
-| `actions/checkout@v4` | | node20 |
-| `actions/checkout@v5` / `@v6` | | **node24** |
-| `actions/setup-node@v1` | current | node12 metadata |
-| `actions/setup-node@v4` | | node20 |
-| `actions/setup-node@v5` / `@v6` | | **node24** |
-| `googleapis/release-please-action@v4` / `@v4.4.1` | current | node20 |
-| `googleapis/release-please-action@v5` | | **node24** |
-| `ad-m/github-push-action@master` | current | **node24** |
-| `ad-m/github-push-action@v1.3.0` (latest tag) | | **node20** (would re-warn) |
+| Action                                            | Pin     | `runs.using`                 |
+| ------------------------------------------------- | ------- | ---------------------------- |
+| `actions/checkout@v3`                             | current | node20 (forced → 24 warning) |
+| `actions/checkout@v4`                             |         | node20                       |
+| `actions/checkout@v5` / `@v6`                     |         | **node24**                   |
+| `actions/setup-node@v1`                           | current | node12 metadata              |
+| `actions/setup-node@v4`                           |         | node20                       |
+| `actions/setup-node@v5` / `@v6`                   |         | **node24**                   |
+| `googleapis/release-please-action@v4` / `@v4.4.1` | current | node20                       |
+| `googleapis/release-please-action@v5`             |         | **node24**                   |
+| `ad-m/github-push-action@master`                  | current | **node24**                   |
+| `ad-m/github-push-action@v1.3.0` (latest tag)     |         | **node20** (would re-warn)   |
 
 `release-please-action` v4 and v5 expose the same input names used here (`config-file`, `manifest-file`, etc.).
 

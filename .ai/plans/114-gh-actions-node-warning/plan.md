@@ -26,13 +26,13 @@ Clear GitHub Actions Node action-runtime deprecation warnings on **Tests and Lin
 
 This is infrastructure maintenance: bump GitHub Action majors whose `action.yml` still targets deprecated Node 20/12, set the lint job’s installed Node to 22, and keep workflow control flow identical.
 
-| Step | From | To | Why |
-| --- | --- | --- | --- |
-| checkout | `@v3` | `@v5` | Declares `node24` ( `@v4` still `node20`) |
-| setup-node | `@v1` | `@v5` | Declares `node24`; supports `node-version: "22"` |
-| lint Node | `"16"` | `"22"` | Requirement option B |
-| push action | `@master` | pin commit SHA of current master (`node24`) | Avoid floating `@master` without falling back to tagged `@v1.3.0` (`node20`) |
-| release-please | `@v4` | `@v5` | Declares `node24`; same config/manifest inputs |
+| Step           | From      | To                                          | Why                                                                          |
+| -------------- | --------- | ------------------------------------------- | ---------------------------------------------------------------------------- |
+| checkout       | `@v3`     | `@v5`                                       | Declares `node24` ( `@v4` still `node20`)                                    |
+| setup-node     | `@v1`     | `@v5`                                       | Declares `node24`; supports `node-version: "22"`                             |
+| lint Node      | `"16"`    | `"22"`                                      | Requirement option B                                                         |
+| push action    | `@master` | pin commit SHA of current master (`node24`) | Avoid floating `@master` without falling back to tagged `@v1.3.0` (`node20`) |
+| release-please | `@v4`     | `@v5`                                       | Declares `node24`; same config/manifest inputs                               |
 
 ## Affected areas
 
@@ -54,9 +54,9 @@ None.
 
 - No adjacent Vitest tests: YAML workflow pins cannot hide application logic regressions.
 - Verify on the implementation PR’s **Tests and Lint** run:
-  - No Node action-runtime deprecation annotation
-  - Install Node step reports 22.x
-  - Job still succeeds
+    - No Node action-runtime deprecation annotation
+    - Install Node step reports 22.x
+    - Job still succeeds
 - Release warning clearance is verified after merge to `main` (or by inspecting that `@v5` declares `node24` beforehand). Record that limitation in verification notes.
 
 ## Migration and backwards compatibility
