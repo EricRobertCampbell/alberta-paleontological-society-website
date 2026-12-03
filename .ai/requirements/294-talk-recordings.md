@@ -117,4 +117,4 @@ Issue: [#294](https://github.com/EricRobertCampbell/alberta-paleontological-soci
 4. **Assumption.** Checking YouTube for posted recordings and wiring matching links is part of this work’s content outcome, not a separate ops-only task left for later.
 5. **Assumption.** Cards on the recordings page are explicitly requested; this is an intentional exception to the site’s usual “cards only for interaction containers” preference for that page’s list UI.
 6. **Non-binding suggestion (from stakeholder wording).** Use iframes on the recordings cards; the existing Talk embed path already does this for single-event pages.
-)
+   )
