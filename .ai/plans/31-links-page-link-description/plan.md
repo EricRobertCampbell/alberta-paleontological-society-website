@@ -62,7 +62,7 @@ Migration: copy every current list item into YAML; split mixed anchors into prop
 ## Content / schema changes
 
 ```ts
-section: z.enum([ /* seven current headings */ ])
+section: z.enum([/* seven current headings */])
 title: z.string()
 url: z.string().url()
 description: z.string().optional()

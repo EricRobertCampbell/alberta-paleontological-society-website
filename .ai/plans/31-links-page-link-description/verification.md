@@ -18,28 +18,28 @@ Built `dist/resources/links/index.html` includes:
 
 ### Removed
 
-| Title | Original | Reason |
-| --- | --- | --- |
-| Paleo Publications | `http://www.paleopubs.com/index.htm` | Host unreachable |
+| Title                                          | Original                                        | Reason                                                         |
+| ---------------------------------------------- | ----------------------------------------------- | -------------------------------------------------------------- |
+| Paleo Publications                             | `http://www.paleopubs.com/index.htm`            | Host unreachable                                               |
 | Map and Boundaries of Dinosaur Provincial Park | `http://www.albertaparks.ca/media/2881/246.PDF` | PDF 404; Dinosaur Provincial Park entry already lists the park |
 
 ### Updated (selected)
 
-| Title | Change |
-| --- | --- |
-| Most former `http://` entries | HTTPS (or current canonical host) |
-| Talking Rock Tours video | Normalized double slash on youtu.be |
-| Alberta Geological Survey | `https://ags.aer.ca/` |
-| Dinosaur Provincial Park | Current Alberta Parks park page |
-| UAlberta vertebrate / palaeobotany | Current museum collection URLs |
+| Title                                      | Change                                                                      |
+| ------------------------------------------ | --------------------------------------------------------------------------- |
+| Most former `http://` entries              | HTTPS (or current canonical host)                                           |
+| Talking Rock Tours video                   | Normalized double slash on youtu.be                                         |
+| Alberta Geological Survey                  | `https://ags.aer.ca/`                                                       |
+| Dinosaur Provincial Park                   | Current Alberta Parks park page                                             |
+| UAlberta vertebrate / palaeobotany         | Current museum collection URLs                                              |
 | Peace Region Palaeontology Research Centre | `https://www.trmf.ca/` (PRPRC host returns 403; TRMF is the successor site) |
-| Links for Palaeobotanists | `https://www.equisetites.de/palbot1.html` |
-| CLAMP | `https://www.plantplus.cn/clamp/` |
-| Colorado Plateau maps | `https://deeptimemaps.com/` (Ron Blakey Deep Time Maps) |
-| Smithsonian NMNH | `https://naturalhistory.si.edu/` |
-| American Journal of Botany | Wiley journal URL |
-| PALAIOS | GeoscienceWorld pubs URL |
-| DRI grants page | DRI home (`…/4%20Grants.htm` gone) |
+| Links for Palaeobotanists                  | `https://www.equisetites.de/palbot1.html`                                   |
+| CLAMP                                      | `https://www.plantplus.cn/clamp/`                                           |
+| Colorado Plateau maps                      | `https://deeptimemaps.com/` (Ron Blakey Deep Time Maps)                     |
+| Smithsonian NMNH                           | `https://naturalhistory.si.edu/`                                            |
+| American Journal of Botany                 | Wiley journal URL                                                           |
+| PALAIOS                                    | GeoscienceWorld pubs URL                                                    |
+| DRI grants page                            | DRI home (`…/4%20Grants.htm` gone)                                          |
 
 ### Left as working HTTPS (or already HTTPS)
 

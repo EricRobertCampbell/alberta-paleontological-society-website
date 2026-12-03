@@ -29,14 +29,14 @@
 
 ## Closest reusable patterns
 
-| Pattern | Path | Use |
-| --- | --- | --- |
-| YAML content collection | `src/content/bulletins/*.yml` + schema in `src/content.config.ts` | Data-only entries (title, url, description?, section, order) without markdown body |
-| Ordered markdown collection | `src/content/faqs/` + `faq.astro` | Ordered list from `getCollection` + sort |
-| Grouped collection list UI | `bulletinarchives.astro` | Group entries then render sectioned `<ul>` |
-| Link label separate from prose | `opensourcepublications.astro` | Short `<a>` then description outside the anchor |
-| Disclaimer content | `src/content/disclaimers/linksToOtherWebsites.md` | Entry id `linksToOtherWebsites`; frontmatter `id: external`, `title: Links to Other Websites` |
-| Disclaimer component | `Disclaimer.astro` | Full privacy-policy block with `h3`, slot, `LinkToTop`, optional `<hr>` — heavier than needed for the Links page |
+| Pattern                        | Path                                                              | Use                                                                                                              |
+| ------------------------------ | ----------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| YAML content collection        | `src/content/bulletins/*.yml` + schema in `src/content.config.ts` | Data-only entries (title, url, description?, section, order) without markdown body                               |
+| Ordered markdown collection    | `src/content/faqs/` + `faq.astro`                                 | Ordered list from `getCollection` + sort                                                                         |
+| Grouped collection list UI     | `bulletinarchives.astro`                                          | Group entries then render sectioned `<ul>`                                                                       |
+| Link label separate from prose | `opensourcepublications.astro`                                    | Short `<a>` then description outside the anchor                                                                  |
+| Disclaimer content             | `src/content/disclaimers/linksToOtherWebsites.md`                 | Entry id `linksToOtherWebsites`; frontmatter `id: external`, `title: Links to Other Websites`                    |
+| Disclaimer component           | `Disclaimer.astro`                                                | Full privacy-policy block with `h3`, slot, `LinkToTop`, optional `<hr>` — heavier than needed for the Links page |
 
 ## Content Layer / schema
 

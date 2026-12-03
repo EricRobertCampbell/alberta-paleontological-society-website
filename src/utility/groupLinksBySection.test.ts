@@ -88,9 +88,7 @@ describe('groupLinksBySection', () => {
         const grouped = groupLinksBySection(links)
 
         expect(grouped).toHaveLength(1)
-        expect(grouped[0].section).toBe(
-            'Grants for students in Palaeontology'
-        )
+        expect(grouped[0].section).toBe('Grants for students in Palaeontology')
         expect(
             LINK_SECTIONS.filter(
                 (section) => !grouped.some((group) => group.section === section)
