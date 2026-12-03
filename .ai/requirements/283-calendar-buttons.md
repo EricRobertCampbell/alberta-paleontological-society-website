@@ -126,12 +126,12 @@ None remain. Accepted suggestions were moved into Functional Requirements. The r
 
 1. **Low.** On past event cards, should the button labels stay “Add to Google Calendar” / “Add to iCal”, or use different wording?
 
-   Clarification: `/events/` and some type pages list past events with the same card as upcoming ones. The question is only about the **visible label text**, not about whether the feature exists for past events (past cards still get the actions).
+    Clarification: `/events/` and some type pages list past events with the same card as upcoming ones. The question is only about the **visible label text**, not about whether the feature exists for past events (past cards still get the actions).
 
-   - **Same labels** means a past monthly meeting still shows “Add to Google Calendar” and “Add to iCal”. That is simple and consistent. Some visitors may find “Add to …” odd for an event that already happened, though calendars often keep past entries for records.
-   - **Different wording** would mean something softer for past events only, for example “Copy to Google Calendar” / “Download iCal”, while upcoming events keep “Add to …”. That is optional polish, not required for the feature to work.
+    - **Same labels** means a past monthly meeting still shows “Add to Google Calendar” and “Add to iCal”. That is simple and consistent. Some visitors may find “Add to …” odd for an event that already happened, though calendars often keep past entries for records.
+    - **Different wording** would mean something softer for past events only, for example “Copy to Google Calendar” / “Download iCal”, while upcoming events keep “Add to …”. That is optional polish, not required for the feature to work.
 
-   If unanswered, planning may assume the same labels on past and upcoming cards.
+    If unanswered, planning may assume the same labels on past and upcoming cards.
 
 ## Assumptions
 
