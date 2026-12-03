@@ -30,11 +30,14 @@ The same messages with `fix:` and `feat:` pass. The failure is caused by `.commi
 ## Functional Requirements
 
 1. **Requested.** Commit messages that use the type `content` are accepted by commitlint.
-2. **Requested.** A `content` commit behaves like a `fix` for versioning, not like a `feat`: it opens a patch release, not a minor release.
-3. **Implied.** The existing Conventional Commit types already allowed by the project remain accepted.
-4. **Implied.** A `content` commit continues to appear in the release changelog under a Content section, as release-please already does today.
-5. **Implied.** A `BREAKING CHANGE` footer on a `content` commit still opens a major release, the same rule that already applies to other release-opening types.
-6. **Implied.** Commit messages that are not among the allowed types, including mistyped variants of `content`, continue to be rejected by commitlint.
+2. **Requested.** A `content` commit behaves like a `fix` for versioning, not like a `feat`: it opens a patch release, not a minor release. Existing release-please Content-section and patch behaviour already satisfies this; keep that behaviour and make the patch level explicit in the release-please configuration so it cannot regress if defaults change.
+3. **Requested.** An automated check proves that `content:` passes commitlint and that an unknown type still fails, so the allowed type list cannot silently drift from the README and release-please config.
+4. **Requested.** The commit-conventions docs state that content-only work should use `content` rather than `feat` or `chore`.
+5. **Implied.** The existing Conventional Commit types already allowed by the project remain accepted.
+6. **Implied.** A `content` commit continues to appear in the release changelog under a Content section, as release-please already does today.
+7. **Implied.** A `BREAKING CHANGE` footer on a `content` commit still opens a major release, the same rule that already applies to other release-opening types.
+8. **Implied.** Commit messages that are not among the allowed types, including mistyped variants of `content`, continue to be rejected by commitlint.
+9. **Implied.** No other custom Conventional Commit types are added for this issue; `content` is the only addition.
 
 ## Non-functional Requirements
 
@@ -47,6 +50,7 @@ The same messages with `fix:` and `feat:` pass. The failure is caused by `.commi
 2. `content` opens a patch release, matching `fix`.
 3. `feat` remains the only ordinary type that opens a minor release.
 4. Types that do not open a release today (`chore`, `docs`, and the other non-release types already documented) keep that behaviour.
+5. Content-only work uses `content`, not `feat` or `chore`.
 
 ## Acceptance Criteria
 
@@ -58,6 +62,9 @@ The same messages with `fix:` and `feat:` pass. The failure is caused by `.commi
 6. A release that contains only `content` commits, and no `feat` or breaking change, is a patch bump, not a minor bump.
 7. A release that contains a `feat` commit is still a minor bump when there is no breaking change.
 8. `content` commits continue to appear under a Content heading in `CHANGELOG.md` for the release that includes them.
+9. An automated check fails if `content` is removed from the allowed commitlint types, or if an unknown type starts passing.
+10. The release-please configuration states explicitly that `content` is a patch-level type.
+11. The commit-conventions docs tell contributors to use `content` for content-only work instead of `feat` or `chore`.
 
 ## Edge Cases
 
@@ -73,21 +80,27 @@ The same messages with `fix:` and `feat:` pass. The failure is caused by `.commi
 4. Migrating past commits that used `chore`, `fix`, or `feat` for content-only work.
 5. Adding a new interactive commit prompt or commitizen adapter.
 6. Changing Netlify deployment behaviour.
+7. Adding any custom Conventional Commit type other than `content`.
 
 ## Suggested Improvements
 
-1. **Technical.** Add an automated check that proves `content:` passes commitlint and that an unknown type still fails, so the allowed type list cannot silently drift from the README and release-please config again.
-2. **Technical.** Confirm in the release-please configuration that `content` is explicitly a patch-level type if that setting is not already guaranteed by listing it in `changelog-sections`, so “behaves like a fix” cannot regress if release-please defaults change.
-3. **User experience.** Call out in the commit-conventions docs that content-only work should use `content` rather than `feat` or `chore`, so contributors are not forced to choose a misleading type to satisfy commitlint.
+None remaining. The three earlier suggestions were accepted and moved into Functional Requirements.
 
 ## Open Questions
 
-1. Should any other custom types be added at the same time, or is `content` the only addition for this issue?
-2. Is the existing release-please “Content” section and patch behaviour already accepted as satisfying “behaves like a fix,” so this work is only the commitlint allow-list gap?
+None. Answers recorded:
+
+1. `content` is the only custom type to add for this issue.
+2. Existing release-please Content-section and patch behaviour is accepted; apart from the commitlint rejection, no release behaviour change is required beyond making the patch level explicit so it cannot regress.
 
 ## Assumptions
 
 1. **Assumption.** “Behave like a fix, not a feature” means patch version bumps and changelog inclusion comparable to `fix`, not minor bumps comparable to `feat`.
-2. **Assumption.** Release-please’s current handling of `content` (Content section, patch-only releases such as 1.223.1–1.223.3) already meets that versioning intent; the missing piece is commitlint acceptance.
+2. **Assumption.** Release-please’s current handling of `content` (Content section, patch-only releases such as 1.223.1–1.223.3) already meets that versioning intent; the remaining gap is commitlint acceptance, plus an explicit patch setting and docs/tests that lock the intended behaviour in.
 3. **Assumption.** No new public visitor workflow is required; this is contributor tooling only.
 4. **Non-binding suggestion from current practice.** Recent commits already use `content:` widely; the specification treats that as evidence of intended behaviour, not as a requirement to rewrite history.
+
+## Change log
+
+- 2026-12-03: Initial specification from issue #118, with root-cause reproduction of the commitlint `type-enum` rejection.
+- 2026-12-03: Human confirmed `content` is the only new type, existing release-please behaviour is fine apart from the rejection, and accepted all suggested improvements. Moved those into Functional Requirements; cleared Open Questions.
