@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. Versions are created by [release-please](https://github.com/googleapis/release-please) from [Conventional Commits](https://www.conventionalcommits.org/).
 
+## [1.223.4](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/compare/v1.223.3...v1.223.4) (2026-12-03)
+
+
+### Content
+
+* replace the December 2025 bulletin ([2de1872](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/commit/2de1872ffee4af290ff462ceada18cd784f7f9df))
+
 ## [1.223.3](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/compare/v1.223.2...v1.223.3) (2026-11-24)
 
 
