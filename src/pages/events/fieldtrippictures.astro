@@ -1,68 +1,22 @@
 ---
-export const prerender = true;
+export const prerender = true
 
-import Layout from "../../layouts/Layout.astro";
-import HeadingWithBackgrounds from "../../components/HeadingWithBackground.astro";
+import { getCollection } from 'astro:content'
+import Layout from '../../layouts/Layout.astro'
+import HeadingWithBackgrounds from '../../components/HeadingWithBackground.astro'
+import PicturesSlideshow from '../../components/PicturesSlideshow.astro'
 
-interface FieldTripPictures {
-	title: string;
-	pictures: Array<FieldTripPicture>;
-}
+const sets = (await getCollection('fieldTripPictures')).sort((a, b) => {
+	const yearDiff = (a.data.year ?? 0) - (b.data.year ?? 0)
+	if (yearDiff !== 0) return yearDiff
+	return (a.data.order ?? 0) - (b.data.order ?? 0)
+})
 
-interface FieldTripPicture {
-	thumbnail: string;
-	location: string;
-	caption: string;
-}
-
-const allPictures: Array<FieldTripPictures> = [
-	{
-		title: "June Field trip 2021-1 to Tyndall Stone, Calgary",
-		pictures: [
-			{
-				thumbnail: "/fieldTripPictures/2021-1/tyndallSmall.jpg",
-				location: "/fieldTripPictures/2021-1/tyndallBig.jpg",
-				caption: "Ordovician limestone from Manitoba",
-			},
-		],
-	},
-	{
-		title: "June Field trip 2021-2 to Manyberries",
-		pictures: [
-			{
-				thumbnail: "/fieldTripPictures/2021-2/manyberriesSmall.jpg",
-				location: "/fieldTripPictures/2021-2/manyberriesLarge.jpg",
-				caption: "Dinosaur Park Formation, Cretaceous",
-			},
-		],
-	},
-	{
-		title: "July Field trip 2021-3 to Dry Island",
-		pictures: [
-			{
-				thumbnail: "/fieldTripPictures/2021-3/dryIslandSmall.jpg",
-				location: "/fieldTripPictures/2021-3/dryIslandLarge.jpg",
-				caption: "Horseshoe Canyon Formation, Cretaceous",
-			},
-		],
-	},
-	{
-		title: " August Field trip 2021-4 to Stanley Glacier",
-		pictures: [
-			{
-				thumbnail: "/fieldTripPictures/2021-4/stanleySmall.jpg",
-				location: "/fieldTripPictures/2021-4/stanleyLarge.jpg",
-				caption: "Cathedral Formation, Cambrian",
-			},
-		],
-	},
-];
+const years = [...new Set(sets.map((set) => set.data.year))]
 ---
 
 <Layout subtitle="Field Trip Pictures">
-	<HeadingWithBackgrounds
-		background="canyonCreek2"
-	>
+	<HeadingWithBackgrounds background="canyonCreek2">
 		<h1>Field Trip Pictures</h1>
 	</HeadingWithBackgrounds>
 	<p>
@@ -73,53 +27,31 @@ const allPictures: Array<FieldTripPictures> = [
 			field trips page
 		</a> for current and upcoming field trips!
 	</p>
-	<section>
-		<h2>Field Trip Pictures 2021</h2>
-		{
-			allPictures.map((fieldTripPictures) => {
-				return (
-					<section>
-						<h3 class="field-trip-title">
-							{fieldTripPictures.title}
-						</h3>
-						{fieldTripPictures.pictures &&
-						fieldTripPictures.pictures.length > 0 ? (
-							<div class="field-trip-pictures">
-								{fieldTripPictures.pictures.map((picture) => {
-									return (
-										<figure>
-											<a class="reset-link-style" href={picture.location}>
-												<img
-													src={picture.thumbnail}
-													alt={picture.caption}
-												/>
-											</a>
-											<figcaption>
-												{picture.caption}
-											</figcaption>
-										</figure>
-									);
-								})}
-							</div>
-						) : null}
-					</section>
-				);
-			})
-		}
-	</section>
+	{
+		years.map((year) => (
+			<section>
+				<h2>Field Trip Pictures {year}</h2>
+				{sets
+					.filter((set) => set.data.year === year)
+					.map((set) => (
+						<section class="field-trip-set">
+							<h3 class="field-trip-title">{set.data.title}</h3>
+							<PicturesSlideshow
+								pictures={set.data.pictures}
+								transition="fade"
+								endMode="loop"
+								ariaLabel={`Pictures from ${set.data.title}`}
+							/>
+						</section>
+					))}
+			</section>
+		))
+	}
 </Layout>
 
 <style>
-	.field-trip-pictures {
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-	}
-	figure {
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		align-items: center;
+	.field-trip-set {
+		margin-block: calc(var(--theme-spacing-base) * 6);
 	}
 	.field-trip-title {
 		text-align: center;

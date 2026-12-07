@@ -4,6 +4,7 @@ import { file, glob } from 'astro/loaders'
 import { isRegistrationDeadline } from './utility/registrationDeadlineValidation'
 import { LINK_SECTIONS } from './utility/linkSections'
 import { isHttpOrHttpsUrl } from './utility/isHttpOrHttpsUrl'
+import { isSiteRootPath } from './utility/picturesSlideshow'
 
 /*
  * Events
@@ -289,6 +290,37 @@ const linksCollection = defineCollection({
 
 export type LinksFrontmatter = z.infer<typeof linksSchema>
 
+/*
+ * Field trip pictures (slideshow sets)
+ */
+const siteRootPath = z.string().refine(isSiteRootPath, {
+    message: 'Must be a site-root path starting with /',
+})
+
+const fieldTripPictureSlideSchema = z.object({
+    src: siteRootPath,
+    alt: z.string().min(1),
+    caption: z.string().optional(),
+    credit: z.string().optional(),
+    thumbnailSrc: siteRootPath.optional(),
+})
+
+const fieldTripPictureSetSchema = z.object({
+    id: z.string(),
+    title: z.string(),
+    year: z.number(),
+    order: z.number().optional(),
+    pictures: z.array(fieldTripPictureSlideSchema),
+})
+
+const fieldTripPicturesCollection = defineCollection({
+    loader: file('src/content/fieldTripPictures/sets.json'),
+    schema: fieldTripPictureSetSchema,
+})
+
+export type FieldTripPictureSlide = z.infer<typeof fieldTripPictureSlideSchema>
+export type FieldTripPictureSet = z.infer<typeof fieldTripPictureSetSchema>
+
 export const collections = {
     events: eventCollection,
     talks: talkCollection,
@@ -303,4 +335,5 @@ export const collections = {
     fossilSortingData: FossilSortingDataCollection,
     fossilFriday: fossilFridayCollection,
     links: linksCollection,
+    fieldTripPictures: fieldTripPicturesCollection,
 }
