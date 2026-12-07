@@ -16,9 +16,9 @@ jobs:
   #         fetch-depth: 0
 
   #     - name: Install Node.js
-  #       uses: actions/setup-node@v1
+  #       uses: actions/setup-node@v4
   #       with:
-  #         node-version: "22.23.4"
+  #         node-version-file: ".nvmrc"
 
   #     # - name: Set github access token
   #     #   run: git config --global url."https://${{ secrets.PRIVATE_REPO_TOKEN }}@github.com/".insteadOf ssh://git@github.com/ # for accessing / installing private packages
@@ -41,9 +41,9 @@ jobs:
           ref: ${{ github.head_ref }}
           fetch-depth: 0
       - name: Install Node.js
-        uses: actions/setup-node@v1
+        uses: actions/setup-node@v4
         with:
-          node-version: "22.23.4"
+          node-version-file: ".nvmrc"
 
       # - name: Set github access token
       #   run: git config --global url."https://${{ secrets.PRIVATE_REPO_TOKEN }}@github.com/".insteadOf ssh://git@github.com/ # for accessing / installing private packages

@@ -2,6 +2,9 @@
     "name": "alberta-paleontological-society-website",
     "type": "module",
     "version": "1.223.3",
+    "engines": {
+        "node": ">=22.23.4"
+    },
     "scripts": {
         "dev": "TZ=UTC astro dev",
         "start": "astro dev",
