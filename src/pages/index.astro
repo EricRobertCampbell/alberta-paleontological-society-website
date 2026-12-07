@@ -13,6 +13,7 @@ import {
 	formatDate,
 	contentEntryPublicId,
 } from '../utility'
+import { filterAPSEvents } from '../utility/filters'
 import { selectNextEvent, withRegistrationDeadlines } from '../utility/registrationDeadline'
 
 // get the next event
@@ -20,18 +21,19 @@ const todayString = getTodayString();
 const now = new Date();
 
 const allEvents = await getCollection('events')
+const renderedEvents = await Promise.all(
+	allEvents.map(async (event) => {
+		const rendered = await render(event)
+		return { ...rendered, slug: contentEntryPublicId(event), id: event.id }
+	})
+)
+const apsEventsWithDeadlines = withRegistrationDeadlines(
+	renderedEvents.filter((e) =>
+		filterAPSEvents({ host: e.remarkPluginFrontmatter.host })
+	)
+)
 const nextEvent = selectNextEvent(
-	withRegistrationDeadlines(
-		await Promise.all(
-			allEvents.map(async (event) => {
-				const rendered = await render(event)
-				return { ...rendered, slug: contentEntryPublicId(event), id: event.id }
-			})
-		)
-	).filter((e) => {
-		if (e.remarkPluginFrontmatter.host && e.remarkPluginFrontmatter.host !== 'APS') {
-			return false
-		}
+	apsEventsWithDeadlines.filter((e) => {
 		if (e.remarkPluginFrontmatter.start) {
 			return new Date(e.remarkPluginFrontmatter.start) >= now
 		}
@@ -108,7 +110,6 @@ const renderedAnnouncements = await Promise.all(
 			wonders of palaeontology, ensuring that people of all ages can
 			explore and appreciate the fascinating world of prehistoric life.
 		</p>
-		<!-- <TodaysEvents /> -->
 		{
 			renderedAnnouncements.length > 0 ? (
 				<section>
@@ -133,6 +134,7 @@ const renderedAnnouncements = await Promise.all(
 		}
 		<FossilFriday />
 	</section>
+	<TodaysEvents events={apsEventsWithDeadlines} />
 	{
 		nextEvent && (
 			<section>

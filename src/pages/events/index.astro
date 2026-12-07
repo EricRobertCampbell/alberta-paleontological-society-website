@@ -7,6 +7,7 @@ import { withRegistrationDeadlines } from '../../utility/registrationDeadline'
 
 import Layout from "../../layouts/Layout.astro";
 import Event from "../../components/Event.astro";
+import TodaysEvents from "../../components/TodaysEvents.astro";
 import HeadingWithBackground from "../../components/HeadingWithBackground.astro";
 
 const allEvents = await getCollection("events");
@@ -22,21 +23,6 @@ const apsEvents = withRegistrationDeadlines(renderedEvents.filter((e) => filterA
 
 // Sort events into past and upcoming using utility function
 const { upcomingEvents, pastEvents } = sortEventsByDate(apsEvents);
-
-// Get current date for today's events section
-const today = new Date();
-const offset = today.getTimezoneOffset();
-const todayWithOffset = new Date(today.getTime() - offset * 60 * 1000);
-const todayString = todayWithOffset.toISOString().split('T')[0];
-
-// Find today's events from upcoming events
-const todaysEvents = upcomingEvents.filter((event) => {
-	const startDate = event.remarkPluginFrontmatter.startDate || 
-		(event.remarkPluginFrontmatter.start ? event.remarkPluginFrontmatter.start.split('T')[0] : '');
-	const endDate = event.remarkPluginFrontmatter.endDate || 
-		(event.remarkPluginFrontmatter.end ? event.remarkPluginFrontmatter.end.split('T')[0] : startDate);
-	return todayString >= startDate && todayString <= endDate;
-});
 ---
 
 <Layout subtitle="Events">
@@ -58,28 +44,7 @@ const todaysEvents = upcomingEvents.filter((event) => {
 		>
 	</p>
 
-	{todaysEvents.length > 0 && (
-		<section class="todays-events">
-			<h2>Today's Events</h2>
-			{todaysEvents.map((event, index, allEvents) => {
-				const { Content } = event;
-				return (
-					<Event
-						id={event.anchorId}
-						frontmatter={event.remarkPluginFrontmatter}
-						last={index === allEvents.length - 1}
-						showPermalink={true}
-						slug={event.sourceSlug}
-						isRegistrationDeadline={event.isRegistrationDeadline}
-						sourceSlug={event.sourceSlug}
-						sourceTitle={event.sourceTitle}
-					>
-						{Content && <Content />}
-					</Event>
-				);
-			})}
-		</section>
-	)}
+	<TodaysEvents events={apsEvents} />
 
 	<h2>Upcoming Events</h2>
 	{upcomingEvents.length > 0 ? (
@@ -130,13 +95,5 @@ const todaysEvents = upcomingEvents.filter((event) => {
 <style>
 	summary h2 {
 		display: inline;
-	}
-
-	.todays-events {
-		border-radius: var(--border-radius-medium);
-		border: solid 2px var(--background-colour-darker);
-		padding: calc(2 * var(--theme-spacing-base));
-		margin-top: calc(2 * var(--theme-spacing-base));
-		box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.5);
 	}
 </style>

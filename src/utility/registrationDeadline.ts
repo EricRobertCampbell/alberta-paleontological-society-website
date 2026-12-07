@@ -6,7 +6,10 @@ import { isRegistrationDeadline } from './registrationDeadlineValidation'
 
 export { isRegistrationDeadline } from './registrationDeadlineValidation'
 
-interface ListedEvent<TContent> {
+/** Body component from Astro `collectionEntry.render()`. */
+export type RenderedEventContent = (props?: Record<string, unknown>) => unknown
+
+interface ListedEvent<TContent = RenderedEventContent> {
     id: string
     slug: string
     remarkPluginFrontmatter: EventFrontmatter
@@ -14,7 +17,7 @@ interface ListedEvent<TContent> {
 }
 
 export interface RegistrationDeadlineListItem<
-    TContent,
+    TContent = RenderedEventContent,
 > extends ListedEvent<TContent> {
     anchorId: string
     isRegistrationDeadline: boolean
