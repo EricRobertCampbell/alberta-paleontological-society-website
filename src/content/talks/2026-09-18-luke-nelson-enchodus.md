@@ -1,6 +1,7 @@
 ---
 title: 'The anatomy, taxonomy, and tooth replacement of a sabre-toothed Cretaceous fish'
 speaker: 'Luke Nelson, University of Alberta'
+youtubeLink: 'https://www.youtube.com/watch?v=czalifQ16J8'
 abstractPdf: '/presentationAbstracts/2026/Luke Nelson APS Abstract September 18, 2026.pdf'
 presentingRemotely: true
 ---

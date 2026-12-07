@@ -3,10 +3,9 @@ title: 'Monthly Meeting: February 2025'
 start: '2025-02-21T19:30:00-07:00'
 end: '2025-02-21T21:00:00-07:00'
 type: 'Monthly Meeting'
+talks:
+    - 2025-02-21-james-kirkland-eggs-nests
 ---
-
-Main Speaker: **Dr. James Kirkland, Utah’s State Paleontologist** - "Eggs, Nests, and Dinosaur Behavior: Evidence from the Morrison Formation,
-Colorado Plateau" [Abstract](</presentationAbstracts/2025/Kirkland Morrison abstract.pdf>) [Bio](/presentationAbstracts/2025/JimKirklandBio.pdf)
 
 <figure style="text-align: center;">
 <img src="/presentationAbstracts/2025/Dryosaurus nesting Mike Skrepnick 1993.jpg" alt="Dryosaurus nesting Mike Skrepnick 1993. There is a large Dryosaurus (blue) chasing away what looks like a small crocodilian away from its nest." style="width: 100%; max-width: 600px;" title="Dryosaurus nesting Mike Skrepnick 1993. There is a large Dryosaurus (blue) chasing away what looks like a small crocodilian away from its nest.">
