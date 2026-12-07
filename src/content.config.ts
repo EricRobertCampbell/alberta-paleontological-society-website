@@ -2,6 +2,8 @@ import { defineCollection, reference } from 'astro:content'
 import { z } from 'astro/zod'
 import { file, glob } from 'astro/loaders'
 import { isRegistrationDeadline } from './utility/registrationDeadlineValidation'
+import { LINK_SECTIONS } from './utility/linkSections'
+import { isHttpOrHttpsUrl } from './utility/isHttpOrHttpsUrl'
 
 /*
  * Events
@@ -264,6 +266,29 @@ const fossilFridayCollection = defineCollection({
 export type FossilFridayFrontmatter = z.infer<typeof fossilFridaySchema>
 export type FossilFridayImage = z.infer<typeof fossilFridayImageSchema>
 
+/*
+ * External resource links (Resources → Links)
+ */
+const linksSchema = z.object({
+    title: z.string(),
+    url: z.string().refine(isHttpOrHttpsUrl, {
+        message: 'URL must be an http or https address',
+    }),
+    description: z.string().optional(),
+    section: z.enum(LINK_SECTIONS),
+    order: z.number(),
+})
+
+const linksCollection = defineCollection({
+    loader: glob({
+        pattern: '**/*.{yml,yaml}',
+        base: './src/content/links',
+    }),
+    schema: linksSchema,
+})
+
+export type LinksFrontmatter = z.infer<typeof linksSchema>
+
 export const collections = {
     events: eventCollection,
     talks: talkCollection,
@@ -277,4 +302,5 @@ export const collections = {
     fossils: FossilCollection,
     fossilSortingData: FossilSortingDataCollection,
     fossilFriday: fossilFridayCollection,
+    links: linksCollection,
 }
