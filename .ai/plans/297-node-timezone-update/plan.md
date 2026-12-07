@@ -1,6 +1,6 @@
-Status: Implementing
+Status: Done
 
-Reviewed 2026-12-07. Approved 2026-12-07 by `/runthrough-feature` (non-blocking plan review). Implementing 2026-12-07.
+Reviewed 2026-12-07. Approved 2026-12-07 by `/runthrough-feature` (non-blocking plan review). Implementing 2026-12-07. Done 2026-12-07.
 
 # Plan
 
