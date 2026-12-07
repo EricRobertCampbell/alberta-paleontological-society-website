@@ -1,0 +1,666 @@
+---
+import type {
+	EndMode,
+	SlideshowPicture,
+	SlideshowTransition,
+} from '../utility/picturesSlideshow'
+import { toLogicalIndex, usesReversedTrack } from '../utility/picturesSlideshow'
+
+interface Props {
+	pictures: SlideshowPicture[]
+	transition?: SlideshowTransition
+	endMode?: EndMode
+	/** Autoplay interval in milliseconds. Default 5000. */
+	autoplayMs?: number
+	/** Slide and dot transition duration in milliseconds. Default 450. */
+	transitionMs?: number
+	ariaLabel?: string
+}
+
+const {
+	pictures,
+	transition = 'fade',
+	endMode = 'loop',
+	autoplayMs = 5000,
+	transitionMs = 450,
+	ariaLabel = 'Pictures slideshow',
+} = Astro.props
+
+const hasPictures = pictures.length > 0
+const multi = pictures.length > 1
+const reverseTrack = usesReversedTrack(transition)
+const trackPictures = reverseTrack ? [...pictures].reverse() : pictures
+const rootId = `pictures-slideshow-${crypto.randomUUID()}`
+---
+
+{
+	hasPictures ? (
+		<section
+			id={rootId}
+			class="pictures-slideshow"
+			data-pictures-slideshow
+			data-transition={transition}
+			data-end-mode={endMode}
+			data-autoplay-ms={String(autoplayMs)}
+			data-transition-ms={String(transitionMs)}
+			data-picture-count={String(pictures.length)}
+			style={`--pictures-slideshow-transition: ${transitionMs}ms;`}
+			tabindex="0"
+			aria-label={ariaLabel}
+		>
+			<div class="pictures-slideshow__static" data-static>
+				{
+					pictures.map((picture) => (
+						<figure class="pictures-slideshow__static-figure">
+							<img src={picture.src} alt={picture.alt} />
+							{(picture.caption || picture.credit) && (
+								<figcaption>
+									{picture.caption && <p>{picture.caption}</p>}
+									{picture.credit && (
+										<p class="pictures-slideshow__credit">
+											<strong>Photo:</strong> {picture.credit}
+										</p>
+									)}
+								</figcaption>
+							)}
+						</figure>
+					))
+				}
+			</div>
+
+			<div class="pictures-slideshow__player" data-player hidden>
+				<div class="pictures-slideshow__viewport" data-viewport>
+					<div
+						class:list={[
+							'pictures-slideshow__track',
+							`pictures-slideshow__track--${transition}`,
+						]}
+						data-track
+					>
+						{
+							trackPictures.map((picture, trackIndex) => {
+								const logicalIndex = toLogicalIndex(
+									trackIndex,
+									pictures.length,
+									transition
+								)
+								const isActive = logicalIndex === 0
+								return (
+									<figure
+										class="pictures-slideshow__slide"
+										data-slide
+										data-index={String(logicalIndex)}
+										data-state={isActive ? 'active' : 'inactive'}
+										aria-hidden={isActive ? 'false' : 'true'}
+									>
+										<img
+											src={picture.src}
+											alt={picture.alt}
+											draggable="false"
+										/>
+										{(picture.caption || picture.credit) && (
+											<figcaption>
+												{picture.caption && <p>{picture.caption}</p>}
+												{picture.credit && (
+													<p class="pictures-slideshow__credit">
+														<strong>Photo:</strong> {picture.credit}
+													</p>
+												)}
+											</figcaption>
+										)}
+									</figure>
+								)
+							})
+						}
+					</div>
+				</div>
+
+				<div class="pictures-slideshow__controls">
+					<button
+						type="button"
+						class="pictures-slideshow__control"
+						data-prev
+						aria-label="Previous picture"
+						hidden={!multi}
+						disabled={!multi}
+					>
+						‹
+					</button>
+					<button
+						type="button"
+						class="pictures-slideshow__control pictures-slideshow__control--play"
+						data-play-pause
+						aria-label="Pause slideshow"
+						hidden={!multi}
+						disabled={!multi}
+					>
+						❚❚
+					</button>
+					<button
+						type="button"
+						class="pictures-slideshow__control"
+						data-next
+						aria-label="Next picture"
+						hidden={!multi}
+						disabled={!multi}
+					>
+						›
+					</button>
+				</div>
+
+				{
+					multi ? (
+						<div
+							class="pictures-slideshow__dots"
+							data-dots
+							role="group"
+							aria-label="Slide position"
+						>
+							{pictures.map((_, index) => (
+								<button
+									type="button"
+									class:list={[
+										'pictures-slideshow__dot',
+										index === 0 && 'is-active',
+									]}
+									data-dot
+									data-index={String(index)}
+									aria-label={`Show picture ${index + 1} of ${pictures.length}`}
+									aria-current={index === 0 ? 'true' : undefined}
+								/>
+							))}
+						</div>
+					) : (
+						<div class="pictures-slideshow__dots pictures-slideshow__dots--single" aria-hidden="true">
+							<span class="pictures-slideshow__dot is-active" />
+						</div>
+					)
+				}
+			</div>
+		</section>
+	) : null
+}
+
+<script>
+	import {
+		getNextIndex,
+		resolveAutoplayInterval,
+		toTrackIndex,
+		type EndMode,
+		type PlayDirection,
+		type SlideshowTransition,
+	} from '../utility/picturesSlideshow'
+
+	function prefersReducedMotion(): boolean {
+		return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+	}
+
+	function initAll() {
+		document
+			.querySelectorAll<HTMLElement>('[data-pictures-slideshow]')
+			.forEach(initSlideshow)
+	}
+
+	function initSlideshow(root: HTMLElement) {
+		if (root.dataset.enhanced === 'true') return
+
+		const picturesCount = Number(root.dataset.pictureCount ?? '0')
+		if (picturesCount <= 0) return
+
+		const transition = (root.dataset.transition ??
+			'fade') as SlideshowTransition
+		const endMode = (root.dataset.endMode ?? 'loop') as EndMode
+		const autoplayMs = Number(root.dataset.autoplayMs ?? '5000')
+		const transitionMs = Number(root.dataset.transitionMs ?? '450')
+
+		const staticBlock = root.querySelector<HTMLElement>('[data-static]')
+		const player = root.querySelector<HTMLElement>('[data-player]')
+		const track = root.querySelector<HTMLElement>('[data-track]')
+		const viewport = root.querySelector<HTMLElement>('[data-viewport]')
+		const slides = Array.from(
+			root.querySelectorAll<HTMLElement>('[data-slide]')
+		)
+		const dots = Array.from(root.querySelectorAll<HTMLElement>('[data-dot]'))
+		const prevButton = root.querySelector<HTMLButtonElement>('[data-prev]')
+		const nextButton = root.querySelector<HTMLButtonElement>('[data-next]')
+		const playPauseButton =
+			root.querySelector<HTMLButtonElement>('[data-play-pause]')
+
+		if (!player || !track || slides.length === 0) return
+
+		let index = 0
+		let playDirection: PlayDirection = 1
+		let paused = false
+		let transitioning = false
+		let autoplayTimer: ReturnType<typeof setInterval> | null = null
+
+		root.dataset.enhanced = 'true'
+		root.classList.add('is-enhanced')
+		if (staticBlock) staticBlock.hidden = true
+		player.hidden = false
+
+		function clearAutoplay() {
+			if (autoplayTimer !== null) {
+				clearInterval(autoplayTimer)
+				autoplayTimer = null
+			}
+		}
+
+		function autoplayAllowed(): boolean {
+			return (
+				resolveAutoplayInterval({
+					length: picturesCount,
+					prefersReducedMotion: prefersReducedMotion(),
+					baseMs: autoplayMs,
+				}) !== null
+			)
+		}
+
+		function syncPlayPauseVisibility() {
+			if (!playPauseButton) return
+			const allowed = autoplayAllowed()
+			playPauseButton.hidden = !allowed
+			playPauseButton.disabled = !allowed
+			if (!allowed) {
+				paused = true
+				clearAutoplay()
+			}
+		}
+
+		function updatePlayPauseLabel() {
+			if (!playPauseButton || playPauseButton.hidden) return
+			const showPlay = paused || autoplayTimer === null
+			playPauseButton.setAttribute(
+				'aria-label',
+				showPlay ? 'Play slideshow' : 'Pause slideshow'
+			)
+			playPauseButton.textContent = showPlay ? '▶' : '❚❚'
+		}
+
+		function scheduleAutoplay() {
+			clearAutoplay()
+			syncPlayPauseVisibility()
+			const interval = resolveAutoplayInterval({
+				length: picturesCount,
+				prefersReducedMotion: prefersReducedMotion(),
+				baseMs: autoplayMs,
+			})
+			if (interval === null || paused) {
+				updatePlayPauseLabel()
+				return
+			}
+			autoplayTimer = setInterval(() => {
+				go(playDirection, { fromAutoplay: true })
+			}, interval)
+			updatePlayPauseLabel()
+		}
+
+		function syncViewportHeight() {
+			if (!viewport) return
+			if (transition !== 'slide-up' && transition !== 'slide-down') {
+				viewport.style.removeProperty('height')
+				return
+			}
+			const active = slides.find((slide) => slide.dataset.state === 'active')
+			const height = active?.getBoundingClientRect().height
+			if (height && height > 0) {
+				viewport.style.height = `${height}px`
+			}
+		}
+
+		function setTrackPosition(activeIndex: number) {
+			const trackIndex = toTrackIndex(
+				activeIndex,
+				picturesCount,
+				transition
+			)
+			track!.style.setProperty('--slideshow-index', String(trackIndex))
+			slides.forEach((slide) => {
+				const logical = Number(slide.dataset.index ?? '-1')
+				const active = logical === activeIndex
+				slide.dataset.state = active ? 'active' : 'inactive'
+				slide.setAttribute('aria-hidden', active ? 'false' : 'true')
+			})
+			syncViewportHeight()
+		}
+
+		function setDots(activeIndex: number) {
+			dots.forEach((dot, dotIndex) => {
+				const active = dotIndex === activeIndex
+				dot.classList.toggle('is-active', active)
+				if (active) {
+					dot.setAttribute('aria-current', 'true')
+				} else {
+					dot.removeAttribute('aria-current')
+				}
+			})
+		}
+
+		function go(
+			step: PlayDirection,
+			options: { fromAutoplay?: boolean } = {}
+		) {
+			if (picturesCount < 2) return
+			if (transitioning) return
+
+			const result = getNextIndex({
+				current: index,
+				length: picturesCount,
+				step,
+				endMode,
+				playDirection,
+			})
+
+			if (result.index === index && endMode === 'stop') {
+				if (options.fromAutoplay) {
+					paused = true
+					clearAutoplay()
+					updatePlayPauseLabel()
+				}
+				return
+			}
+
+			playDirection = result.playDirection
+			index = result.index
+			transitioning = true
+			setTrackPosition(index)
+			setDots(index)
+
+			window.setTimeout(() => {
+				transitioning = false
+			}, prefersReducedMotion() ? 0 : transitionMs)
+		}
+
+		function pauseForInteraction() {
+			paused = true
+			clearAutoplay()
+			updatePlayPauseLabel()
+		}
+
+		prevButton?.addEventListener('click', () => {
+			pauseForInteraction()
+			go(-1)
+		})
+		nextButton?.addEventListener('click', () => {
+			pauseForInteraction()
+			go(1)
+		})
+		playPauseButton?.addEventListener('click', () => {
+			paused = !paused
+			if (paused) {
+				clearAutoplay()
+				updatePlayPauseLabel()
+			} else {
+				scheduleAutoplay()
+			}
+		})
+
+		dots.forEach((dot) => {
+			dot.addEventListener('click', () => {
+				const target = Number(dot.dataset.index ?? '0')
+				if (Number.isNaN(target) || target === index) return
+				pauseForInteraction()
+				if (transitioning) return
+				playDirection = target > index ? 1 : -1
+				index = target
+				transitioning = true
+				setTrackPosition(index)
+				setDots(index)
+				window.setTimeout(() => {
+					transitioning = false
+				}, prefersReducedMotion() ? 0 : transitionMs)
+			})
+		})
+
+		root.addEventListener('keydown', (event) => {
+			if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return
+			const target = event.target as HTMLElement | null
+			if (!root.contains(target) && document.activeElement !== root) return
+			event.preventDefault()
+			pauseForInteraction()
+			go(event.key === 'ArrowRight' ? 1 : -1)
+		})
+
+		setTrackPosition(0)
+		setDots(0)
+		scheduleAutoplay()
+		window.addEventListener('resize', syncViewportHeight)
+
+		const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
+		const onMotionChange = () => {
+			if (motionQuery.matches) {
+				clearAutoplay()
+				syncPlayPauseVisibility()
+				updatePlayPauseLabel()
+			} else if (!paused) {
+				paused = false
+				scheduleAutoplay()
+			} else {
+				syncPlayPauseVisibility()
+				updatePlayPauseLabel()
+			}
+		}
+		motionQuery.addEventListener('change', onMotionChange)
+	}
+
+	initAll()
+	document.addEventListener('astro:page-load', initAll)
+</script>
+
+<style>
+	.pictures-slideshow {
+		display: flex;
+		flex-direction: column;
+		gap: calc(var(--theme-spacing-base) * 3);
+		outline: none;
+		max-width: 100%;
+	}
+
+	.pictures-slideshow:focus-visible {
+		outline: 3px solid var(--accent-colour-medium);
+		outline-offset: 4px;
+	}
+
+	.pictures-slideshow__static {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: calc(var(--theme-spacing-base) * 4);
+	}
+
+	.pictures-slideshow.is-enhanced .pictures-slideshow__static {
+		display: none;
+	}
+
+	.pictures-slideshow__static-figure,
+	.pictures-slideshow__slide {
+		margin: 0;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: calc(var(--theme-spacing-base) * 2);
+	}
+
+	.pictures-slideshow__static-figure img,
+	.pictures-slideshow__slide img {
+		display: block;
+		max-width: 100%;
+		max-height: min(70vh, 32rem);
+		width: auto;
+		height: auto;
+		object-fit: contain;
+		background: var(--background-colour-dark);
+	}
+
+	.pictures-slideshow__player {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: calc(var(--theme-spacing-base) * 3);
+		width: 100%;
+	}
+
+	.pictures-slideshow__viewport {
+		position: relative;
+		width: 100%;
+		overflow: hidden;
+	}
+
+	.pictures-slideshow__track {
+		width: 100%;
+	}
+
+	.pictures-slideshow__track--fade {
+		position: relative;
+	}
+
+	.pictures-slideshow__track--fade .pictures-slideshow__slide {
+		position: absolute;
+		inset: 0;
+		opacity: 0;
+		transition: opacity var(--pictures-slideshow-transition) ease;
+		pointer-events: none;
+	}
+
+	.pictures-slideshow__track--fade .pictures-slideshow__slide[data-state='active'] {
+		opacity: 1;
+		pointer-events: auto;
+		position: relative;
+	}
+
+	.pictures-slideshow__track--slide-left,
+	.pictures-slideshow__track--slide-right,
+	.pictures-slideshow__track--slide-up,
+	.pictures-slideshow__track--slide-down {
+		display: flex;
+		transition: transform var(--pictures-slideshow-transition) ease;
+	}
+
+	.pictures-slideshow__track--slide-left,
+	.pictures-slideshow__track--slide-right {
+		flex-direction: row;
+		width: 100%;
+	}
+
+	.pictures-slideshow__track--slide-up,
+	.pictures-slideshow__track--slide-down {
+		flex-direction: column;
+		height: 100%;
+	}
+
+	.pictures-slideshow__track--slide-left .pictures-slideshow__slide,
+	.pictures-slideshow__track--slide-right .pictures-slideshow__slide {
+		flex: 0 0 100%;
+		width: 100%;
+	}
+
+	.pictures-slideshow__track--slide-up .pictures-slideshow__slide,
+	.pictures-slideshow__track--slide-down .pictures-slideshow__slide {
+		flex: 0 0 100%;
+		width: 100%;
+		height: 100%;
+		justify-content: center;
+	}
+
+	.pictures-slideshow__track--slide-left,
+	.pictures-slideshow__track--slide-right {
+		transform: translateX(calc(-1 * var(--slideshow-index, 0) * 100%));
+	}
+
+	.pictures-slideshow__track--slide-up,
+	.pictures-slideshow__track--slide-down {
+		transform: translateY(calc(-1 * var(--slideshow-index, 0) * 100%));
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.pictures-slideshow__track--fade .pictures-slideshow__slide,
+		.pictures-slideshow__track--slide-left,
+		.pictures-slideshow__track--slide-right,
+		.pictures-slideshow__track--slide-up,
+		.pictures-slideshow__track--slide-down,
+		.pictures-slideshow__dot {
+			transition: none !important;
+		}
+	}
+
+	.pictures-slideshow__controls {
+		display: flex;
+		gap: calc(var(--theme-spacing-base) * 2);
+		align-items: center;
+		justify-content: center;
+	}
+
+	.pictures-slideshow__control {
+		background-color: var(--background-colour-medium);
+		border: solid 2px var(--background-colour-darker);
+		border-radius: var(--border-radius-medium);
+		min-width: 2.5rem;
+		min-height: 2.5rem;
+		font-size: 1.25rem;
+		line-height: 1;
+		cursor: pointer;
+	}
+
+	.pictures-slideshow__control:focus-visible {
+		outline: 3px solid var(--accent-colour-medium);
+		outline-offset: 2px;
+	}
+
+	.pictures-slideshow__control:disabled {
+		opacity: 0.4;
+		cursor: not-allowed;
+	}
+
+	.pictures-slideshow__dots {
+		display: flex;
+		gap: calc(var(--theme-spacing-base) * 2);
+		align-items: center;
+		justify-content: center;
+		min-height: 1.5rem;
+	}
+
+	.pictures-slideshow__dot {
+		width: 0.55rem;
+		height: 0.55rem;
+		padding: 0;
+		border: none;
+		border-radius: 50%;
+		background: var(--background-colour-darker);
+		opacity: 0.45;
+		cursor: pointer;
+		transition:
+			width var(--pictures-slideshow-transition) ease,
+			height var(--pictures-slideshow-transition) ease,
+			opacity var(--pictures-slideshow-transition) ease,
+			background-color var(--pictures-slideshow-transition) ease,
+			transform var(--pictures-slideshow-transition) ease;
+	}
+
+	.pictures-slideshow__dot.is-active {
+		width: 0.9rem;
+		height: 0.9rem;
+		opacity: 1;
+		background: var(--accent-colour-darker);
+		transform: scale(1.05);
+	}
+
+	.pictures-slideshow__dots--single .pictures-slideshow__dot {
+		cursor: default;
+	}
+
+	.pictures-slideshow__dot:focus-visible {
+		outline: 3px solid var(--accent-colour-medium);
+		outline-offset: 3px;
+	}
+
+	.pictures-slideshow__credit {
+		margin: 0;
+		font-size: 0.95rem;
+	}
+
+	.pictures-slideshow__slide figcaption p,
+	.pictures-slideshow__static-figure figcaption p {
+		margin: 0;
+		text-align: center;
+	}
+</style>

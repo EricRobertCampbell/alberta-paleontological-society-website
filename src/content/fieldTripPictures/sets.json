@@ -1,0 +1,58 @@
+[
+    {
+        "id": "2021-1-tyndall",
+        "title": "June Field trip 2021-1 to Tyndall Stone, Calgary",
+        "year": 2021,
+        "order": 1,
+        "pictures": [
+            {
+                "src": "/fieldTripPictures/2021-1/tyndallBig.jpg",
+                "alt": "Ordovician limestone from Manitoba",
+                "caption": "Ordovician limestone from Manitoba",
+                "thumbnailSrc": "/fieldTripPictures/2021-1/tyndallSmall.jpg"
+            }
+        ]
+    },
+    {
+        "id": "2021-2-manyberries",
+        "title": "June Field trip 2021-2 to Manyberries",
+        "year": 2021,
+        "order": 2,
+        "pictures": [
+            {
+                "src": "/fieldTripPictures/2021-2/manyberriesLarge.jpg",
+                "alt": "Dinosaur Park Formation, Cretaceous",
+                "caption": "Dinosaur Park Formation, Cretaceous",
+                "thumbnailSrc": "/fieldTripPictures/2021-2/manyberriesSmall.jpg"
+            }
+        ]
+    },
+    {
+        "id": "2021-3-dry-island",
+        "title": "July Field trip 2021-3 to Dry Island",
+        "year": 2021,
+        "order": 3,
+        "pictures": [
+            {
+                "src": "/fieldTripPictures/2021-3/dryIslandLarge.jpg",
+                "alt": "Horseshoe Canyon Formation, Cretaceous",
+                "caption": "Horseshoe Canyon Formation, Cretaceous",
+                "thumbnailSrc": "/fieldTripPictures/2021-3/dryIslandSmall.jpg"
+            }
+        ]
+    },
+    {
+        "id": "2021-4-stanley-glacier",
+        "title": "August Field trip 2021-4 to Stanley Glacier",
+        "year": 2021,
+        "order": 4,
+        "pictures": [
+            {
+                "src": "/fieldTripPictures/2021-4/stanleyLarge.jpg",
+                "alt": "Cathedral Formation, Cambrian",
+                "caption": "Cathedral Formation, Cambrian",
+                "thumbnailSrc": "/fieldTripPictures/2021-4/stanleySmall.jpg"
+            }
+        ]
+    }
+]
