@@ -104,36 +104,15 @@ Issue: [#294](https://github.com/EricRobertCampbell/alberta-paleontological-soci
 3. Converting every historical event into Talk entries when no recording exists.
 4. Adding a full-text search API for all site content.
 5. Changing social-footer or interstitial YouTube links (they already point at the channel).
-6. Updating the `/add-event` skill (see Suggested Improvements — pending decision after elaboration).
+6. Updating the `/add-event` skill. Rejected for this issue: recordings usually appear weeks after the event, so `youtubeLink` is added in a later content update rather than when the event is first created.
 
 ## Suggested Improvements
 
-1. **Technical — `/add-event` skill guidance (not yet accepted; elaboration below).** Document agent guidance so new or updated events with recordings set Talk `youtubeLink` instead of prose-only YouTube links in the event body.
-
-### Elaboration: `/add-event` skill guidance
-
-**What `/add-event` is today.** `/add-event` is the agent skill for adding or updating content-collection events. It already knows Talks exist: it says to add a talk file when the event has a speaker abstract, bio, or YouTube link; Talk frontmatter may include optional `youtubeLink` (watch URL, not embed). It does **not** tell the agent to actively look for a recording URL in the source, to prefer `youtubeLink` over a markdown YouTube link in the event body, or to backfill `youtubeLink` when updating an event after a recording is posted.
-
-**Problem this suggestion addresses.** Issue #294’s content work will convert existing prose-only links (and missing Talk refs) into structured Talks with `youtubeLink`. Without a skill update, the next `/add-event` run that finds a recording in an email, bulletin, or poster can recreate the old pattern: a `[YouTube recording](...)` line in the event body and nothing on the Talk. Those talks would then be invisible to the recordings page and its filters until someone notices and migrates them again.
-
-**What accepting would change.** Docs-only edits to `.agents/skills/add-event/SKILL.md` (and related checks), for example:
-
-- When the source states a recording URL, create or update a Talk and set `youtubeLink` to a watch URL.
-- Do not rely on event-body markdown alone for the recording when a Talk is appropriate.
-- When updating an existing event/talk and the new source adds a recording, set or update `youtubeLink` without inventing one when the source is silent.
-- Multi-speaker + one video: one Talk per speaker, same `youtubeLink` on each (aligned with the accepted product rule).
-
-That does not change public site behaviour by itself; it changes how future content agents write files so the recordings feature stays populated.
-
-**What rejecting (or deferring) means.** This issue still migrates existing recorded talks once. Future recordings depend on whoever authors content remembering to use `youtubeLink`. Risk is process drift, not a gap in the #294 page itself.
-
-**Effort / risk.** Small documentation change; low risk; no runtime dependency. It is orthogonal to building the recordings page and can ship in the same PR or a follow-up.
-
-**Decision needed.** Accept into Functional Requirements for this issue, defer to a follow-up, or reject.
+None remaining. The `/add-event` skill-guidance suggestion was rejected (see Out of Scope and Change log).
 
 ## Open Questions
 
-1. **`/add-event` skill update.** Accept the elaborated suggestion into this issue’s scope, defer it, or reject it? (See Suggested Improvements.)
+None. The specification is ready for `/plan-feature`.
 
 ## Assumptions
 
@@ -146,8 +125,10 @@ That does not change public site behaviour by itself; it changes how future cont
 7. **Assumption.** An inverted date range yields an empty result set.
 8. **Assumption.** Free-text search does not extract text from abstract PDF files; markdown/body abstract and bio are enough for “where possible.”
 9. **Assumption.** “Wherever a Talk is displayed” means every UI that renders a content-collection Talk (including the existing Talk component on event pages and the new recordings cards), not unrelated free-text mentions of the word “talk.”
-10. **Non-binding suggestion (from stakeholder wording).** Use iframes on the recordings cards; the existing Talk embed path already does this for single-event pages.
+10. **Assumption.** A Talk is often created before its recording exists. The YouTube link is usually added weeks after the event in a later content edit, not at initial `/add-event` time.
+11. **Non-binding suggestion (from stakeholder wording).** Use iframes on the recordings cards; the existing Talk embed path already does this for single-event pages.
 
 ## Change log
 
 - **2026-12-03 (America/Edmonton):** Incorporated stakeholder answers for issue #294 open questions: channel link wherever Talks display; newest-first; conversion/listing for Talks across event types; one card per speaker for shared recordings; Events nav item; no preference on query param names. Accepted suggested improvements for monthly-meetings links, nav, parent-event card links, lazy/click-to-load embeds, accessible iframe names, empty-state/count, and newest-first. Left `/add-event` skill guidance unaccepted and elaborated it for a decision. Resolved former open questions on PDF search and inverted ranges as assumptions.
+- **2026-12-07 (America/Edmonton):** Rejected `/add-event` skill guidance for this issue. Stakeholder: recordings are usually not available until weeks after the event, so the YouTube link is added later rather than during initial event creation. Cleared Open Questions; spec ready for `/plan-feature`.
