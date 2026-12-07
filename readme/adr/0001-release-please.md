@@ -9,7 +9,7 @@ Versions and `CHANGELOG.md` were updated on every push to `main` by a GitHub Act
 
 ## Decision
 
-Pushes to `main` run [release-please](https://github.com/googleapis/release-please) via `googleapis/release-please-action` at v4, using manifest mode:
+Pushes to `main` run [release-please](https://github.com/googleapis/release-please) via `googleapis/release-please-action` at v5, using manifest mode:
 
 - `release-please-config.json` configures a single Node package at the repository root
 - `.release-please-manifest.json` records the last released version

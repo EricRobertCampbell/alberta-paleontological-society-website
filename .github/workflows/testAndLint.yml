@@ -35,13 +35,13 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
           ref: ${{ github.head_ref }}
           fetch-depth: 0
       - name: Install Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version-file: ".nvmrc"
 
@@ -64,9 +64,10 @@ jobs:
           git add .
           git commit -m "chore: formatted with prettier"
 
+      # Pin a commit that declares node24; tagged v1.3.0 still uses node20.
       - name: Push formatting changes
         if: env.CHANGES_EXIST == 'true'
-        uses: ad-m/github-push-action@master
+        uses: ad-m/github-push-action@7fba72704ad2db819788db8f2d9e7d1dfbebe089
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           branch: ${{ github.head_ref }}
