@@ -14,6 +14,7 @@ import EmailLink from "../../components/EmailLink.astro";
 import PhoneLink from "../../components/PhoneLink.astro";
 import HeadingWithBackground from "../../components/HeadingWithBackground.astro";
 import Event from "../../components/Event.astro";
+import TodaysEvents from "../../components/TodaysEvents.astro";
 import Alert from "../../components/Alert.astro";
 import { roles} from '../../utility/constants';
 import { getTodayString } from '../../utility'
@@ -54,9 +55,8 @@ const openRegistrationDeadlines = fieldTripEvents
 		return deadlineA.localeCompare(deadlineB)
 	})
 
-const { upcomingEvents, pastEvents } = sortEventsByDate(
-	withRegistrationDeadlines(fieldTripEvents)
-);
+const fieldTripsWithDeadlines = withRegistrationDeadlines(fieldTripEvents)
+const { upcomingEvents, pastEvents } = sortEventsByDate(fieldTripsWithDeadlines);
 ---
 
 <Layout subtitle="Field Trips">
@@ -79,6 +79,8 @@ const { upcomingEvents, pastEvents } = sortEventsByDate(
 	<p>Field trips are at the heart of the Alberta Palaeontological Society. There’s nothing quite like getting out onto the landscape to see where fossils are found and to better understand the ancient worlds they come from. We're incredibly lucky to live in a province surrounded by world-class palaeontological treasures, from sweeping badlands to marine deposits and Ice Age sites.</p>
 
 	<p>Whether you're brand new to fossils or a seasoned collector, we invite you to join us in the field. Come explore Alberta’s deep past with us. Check out the trips below and sign up for your next adventure!</p>
+
+	<TodaysEvents events={fieldTripsWithDeadlines} />
 
 	<h2>Upcoming Field Trips</h2>
 	{upcomingEvents.length > 0 ? (
