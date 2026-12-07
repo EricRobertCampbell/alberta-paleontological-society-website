@@ -2,12 +2,12 @@
 
 ## Commands
 
-| Command | Result | When |
-| ------- | ------ | ---- |
-| `npm run test -- --run src/utility/functions.test.ts` | Pass (3 tests) | After band-aid removal |
-| `npm run test -- --run` | Pass | Before PR |
-| `npm run build` | Pass | Before PR |
-| `node -p process.versions.tz` | `2026e` (local agent Node 22.23.5) | Before PR |
+| Command                                               | Result                             | When                   |
+| ----------------------------------------------------- | ---------------------------------- | ---------------------- |
+| `npm run test -- --run src/utility/functions.test.ts` | Pass (3 tests)                     | After band-aid removal |
+| `npm run test -- --run`                               | Pass                               | Before PR              |
+| `npm run build`                                       | Pass                               | Before PR              |
+| `node -p process.versions.tz`                         | `2026e` (local agent Node 22.23.5) | Before PR              |
 
 ## Notes
 
