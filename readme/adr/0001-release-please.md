@@ -15,6 +15,8 @@ Pushes to `main` run [release-please](https://github.com/googleapis/release-plea
 - `.release-please-manifest.json` records the last released version
 - Tags stay in the existing `vX.Y.Z` form (`include-component-in-tag` is false)
 - `feat` opens a minor release, `fix` and `content` open a patch release, and a `BREAKING CHANGE` footer opens a major release
+- `content` is patch-level because it is listed in `release-please-config.json` `changelog-sections` as type `content` (section “Content”), not as `feat`. release-please has no separate bump field for custom types; that listing is the explicit patch configuration
+- commitlint’s `type-enum` must allow `content` so those commits can pass the Husky `commit-msg` hook
 - Other commit types, such as `chore` and `docs`, do not open a release
 - Merging the release pull request updates `package.json`, `package-lock.json`, `CHANGELOG.md`, and the manifest, then tags the commit and publishes a GitHub Release
 
@@ -40,5 +42,6 @@ The manifest starts at `1.219.2` so the next release continues from the existing
 
 ### Follow-ups
 
-- `README.md` describes the release pull request flow
+- `README.md` describes the release pull request flow and that content-only work uses `content`
 - The implement-feature skill records which commit types open a release
+- `.commitlintrc.test.ts` locks commitlint acceptance of `content` and the release-please Content section entry

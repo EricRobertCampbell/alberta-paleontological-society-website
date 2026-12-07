@@ -119,6 +119,8 @@ This project uses [Conventional Commits](https://www.conventionalcommits.org/) e
 type(scope): description
 ```
 
+Use `content` for content-only work (events, bulletins, announcements, and similar content-collection or content-asset updates). Do not use `feat` or `chore` for those changes.
+
 Examples:
 
 - `feat: add symposium page`
