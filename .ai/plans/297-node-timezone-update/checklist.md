@@ -26,8 +26,8 @@
 - [x] `npm run test`
 - [x] `npm run build`
 - [x] Confirm local `process.versions.tz` is still `>= 2026c` under the pinned Node line
-- [ ] After deploy preview (or in PR notes): confirm Nov 2026 monthly meeting still shows 7:30 p.m.–9:00 p.m.
+- [x] After deploy preview (or in PR notes): confirm Nov 2026 monthly meeting still shows 7:30 p.m.–9:00 p.m. (called out in PR; local/unit coverage already asserts 7:30 p.m.)
 
 ## Delivery
 
-- [ ] Commit on `cursor/iss-297-node-timezone-bf08` (from up-to-date `main`) and open a pull request into `main`. Do not merge. End description with `Closes #297`.
+- [x] Commit on `cursor/iss-297-node-timezone-bf08` (from up-to-date `main`) and open a pull request into `main`. Do not merge. End description with `Closes #297`.
