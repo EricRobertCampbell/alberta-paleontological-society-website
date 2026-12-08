@@ -29,7 +29,12 @@ const allEvents = await getCollection("events");
 const renderedEvents = await Promise.all(
 	allEvents.map(async (event) => {
 		const rendered = await render(event);
-		return { ...rendered, slug: contentEntryPublicId(event), id: event.id };
+		return {
+			...rendered,
+			slug: contentEntryPublicId(event),
+			id: event.id,
+			bodyMarkdown: event.body,
+		};
 	})
 );
 
@@ -96,6 +101,7 @@ const { upcomingEvents, pastEvents } = sortEventsByDate(fieldTripsWithDeadlines)
 					isRegistrationDeadline={event.isRegistrationDeadline}
 					sourceSlug={event.sourceSlug}
 					sourceTitle={event.sourceTitle}
+					bodyMarkdown={event.bodyMarkdown}
 				>
 					{Content && <Content />}
 				</Event>
@@ -212,6 +218,7 @@ const { upcomingEvents, pastEvents } = sortEventsByDate(fieldTripsWithDeadlines)
 						isRegistrationDeadline={event.isRegistrationDeadline}
 						sourceSlug={event.sourceSlug}
 						sourceTitle={event.sourceTitle}
+						bodyMarkdown={event.bodyMarkdown}
 					>
 						{Content && <Content />}
 					</Event>
