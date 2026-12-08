@@ -1,9 +1,9 @@
 {
-  "source": "/logos/UofAPS_logo.jpg",
-  "width": 600,
-  "height": 533,
-  "blurBytes": 130,
-  "webpBytes": 28402,
-  "jpegBytes": 33436,
-  "kind": "logo"
+    "source": "/logos/UofAPS_logo.jpg",
+    "width": 600,
+    "height": 533,
+    "blurBytes": 130,
+    "webpBytes": 28402,
+    "jpegBytes": 33436,
+    "kind": "logo"
 }

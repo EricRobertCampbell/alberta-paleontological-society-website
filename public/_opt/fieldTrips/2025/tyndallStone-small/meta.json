@@ -1,9 +1,9 @@
 {
-  "source": "/fieldTrips/2025/tyndallStone-small.png",
-  "width": 1080,
-  "height": 1080,
-  "blurBytes": 190,
-  "webpBytes": 126122,
-  "jpegBytes": 166953,
-  "kind": "photo"
+    "source": "/fieldTrips/2025/tyndallStone-small.png",
+    "width": 1080,
+    "height": 1080,
+    "blurBytes": 190,
+    "webpBytes": 126122,
+    "jpegBytes": 166953,
+    "kind": "photo"
 }

@@ -1,9 +1,9 @@
 {
-  "source": "/events/2025/external/esfs.png",
-  "width": 1264,
-  "height": 1600,
-  "blurBytes": 474,
-  "webpBytes": 201348,
-  "jpegBytes": 245642,
-  "kind": "photo"
+    "source": "/events/2025/external/esfs.png",
+    "width": 1264,
+    "height": 1600,
+    "blurBytes": 474,
+    "webpBytes": 201348,
+    "jpegBytes": 245642,
+    "kind": "photo"
 }

@@ -1,9 +1,9 @@
 {
-  "source": "/events/2026/external/pjcdm-palaeopalooza.png",
-  "width": 1080,
-  "height": 1080,
-  "blurBytes": 234,
-  "webpBytes": 198530,
-  "jpegBytes": 227704,
-  "kind": "photo"
+    "source": "/events/2026/external/pjcdm-palaeopalooza.png",
+    "width": 1080,
+    "height": 1080,
+    "blurBytes": 234,
+    "webpBytes": 198530,
+    "jpegBytes": 227704,
+    "kind": "photo"
 }

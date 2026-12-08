@@ -1,9 +1,9 @@
 {
-  "source": "/events/2026/external/ram-ice-age-palaeo.jpg",
-  "width": 1080,
-  "height": 1350,
-  "blurBytes": 174,
-  "webpBytes": 151516,
-  "jpegBytes": 198186,
-  "kind": "photo"
+    "source": "/events/2026/external/ram-ice-age-palaeo.jpg",
+    "width": 1080,
+    "height": 1350,
+    "blurBytes": 174,
+    "webpBytes": 151516,
+    "jpegBytes": 198186,
+    "kind": "photo"
 }

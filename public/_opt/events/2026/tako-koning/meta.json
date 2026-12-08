@@ -1,9 +1,9 @@
 {
-  "source": "/events/2026/tako-koning.jpg",
-  "width": 696,
-  "height": 654,
-  "blurBytes": 180,
-  "webpBytes": 174930,
-  "jpegBytes": 143892,
-  "kind": "photo"
+    "source": "/events/2026/tako-koning.jpg",
+    "width": 696,
+    "height": 654,
+    "blurBytes": 180,
+    "webpBytes": 174930,
+    "jpegBytes": 143892,
+    "kind": "photo"
 }
