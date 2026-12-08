@@ -1,0 +1,9 @@
+{
+  "source": "/interstitial/mastodon_qr_code.png",
+  "width": 410,
+  "height": 410,
+  "blurBytes": 172,
+  "webpBytes": 3924,
+  "jpegBytes": 18405,
+  "kind": "qr"
+}

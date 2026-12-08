@@ -4,6 +4,7 @@ import Card from '../components/Card.astro'
 import Event from '../components/Event.astro'
 import Announcement from '../components/Announcement.astro'
 import FossilFriday from '../components/FossilFriday.astro'
+import ProgressiveImage from '../components/ProgressiveImage.astro'
 import SocialsLinks from '../components/SocialsLinks.astro'
 import TodaysEvents from '../components/TodaysEvents.astro'
 import { getCollection, render } from 'astro:content'
@@ -81,10 +82,12 @@ const renderedAnnouncements = await Promise.all(
 
 <Layout title="Alberta Palaeontological Society">
 	<section>
-		<img
-			src={'/assets/warner_1_low.jpg'}
+		<ProgressiveImage
+			src="/assets/warner_1.jpg"
 			id="initial-image"
+			class="initial-image"
 			alt="APS members listening to a description of the Devil's Coulee fossil locality"
+			priority
 		/>
 		<p>
 			The Alberta Palaeontological Society (APS) is a non-profit
@@ -253,9 +256,15 @@ const renderedAnnouncements = await Promise.all(
 		}
 	}
 
-	#initial-image {
+	/* ProgressiveImage root lives in a child component — pierce scope. */
+	:global(#initial-image) {
 		float: left;
 		margin: calc(4 * var(--theme-spacing-base));
 		width: 40%;
+	}
+
+	:global(#initial-image img) {
+		width: 100%;
+		height: auto;
 	}
 </style>

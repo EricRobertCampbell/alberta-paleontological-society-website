@@ -78,9 +78,12 @@ src/
 public/                # Static assets
 ├── bulletinArchives/  # PDF bulletins
 ├── assets/            # Images
+├── _opt/              # Generated blur/display derivatives (`npm run generate-optimized-images`)
 ├── fossilCollection/  # 3D model files
 └── scripts/           # Client-side JavaScript
 ```
+
+`public/_opt/` is committed so Netlify can skip unchanged images. `npm run build` / `npm run dev` still run `generate-optimized-images` first (skip-if-fresh). On pull requests, CI regenerates derivatives and commits them back to the PR branch when sources change (same pattern as the Prettier sync).
 
 ## Content Collections
 

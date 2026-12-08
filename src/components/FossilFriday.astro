@@ -108,17 +108,35 @@
 			const container = document.getElementById('fossil-friday-container')
 			if (!container) return
 			
+			const { buildProgressiveImageHtml, getOptimizedDerivativeUrls, normalizeSiteImagePath } =
+				await import('../utility/optimizedImageUrls')
+
 			// Build images HTML
 			const imagesHtml = data.images && Array.isArray(data.images)
-				? data.images.map((image: { src: string; alt: string; description: string; credit: string }) => `
+				? data.images.map((image: { src: string; alt: string; description: string; credit: string }) => {
+					const sitePath = normalizeSiteImagePath(image.src)
+					const urls = sitePath
+						? getOptimizedDerivativeUrls(sitePath)
+						: null
+					const media = urls
+						? buildProgressiveImageHtml({
+								alt: image.alt,
+								blurSrc: urls.blurSrc,
+								webpSrc: urls.webpSrc,
+								jpegSrc: urls.jpegSrc,
+								loading: 'lazy',
+							})
+						: `<img src="${escapeHtml(image.src)}" alt="${escapeHtml(image.alt)}" title="${escapeHtml(image.description)}" />`
+					return `
 					<figure class="fossil-image">
-						<img src="${escapeHtml(image.src)}" alt="${escapeHtml(image.alt)}" title="${escapeHtml(image.description)}" />
+						${media}
 						<figcaption>
 							<p class="image-description">${escapeHtml(image.description)}</p>
 							<p class="image-credit">Credit: ${escapeHtml(image.credit)}</p>
 						</figcaption>
 					</figure>
-				`).join('')
+				`
+				}).join('')
 				: ''
 			
 			// Build the link to the full page (date is in YYYY-MM-DD format)
@@ -138,6 +156,17 @@
 			`
 			
 			container.innerHTML = html
+			container
+				.querySelectorAll('[data-progressive-full]')
+				.forEach((node) => {
+					const img = node as HTMLImageElement
+					const mark = () => img.classList.add('is-loaded')
+					if (img.complete && img.naturalWidth > 0) {
+						mark()
+					} else {
+						img.addEventListener('load', mark, { once: true })
+					}
+				})
 		} catch (error) {
 			console.error('Error fetching FossilFriday:', error)
 		}

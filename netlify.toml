@@ -1,3 +1,8 @@
+[build]
+  # UI previously used `astro build`, which skipped derivative generation.
+  command = "npm run build"
+  publish = "dist"
+
 [build.environment]
 TZ = 'America/Edmonton'
 NODE_VERSION = '22'
@@ -6,5 +11,10 @@ NODE_VERSION = '22'
 # Filenames are stable (not content-hashed), so avoid "immutable".
 [[headers]]
   for = "/headingBackgrounds/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/_opt/*"
   [headers.values]
     Cache-Control = "public, max-age=604800, stale-while-revalidate=86400"
