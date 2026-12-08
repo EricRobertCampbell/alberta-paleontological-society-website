@@ -1,9 +1,9 @@
 {
-  "source": "/events/2026/external/pjcdm-night-at-museum-halloween.jpg",
-  "width": 1080,
-  "height": 1350,
-  "blurBytes": 170,
-  "webpBytes": 139762,
-  "jpegBytes": 184271,
-  "kind": "photo"
+    "source": "/events/2026/external/pjcdm-night-at-museum-halloween.jpg",
+    "width": 1080,
+    "height": 1350,
+    "blurBytes": 170,
+    "webpBytes": 139762,
+    "jpegBytes": 184271,
+    "kind": "photo"
 }

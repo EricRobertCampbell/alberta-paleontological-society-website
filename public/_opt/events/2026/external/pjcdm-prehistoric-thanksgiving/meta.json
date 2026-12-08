@@ -1,9 +1,9 @@
 {
-  "source": "/events/2026/external/pjcdm-prehistoric-thanksgiving.jpg",
-  "width": 1080,
-  "height": 1350,
-  "blurBytes": 140,
-  "webpBytes": 69418,
-  "jpegBytes": 92200,
-  "kind": "photo"
+    "source": "/events/2026/external/pjcdm-prehistoric-thanksgiving.jpg",
+    "width": 1080,
+    "height": 1350,
+    "blurBytes": 140,
+    "webpBytes": 69418,
+    "jpegBytes": 92200,
+    "kind": "photo"
 }

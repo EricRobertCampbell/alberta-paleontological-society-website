@@ -1,9 +1,9 @@
 {
-  "source": "/headingBackgrounds/pointCampground1.jpg",
-  "width": 1600,
-  "height": 160,
-  "blurBytes": 94,
-  "webpBytes": 86170,
-  "jpegBytes": 73963,
-  "kind": "photo"
+    "source": "/headingBackgrounds/pointCampground1.jpg",
+    "width": 1600,
+    "height": 160,
+    "blurBytes": 94,
+    "webpBytes": 86170,
+    "jpegBytes": 73963,
+    "kind": "photo"
 }

@@ -1,9 +1,9 @@
 {
-  "source": "/events/2026/external/usask-pbio-march-2026.jpg",
-  "width": 712,
-  "height": 712,
-  "blurBytes": 162,
-  "webpBytes": 59460,
-  "jpegBytes": 72259,
-  "kind": "photo"
+    "source": "/events/2026/external/usask-pbio-march-2026.jpg",
+    "width": 712,
+    "height": 712,
+    "blurBytes": 162,
+    "webpBytes": 59460,
+    "jpegBytes": 72259,
+    "kind": "photo"
 }

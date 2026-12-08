@@ -1,9 +1,9 @@
 {
-  "source": "/events/2025/external/pjcdm-documentary.jpg",
-  "width": 1281,
-  "height": 1281,
-  "blurBytes": 202,
-  "webpBytes": 204502,
-  "jpegBytes": 204123,
-  "kind": "photo"
+    "source": "/events/2025/external/pjcdm-documentary.jpg",
+    "width": 1281,
+    "height": 1281,
+    "blurBytes": 202,
+    "webpBytes": 204502,
+    "jpegBytes": 204123,
+    "kind": "photo"
 }

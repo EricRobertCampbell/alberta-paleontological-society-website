@@ -1,9 +1,9 @@
 {
-  "source": "/events/2025/external/devilsCouleeNightAtMuseum.jpg",
-  "width": 1280,
-  "height": 1600,
-  "blurBytes": 164,
-  "webpBytes": 199642,
-  "jpegBytes": 228167,
-  "kind": "photo"
+    "source": "/events/2025/external/devilsCouleeNightAtMuseum.jpg",
+    "width": 1280,
+    "height": 1600,
+    "blurBytes": 164,
+    "webpBytes": 199642,
+    "jpegBytes": 228167,
+    "kind": "photo"
 }

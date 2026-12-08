@@ -1,9 +1,9 @@
 {
-  "source": "/fieldTripPictures/2021-3/dryIslandLarge.jpg",
-  "width": 778,
-  "height": 583,
-  "blurBytes": 128,
-  "webpBytes": 151818,
-  "jpegBytes": 130869,
-  "kind": "photo"
+    "source": "/fieldTripPictures/2021-3/dryIslandLarge.jpg",
+    "width": 778,
+    "height": 583,
+    "blurBytes": 128,
+    "webpBytes": 151818,
+    "jpegBytes": 130869,
+    "kind": "photo"
 }

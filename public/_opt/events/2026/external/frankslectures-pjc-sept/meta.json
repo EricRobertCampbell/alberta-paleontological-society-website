@@ -1,9 +1,9 @@
 {
-  "source": "/events/2026/external/frankslectures-pjc-sept.jpg",
-  "width": 800,
-  "height": 1000,
-  "blurBytes": 184,
-  "webpBytes": 58656,
-  "jpegBytes": 88231,
-  "kind": "photo"
+    "source": "/events/2026/external/frankslectures-pjc-sept.jpg",
+    "width": 800,
+    "height": 1000,
+    "blurBytes": 184,
+    "webpBytes": 58656,
+    "jpegBytes": 88231,
+    "kind": "photo"
 }

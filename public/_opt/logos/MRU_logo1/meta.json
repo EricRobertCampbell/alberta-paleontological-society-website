@@ -1,9 +1,9 @@
 {
-  "source": "/logos/MRU_logo1.png",
-  "width": 434,
-  "height": 285,
-  "blurBytes": 692,
-  "webpBytes": 6658,
-  "jpegBytes": 6817,
-  "kind": "logo"
+    "source": "/logos/MRU_logo1.png",
+    "width": 434,
+    "height": 285,
+    "blurBytes": 692,
+    "webpBytes": 6658,
+    "jpegBytes": 6817,
+    "kind": "logo"
 }

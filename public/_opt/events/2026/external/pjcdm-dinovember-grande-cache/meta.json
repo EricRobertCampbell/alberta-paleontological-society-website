@@ -1,9 +1,9 @@
 {
-  "source": "/events/2026/external/pjcdm-dinovember-grande-cache.jpg",
-  "width": 1080,
-  "height": 1350,
-  "blurBytes": 182,
-  "webpBytes": 137230,
-  "jpegBytes": 194185,
-  "kind": "photo"
+    "source": "/events/2026/external/pjcdm-dinovember-grande-cache.jpg",
+    "width": 1080,
+    "height": 1350,
+    "blurBytes": 182,
+    "webpBytes": 137230,
+    "jpegBytes": 194185,
+    "kind": "photo"
 }

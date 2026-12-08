@@ -1,9 +1,9 @@
 {
-  "source": "/events/2026/external/trm-may-pd-camp.jpg",
-  "width": 1600,
-  "height": 1600,
-  "blurBytes": 172,
-  "webpBytes": 191174,
-  "jpegBytes": 242054,
-  "kind": "photo"
+    "source": "/events/2026/external/trm-may-pd-camp.jpg",
+    "width": 1600,
+    "height": 1600,
+    "blurBytes": 172,
+    "webpBytes": 191174,
+    "jpegBytes": 242054,
+    "kind": "photo"
 }

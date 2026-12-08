@@ -1,9 +1,9 @@
 {
-  "source": "/headingBackgrounds/devilsCouleeMuseum.jpg",
-  "width": 1600,
-  "height": 160,
-  "blurBytes": 92,
-  "webpBytes": 41016,
-  "jpegBytes": 48988,
-  "kind": "photo"
+    "source": "/headingBackgrounds/devilsCouleeMuseum.jpg",
+    "width": 1600,
+    "height": 160,
+    "blurBytes": 92,
+    "webpBytes": 41016,
+    "jpegBytes": 48988,
+    "kind": "photo"
 }

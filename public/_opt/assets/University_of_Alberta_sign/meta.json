@@ -1,9 +1,9 @@
 {
-  "source": "/assets/University_of_Alberta_sign.jpg",
-  "width": 1600,
-  "height": 1047,
-  "blurBytes": 146,
-  "webpBytes": 198930,
-  "jpegBytes": 233022,
-  "kind": "photo"
+    "source": "/assets/University_of_Alberta_sign.jpg",
+    "width": 1600,
+    "height": 1047,
+    "blurBytes": 146,
+    "webpBytes": 198930,
+    "jpegBytes": 233022,
+    "kind": "photo"
 }

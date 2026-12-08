@@ -1,9 +1,9 @@
 {
-  "source": "/logos/rtmp_logo.jpg",
-  "width": 768,
-  "height": 525,
-  "blurBytes": 126,
-  "webpBytes": 22830,
-  "jpegBytes": 35480,
-  "kind": "logo"
+    "source": "/logos/rtmp_logo.jpg",
+    "width": 768,
+    "height": 525,
+    "blurBytes": 126,
+    "webpBytes": 22830,
+    "jpegBytes": 35480,
+    "kind": "logo"
 }

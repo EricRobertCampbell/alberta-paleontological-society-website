@@ -1,9 +1,9 @@
 {
-  "source": "/events/2026/external/trm-spring-break.jpg",
-  "width": 1080,
-  "height": 1080,
-  "blurBytes": 168,
-  "webpBytes": 140336,
-  "jpegBytes": 178231,
-  "kind": "photo"
+    "source": "/events/2026/external/trm-spring-break.jpg",
+    "width": 1080,
+    "height": 1080,
+    "blurBytes": 168,
+    "webpBytes": 140336,
+    "jpegBytes": 178231,
+    "kind": "photo"
 }
