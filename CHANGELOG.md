@@ -2,6 +2,31 @@
 
 All notable changes to this project will be documented in this file. Versions are created by [release-please](https://github.com/googleapis/release-please) from [Conventional Commits](https://www.conventionalcommits.org/).
 
+## [1.224.0](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/compare/v1.223.3...v1.224.0) (2026-12-08)
+
+
+### Features
+
+* add Google Calendar and iCal buttons on event cards ([272da74](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/commit/272da74a3835b4f8e37e1e63937edee4613fedb8)), closes [#283](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/issues/283)
+* add reusable pictures slideshow for field-trip photos ([941a5d8](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/commit/941a5d8c27761b0e538f1e7ebee389444b54d37e)), closes [#147](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/issues/147)
+* show today's events on home and listing pages ([f9c6b71](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/commit/f9c6b716ea22d33dda82684e28e74e5efa82b844)), closes [#248](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/issues/248)
+* split Links page into title, URL, and description ([9252193](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/commit/9252193058115710717ad999473cf16d82245721)), closes [#31](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/issues/31)
+
+
+### Bug Fixes
+
+* allow content Conventional Commit type ([d59d5f4](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/commit/d59d5f40a8117e1e5eca45d2d7a572ff71d7db1a)), closes [#118](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/issues/118)
+* clear GH Actions Node runtime deprecation warnings ([c147363](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/commit/c14736396f765cc1be7e10b0798d53d34953ad6b)), closes [#114](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/issues/114)
+* dispose textures and cover late GLB load ([5d3b4e7](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/commit/5d3b4e7e29c2a89b6bf22a9a73400949e0a198d5))
+* pin Node 22 and drop Alberta timezone band-aid ([efc1a76](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/commit/efc1a7652ed99241c7b8951af51ea5b5efc07738)), closes [#297](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/issues/297)
+* stop 3D scan rendering after dialog close ([d19d222](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/commit/d19d222abbf5e68ed6e7957887981903a778d76d)), closes [#201](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/issues/201)
+
+
+### Content
+
+* add the Currie Museum Santa photoshoot ([7672614](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/commit/76726146fdb34941467e5e9f7616183b0157cc21))
+* replace the December 2025 bulletin ([2de1872](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/commit/2de1872ffee4af290ff462ceada18cd784f7f9df))
+
 ## [1.223.3](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/compare/v1.223.2...v1.223.3) (2026-11-24)
 
 
