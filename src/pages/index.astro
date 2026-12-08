@@ -24,7 +24,12 @@ const allEvents = await getCollection('events')
 const renderedEvents = await Promise.all(
 	allEvents.map(async (event) => {
 		const rendered = await render(event)
-		return { ...rendered, slug: contentEntryPublicId(event), id: event.id }
+		return {
+			...rendered,
+			slug: contentEntryPublicId(event),
+			id: event.id,
+			bodyMarkdown: event.body,
+		}
 	})
 )
 const apsEventsWithDeadlines = withRegistrationDeadlines(
@@ -148,6 +153,7 @@ const renderedAnnouncements = await Promise.all(
 					isRegistrationDeadline={nextEvent.isRegistrationDeadline}
 					sourceSlug={nextEvent.sourceSlug}
 					sourceTitle={nextEvent.sourceTitle}
+					bodyMarkdown={nextEvent.bodyMarkdown}
 				>
 					{nextEvent.Content && <nextEvent.Content />}
 				</Event>

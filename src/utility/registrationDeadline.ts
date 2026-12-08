@@ -14,6 +14,8 @@ interface ListedEvent<TContent = RenderedEventContent> {
     slug: string
     remarkPluginFrontmatter: EventFrontmatter
     Content?: TContent
+    /** Raw event markdown for calendar export descriptions */
+    bodyMarkdown?: string
 }
 
 export interface RegistrationDeadlineListItem<

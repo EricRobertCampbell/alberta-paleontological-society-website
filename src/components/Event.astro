@@ -10,6 +10,13 @@ import {
 	isRegistrationDeadline,
 	isRegistrationDeadlineOpen,
 } from '../utility/registrationDeadline'
+import {
+	buildCalendarDescription,
+	buildGoogleCalendarUrl,
+	buildIcsCalendar,
+	icsDownloadFilename,
+	shouldShowCalendarActions,
+} from '../utility/eventCalendarExport'
 import Talk from './Talk.astro'
 interface Props {
     frontmatter: EventFrontmatter;
@@ -20,6 +27,7 @@ interface Props {
 	isRegistrationDeadline?: boolean;
 	sourceTitle?: string;
 	sourceSlug?: string;
+	bodyMarkdown?: string;
 }
 const {
 	frontmatter,
@@ -30,8 +38,9 @@ const {
 	isRegistrationDeadline: deadlineCard = false,
 	sourceTitle,
 	sourceSlug,
+	bodyMarkdown = '',
 } = Astro.props;
-const { title, startDate, endDate, type, image, start, end, host, detailsLink, talks } =
+const { title, startDate, endDate, type, image, start, end, host, detailsLink, talks, location } =
 	frontmatter;
 const actualStartDate = start ? splitIsoString(start).date : startDate;
 const actualEndDate = end ? splitIsoString(end).date : endDate;
@@ -50,6 +59,43 @@ const eventDateTimeString =
 				startDate,
 				endDate,
 			});
+
+const exportSlug = slug ?? sourceSlug ?? id ?? 'event'
+const showCalendarActions = shouldShowCalendarActions({
+	isRegistrationDeadline: deadlineCard,
+	frontmatter,
+})
+const calendarDetails = buildCalendarDescription({
+	bodyMarkdown,
+	detailsLink,
+})
+const googleCalendarUrl = showCalendarActions
+	? buildGoogleCalendarUrl({
+			title,
+			start,
+			end,
+			startDate,
+			endDate,
+			location,
+			details: calendarDetails,
+		})
+	: undefined
+const icsCalendar = showCalendarActions
+	? buildIcsCalendar({
+			title,
+			slug: exportSlug,
+			start,
+			end,
+			startDate,
+			endDate,
+			location,
+			details: calendarDetails,
+		})
+	: undefined
+const icsHref = icsCalendar
+	? `data:text/calendar;charset=utf-8,${encodeURIComponent(icsCalendar)}`
+	: undefined
+const icsFilename = icsDownloadFilename(exportSlug)
 
 // Resolve talk references and render markdown bodies
 const resolvedTalks = talks
@@ -106,6 +152,9 @@ const attributionParts = image?.attribution
 				<p class="event-time">
 					{eventDateTimeString}
 				</p>
+				{location && !deadlineCard && (
+					<p class="event-location">{location}</p>
+				)}
 			</div>
 		</div>
 		{showPermalink && slug && (
@@ -166,6 +215,27 @@ const attributionParts = image?.attribution
 					}
 			</a>.</p> : null
 		}
+		{
+		showCalendarActions && googleCalendarUrl && icsHref && (
+			<div class="calendar-actions">
+				<a
+					class="calendar-action-button"
+					href={googleCalendarUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+				>
+					Add to Google Calendar
+				</a>
+				<a
+					class="calendar-action-button"
+					href={icsHref}
+					download={icsFilename}
+				>
+					Add to iCal
+				</a>
+			</div>
+		)
+	}
 	{
 		resolvedTalks && resolvedTalks.length > 0 && (
 			<div class="talks-container">
@@ -207,7 +277,8 @@ const attributionParts = image?.attribution
 		align-self: center;
 	}
 
-	.permalink-button {
+	.permalink-button,
+	.calendar-action-button {
 		font-size: 0.875rem;
 		padding: calc(0.5 * var(--theme-spacing-base)) var(--theme-spacing-base);
 		border: solid calc(0.5 * var(--theme-spacing-base)) var(--accent-colour-medium);
@@ -219,9 +290,24 @@ const attributionParts = image?.attribution
 		align-self: flex-start;
 	}
 
-	.permalink-button:hover {
+	.permalink-button:hover,
+	.calendar-action-button:hover {
 		background-color: var(--background-colour-darker);
 		border-color: var(--accent-colour-dark);
+	}
+
+	.event-location {
+		color: var(--accent-colour-medium);
+		font-size: 0.95rem;
+		margin: 0 0 var(--theme-spacing-base);
+	}
+
+	.calendar-actions {
+		margin-top: calc(2 * var(--theme-spacing-base));
+		margin-bottom: calc(2 * var(--theme-spacing-base));
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--theme-spacing-base);
 	}
 
 	.hero-figure {

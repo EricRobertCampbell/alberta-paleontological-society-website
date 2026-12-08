@@ -97,6 +97,7 @@ const renderedEvents = await Promise.all(monthSourceEvents.map(async (event) => 
     ...rendered,
     id: event.id,
     slug: contentEntryPublicId(event),
+    bodyMarkdown: event.body,
   }
 }))
 const monthEvents = withRegistrationDeadlines(renderedEvents).filter((event) => {
@@ -154,6 +155,7 @@ const calendarEvents = monthEvents.map((event) => {
     isRegistrationDeadline={event.isRegistrationDeadline}
     sourceSlug={event.sourceSlug}
     sourceTitle={event.sourceTitle}
+    bodyMarkdown={event.bodyMarkdown}
   >
   {Content && <Content />}
   </Event>
@@ -193,6 +195,7 @@ const calendarEvents = monthEvents.map((event) => {
   isRegistrationDeadline={event.isRegistrationDeadline}
   sourceSlug={event.sourceSlug}
   sourceTitle={event.sourceTitle}
+  bodyMarkdown={event.bodyMarkdown}
   >
   {Content && <Content />}
   </Event>
