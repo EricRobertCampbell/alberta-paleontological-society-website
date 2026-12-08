@@ -18,6 +18,7 @@ import {
 	shouldShowCalendarActions,
 } from '../utility/eventCalendarExport'
 import Talk from './Talk.astro'
+import ProgressiveImage from './ProgressiveImage.astro'
 interface Props {
     frontmatter: EventFrontmatter;
 	last: boolean;
@@ -138,7 +139,7 @@ const attributionParts = image?.attribution
 	<div class="event-header">
 		<div class="event-header-main">
 			{hostLogoLocation && (
-				<img
+				<ProgressiveImage
 					class="event-host-logo"
 					src={hostLogoLocation}
 					alt=""
@@ -166,7 +167,7 @@ const attributionParts = image?.attribution
 	{
 		image && (
 			<figure class="hero-figure">
-				<img
+				<ProgressiveImage
 					class="event-hero-image"
 					src={image.src}
 					alt={image.alt}
@@ -269,7 +270,7 @@ const attributionParts = image?.attribution
 		gap: var(--theme-spacing-base);
 	}
 
-	.event-host-logo {
+	:global(.event-host-logo) {
 		width: 5rem;
 		height: 5rem;
 		object-fit: contain;
@@ -317,8 +318,13 @@ const attributionParts = image?.attribution
 		flex-direction: column;
 		margin: 0;
 	}
-	.event-hero-image {
+	:global(.event-hero-image) {
 		max-width: 60%;
+		height: auto;
+	}
+
+	:global(.event-hero-image img) {
+		width: 100%;
 		height: auto;
 	}
 	section.not-last {

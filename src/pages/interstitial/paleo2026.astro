@@ -1,5 +1,6 @@
 ---
 import { SOCIAL_MEDIA_LINKS } from '../../utility/constants';
+import ProgressiveImage from '../../components/ProgressiveImage.astro'
 const title = 'Paleo 2026!';
 const subtitle = ''
 
@@ -30,13 +31,13 @@ return s.replace(/\//g, '/\u200B');
 					<h2>
 						{subtitle}
 					</h2>
-					<img style="height: 150px;" src="/logos/aps-logo-black-transparent.png" />
+					<span style="height: 150px; display: inline-block;"><ProgressiveImage src="/logos/aps-logo-black-transparent.png" alt="" /></span>
 				</section>
 				<section>
 					<h2>
 						Alberta Palaeontological Society
 					</h2>
-					<img style="height: 300px" src="/logos/aps-logo-black-transparent.png" />
+					<span style="height: 300px; display: inline-block;"><ProgressiveImage src="/logos/aps-logo-black-transparent.png" alt="" /></span>
 					<p>
 						Find us online at <a href="https://albertapaleo.org">
 							albertapaleo.org
@@ -63,7 +64,7 @@ return s.replace(/\//g, '/\u200B');
 									)
 									}
 								</p>
-								<img src="/interstitial/mastodon_qr_code.png" />	
+								<ProgressiveImage src="/interstitial/mastodon_qr_code.png" alt="" />	
 							</div>
 						</div>
 					</section>
@@ -73,11 +74,11 @@ return s.replace(/\//g, '/\u200B');
 						</h3>
 						<div class="social-media-container">
 							<div class="social-media">
-								<img src="/logos/socials/Instagram_Glyph_Gradient.png" />	
+								<ProgressiveImage src="/logos/socials/Instagram_Glyph_Gradient.png" alt="" />	
 								<p>
 									{insertZeroWidthSpace('@alberta_palaeo_society')}
 								</p>
-								<img src="/interstitial/instagram_qr_code.png" />	
+								<ProgressiveImage src="/interstitial/instagram_qr_code.png" alt="" />	
 							</div>
 						</div>
 					</section>
@@ -87,11 +88,11 @@ return s.replace(/\//g, '/\u200B');
 						</h3>
 						<div class="social-media-container">
 							<div class="social-media">
-								<img src="/logos/socials/Facebook_Logo_Primary.png" />	
+								<ProgressiveImage src="/logos/socials/Facebook_Logo_Primary.png" alt="" />	
 								<p class="word-break">
 									{insertZeroWidthSpace(SOCIAL_MEDIA_LINKS.facebook)}
 								</p>
-								<img src="/interstitial/facebook_qr_code.png" />	
+								<ProgressiveImage src="/interstitial/facebook_qr_code.png" alt="" />	
 							</div>
 						</div>
 					</section>
@@ -101,11 +102,11 @@ return s.replace(/\//g, '/\u200B');
 						</h3>
 						<div class="social-media-container">
 							<div class="social-media">
-								<img src="/logos/socials/bluesky_media_kit_logo_transparent_1.png" />	
+								<ProgressiveImage src="/logos/socials/bluesky_media_kit_logo_transparent_1.png" alt="" />	
 								<p class="word-break">
 									{insertZeroWidthSpace(SOCIAL_MEDIA_LINKS.bsky)}
 								</p>
-								<img src="/interstitial/bluesky_qr_code.png" />	
+								<ProgressiveImage src="/interstitial/bluesky_qr_code.png" alt="" />	
 							</div>
 						</div>
 					</section>
@@ -115,11 +116,11 @@ return s.replace(/\//g, '/\u200B');
 						YouTube
 						<div class="social-media-container">
 							<div class="social-media">
-								<img src="/logos/socials/youtube_social_icon_red.png" />	
+								<ProgressiveImage src="/logos/socials/youtube_social_icon_red.png" alt="" />	
 								<p class="word-break">
 									{insertZeroWidthSpace( SOCIAL_MEDIA_LINKS.youtube )}
 								</p>
-								<img src="/interstitial/youtube_qr_code.png" />	
+								<ProgressiveImage src="/interstitial/youtube_qr_code.png" alt="" />	
 							</div>
 						</div>
 					</section>
@@ -138,7 +139,7 @@ return s.replace(/\//g, '/\u200B');
 							Mount Royal University
 						</h3>
 						<div style="background-color: white; padding: 0.5rem;">
-							<img src="/logos/MRU_logo1.png" alt="Mount Royal University Logo" />
+							<ProgressiveImage src="/logos/MRU_logo1.png" alt="Mount Royal University Logo" />
 						</div>
 					</section>
 					<section>
@@ -146,14 +147,14 @@ return s.replace(/\//g, '/\u200B');
 							Canadian Energy Geoscience Association
 						</h3>
 						<div style="background-color: white; padding: 0.5rem;">
-							<img src="/logos/CEGA_logo.png" />
+							<ProgressiveImage src="/logos/CEGA_logo.png" alt="" />
 						</div>
 					</section>
 					<section>
 						<h3>
 							CEGA TECHNICAL DIVISION SPONSOR
 						</h3>
-						<img src="/interstitial/geologicsystems_logo.png" alt="GeoLogic Systems Logo" />
+						<ProgressiveImage src="/interstitial/geologicsystems_logo.png" alt="GeoLogic Systems Logo" />
 					</section>
 				</section>
 				<section>
@@ -197,7 +198,7 @@ return s.replace(/\//g, '/\u200B');
 					</section>
 					<section>
 						<div class="event-picture-container">
-							<img src="/fieldTrips/2026/1-ramTour.png" alt="Royal Alberta Museum Tour field trip poster" />
+							<ProgressiveImage src="/fieldTrips/2026/1-ramTour.png" alt="Royal Alberta Museum Tour field trip poster" />
 							<a href="https://albertapaleo.org/events/fieldtrips">
 								https://albertapaleo.org/events/fieldtrips
 							</a>
@@ -205,7 +206,7 @@ return s.replace(/\//g, '/\u200B');
 					</section>
 					<section>
 						<div class="event-picture-container">
-							<img src="/fieldTrips/2026/3-knudsensFarm.png" alt="Knudsen's Farm Field Trip poster" />
+							<ProgressiveImage src="/fieldTrips/2026/3-knudsensFarm.png" alt="Knudsen's Farm Field Trip poster" />
 							<a href="https://albertapaleo.org/events/fieldtrips">
 								https://albertapaleo.org/events/fieldtrips
 							</a>
@@ -213,7 +214,7 @@ return s.replace(/\//g, '/\u200B');
 					</section>
 					<section>
 						<div class="event-picture-container">
-							<img src="/fieldTrips/2026/4-canyonCreek.png" alt="Canyon Creek Field Trip poster" />
+							<ProgressiveImage src="/fieldTrips/2026/4-canyonCreek.png" alt="Canyon Creek Field Trip poster" />
 							<a href="https://albertapaleo.org/events/fieldtrips">
 								https://albertapaleo.org/events/fieldtrips
 							</a>
@@ -221,7 +222,7 @@ return s.replace(/\//g, '/\u200B');
 					</section>
 					<section>
 						<div class="event-picture-container">
-							<img src="/fieldTrips/2026/5-tyndallStone.png" alt="Tyndall Stone Tour field trip poster" />
+							<ProgressiveImage src="/fieldTrips/2026/5-tyndallStone.png" alt="Tyndall Stone Tour field trip poster" />
 							<a href="https://albertapaleo.org/events/fieldtrips">
 								https://albertapaleo.org/events/fieldtrips
 							</a>
@@ -229,7 +230,7 @@ return s.replace(/\//g, '/\u200B');
 					</section>
 					<section>
 						<div class="event-picture-container">
-							<img src="/fieldTrips/2026/6-pipestoneCreek.png" alt="Pipestone Creek Bonebed Tour and Excavation field trip poster" />
+							<ProgressiveImage src="/fieldTrips/2026/6-pipestoneCreek.png" alt="Pipestone Creek Bonebed Tour and Excavation field trip poster" />
 							<a href="https://albertapaleo.org/events/fieldtrips">
 								https://albertapaleo.org/events/fieldtrips
 							</a>
@@ -237,7 +238,7 @@ return s.replace(/\//g, '/\u200B');
 					</section>
 					<section>
 						<div class="event-picture-container">
-							<img src="/fieldTrips/2026/7-tumblerRidge.png" alt="Tumbler Ridge Trip field trip poster" />
+							<ProgressiveImage src="/fieldTrips/2026/7-tumblerRidge.png" alt="Tumbler Ridge Trip field trip poster" />
 							<a href="https://albertapaleo.org/events/fieldtrips">
 								https://albertapaleo.org/events/fieldtrips
 							</a>
@@ -285,7 +286,7 @@ return s.replace(/\//g, '/\u200B');
 							Paleo 2026 Abstracts Volume
 						</h3>
 						<div class="merchandise-container">
-							<img src="/symposium/2026/abstracts-first-page.png" style="max-height: 25rem;" />
+							<span style="max-height: 25rem; display: inline-block;"><ProgressiveImage src="/symposium/2026/abstracts-first-page.png" alt="" /></span>
 							<p>
 							   $10 (see APS table outside)
 							</p>
@@ -296,7 +297,7 @@ return s.replace(/\//g, '/\u200B');
 							Guide to Common Vertebrate Fossils from the Cretaceous of Alberta
 						</h3>
 						<div class="merchandise-container">
-							<img src="/interstitial/guidetofossilssmall.jpg" />
+							<ProgressiveImage src="/interstitial/guidetofossilssmall.jpg" alt="" />
 							<ul>
 								<li>
 									Member: $30
@@ -312,7 +313,7 @@ return s.replace(/\//g, '/\u200B');
 							APS T-Shirts
 						</h3>
 						<div class="merchandise-container">
-							<img src="/interstitial/APSShirt2-shirt-cropped.jpg" style="max-height: 25rem;" />
+							<span style="max-height: 25rem; display: inline-block;"><ProgressiveImage src="/interstitial/APSShirt2-shirt-cropped.jpg" alt="" /></span>
 							<ul>
 								<li>
 									Member: $15
@@ -331,7 +332,7 @@ return s.replace(/\//g, '/\u200B');
 					<p>
 						Please let us know how we're doing and what you'd like to see at next year's symposium!
 					</p>
-					<img style="height: 300px" src="/symposium/2026/survey_qr_code.png" />
+					<span style="height: 300px; display: inline-block;"><ProgressiveImage src="/symposium/2026/survey_qr_code.png" alt="" /></span>
 				</section>
 			</div>
 		</div>

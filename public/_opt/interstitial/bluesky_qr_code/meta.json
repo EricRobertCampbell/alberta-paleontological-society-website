@@ -1,0 +1,9 @@
+{
+  "source": "/interstitial/bluesky_qr_code.png",
+  "width": 2048,
+  "height": 2048,
+  "blurBytes": 178,
+  "webpBytes": 44794,
+  "jpegBytes": 154041,
+  "kind": "qr"
+}

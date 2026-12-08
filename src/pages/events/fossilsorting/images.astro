@@ -1,6 +1,7 @@
 ---
 import Layout from "../../../layouts/Layout.astro";
 import HeadingWithBackground from "../../../components/HeadingWithBackground.astro";
+import ProgressiveImage from "../../../components/ProgressiveImage.astro";
 import { getCollection } from "astro:content";
 import { extractReferenceId } from '../../../utility/functions';
 import { filterSpecimensByQuery } from '../../../utility/fossilSorting';
@@ -134,7 +135,7 @@ const initialLastId = initialSpecimens.length ? initialSpecimens[initialSpecimen
 					data-tags={JSON.stringify(specimen.tags)}
 					data-images={JSON.stringify(specimen.images)}
 				>
-					<img
+					<ProgressiveImage
 						class="gallery-card__image"
 						src={specimen.thumbnailSrc}
 						loading="lazy"
@@ -169,6 +170,7 @@ const initialLastId = initialSpecimens.length ? initialSpecimens[initialSpecimen
 			<div class="image-modal__slideshow">
 				<button class="image-modal__prev" type="button" aria-label="Previous image" id="image-modal-prev">‹</button>
 				<div class="image-modal__image-container">
+					<!-- TODO: modal slideshow still sets img src client-side; wire optimized /_opt/ URLs when swapping images. -->
 					<img id="image-modal-picture" alt="" />
 					<div class="image-modal__image-counter" id="image-modal-counter"></div>
 				</div>
@@ -193,6 +195,12 @@ const initialLastId = initialSpecimens.length ? initialSpecimens[initialSpecimen
 </Layout>
 
 <script type="module">
+	import {
+		buildProgressiveImageHtml,
+		getOptimizedDerivativeUrls,
+		normalizeSiteImagePath,
+	} from '../../../utility/optimizedImageUrls';
+
 	const gallery = document.querySelector("#image-gallery");
 	const loadMoreButton = document.querySelector("#load-more-images");
 	const searchContainer = document.querySelector("#image-search");
@@ -259,6 +267,19 @@ const initialLastId = initialSpecimens.length ? initialSpecimens[initialSpecimen
 		const imageCount = Array.isArray(specimen.images) ? specimen.images.length : 0;
 		const badgeHtml = imageCount > 1 ? `<div class="gallery-card__badge">+${imageCount - 1}</div>` : "";
 
+		const thumbPath = normalizeSiteImagePath(specimen.thumbnailSrc ?? '');
+		const thumbUrls = thumbPath ? getOptimizedDerivativeUrls(thumbPath) : null;
+		const thumbnailHtml = thumbUrls
+			? buildProgressiveImageHtml({
+					alt: specimen.description ?? '',
+					blurSrc: thumbUrls.blurSrc,
+					webpSrc: thumbUrls.webpSrc,
+					jpegSrc: thumbUrls.jpegSrc,
+					className: 'gallery-card__image',
+					loading: 'lazy',
+				})
+			: `<img class="gallery-card__image" src="${escapeHtml(specimen.thumbnailSrc ?? '')}" loading="lazy" alt="${safeDescription}" />`;
+
 		card.innerHTML = `
 			${badgeHtml}
 			<button
@@ -271,12 +292,7 @@ const initialLastId = initialSpecimens.length ? initialSpecimens[initialSpecimen
 				data-tags='${JSON.stringify(specimen.tags ?? [])}'
 				data-images='${JSON.stringify(specimen.images ?? [])}'
 			>
-				<img
-					class="gallery-card__image"
-					src="${specimen.thumbnailSrc}"
-					loading="lazy"
-					alt="${safeDescription}"
-				/>
+				${thumbnailHtml}
 				<div class="gallery-card__details">
 					<p class="gallery-card__description">${safeDescription}</p>
 					<p class="gallery-card__date"><strong>Date:</strong> ${formattedDate}</p>
@@ -794,6 +810,19 @@ const initialLastId = initialSpecimens.length ? initialSpecimens[initialSpecimen
 		display: block;
 		width: 100%;
 		height: 180px;
+		object-fit: cover;
+	}
+
+	.gallery-card__button > .progressive-image.gallery-card__image {
+		display: block;
+		width: 100%;
+		height: 180px;
+	}
+
+	.gallery-card__button > .progressive-image.gallery-card__image .progressive-image__blur,
+	.gallery-card__button > .progressive-image.gallery-card__image .progressive-image__full {
+		width: 100%;
+		height: 100%;
 		object-fit: cover;
 	}
 

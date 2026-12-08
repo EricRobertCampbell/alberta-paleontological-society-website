@@ -4,6 +4,7 @@ export const prerender = true
 import Layout from '../layouts/Layout.astro'
 import HeadingWithBackground from '../components/HeadingWithBackground.astro'
 import EmailLink from '../components/EmailLink.astro'
+import ProgressiveImage from '../components/ProgressiveImage.astro'
 import { roles } from '../utility/constants'
 
 const { president, giftShop } = roles;
@@ -21,11 +22,10 @@ const { president, giftShop } = roles;
 		<section class="sale-item" id="tshirt-2026">
 			<h3>2026 Alberta Palaeontological Society T-Shirt</h3>
 			<div class="item-content">
-				<div class="item-picture">
-					<img
+				<div class="item-picture" style="width: 80%;">
+					<ProgressiveImage
 						src="/store/2026 T shirt image close up on medium.jpg"
 						alt="White t-shirt printed with the 2026 Alberta Palaeontological Society design"
-						style="width: 80%;"
 					/>
 				</div>
 
@@ -63,11 +63,10 @@ const { president, giftShop } = roles;
 		<section class="sale-item" id="tshirt">
 			<h3>2023 Alberta Palaeontological Society T-Shirt</h3>
 			<div class="item-content">
-				<div class="item-picture">
-					<img
+				<div class="item-picture" style="width: 80%;">
+					<ProgressiveImage
 						src="/announcement-media/APSShirt2-shirt-cropped.jpg"
 						alt="Forest green t-shirt printed with the 2023 Alberta Palaeontological Society design"
-						style="width: 80%;"
 					/>
 				</div>
 
@@ -139,7 +138,10 @@ const { president, giftShop } = roles;
 			</h3>
 			<div class="item-content">
 				<div class="item-picture">
-					<img src="guidetofossilssmall.jpg" />
+					<ProgressiveImage
+						src="/store/guidetofossilssmall.jpg"
+						alt=""
+					/>
 				</div>
 
 				<p>
@@ -179,8 +181,8 @@ const { president, giftShop } = roles;
 					<a
 						href="/openSourcePublications/Now%20There%20Was%20a%20Lady.pdf"
 					>
-						<img
-							src="ladycoversmall.jpg"
+						<ProgressiveImage
+							src="/store/ladycoversmall.jpg"
 							alt="Book cover of Now There Was a Lady!, showing Hope Johnson seated in a grassy field. By Darren H. Tanke, Alberta Palaeontological Society."
 						/>
 					</a>

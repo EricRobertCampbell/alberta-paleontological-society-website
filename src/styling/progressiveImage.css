@@ -1,0 +1,60 @@
+/* Shared progressive-image styles for the Astro component and
+   rehype / client-injected HTML (Fossil Friday, galleries). */
+
+.progressive-image {
+    display: inline-block;
+    position: relative;
+    max-width: 100%;
+    line-height: 0;
+    overflow: hidden;
+}
+
+.progressive-image__blur,
+.progressive-image__full {
+    max-width: 100%;
+    height: auto;
+}
+
+.progressive-image__blur {
+    display: block;
+    width: 100%;
+    filter: blur(12px);
+    transform: scale(1.08);
+    transform-origin: center;
+}
+
+/*
+  When meta width/height are known, aspect-ratio on the root sizes the box.
+  Keep blur out of flow so the tiny LQIP file cannot collapse layout.
+*/
+.progressive-image--sized .progressive-image__blur {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: contain;
+}
+
+.progressive-image:has(.progressive-image__full.is-loaded)
+    .progressive-image__blur {
+    visibility: hidden;
+}
+
+.progressive-image picture {
+    position: absolute;
+    inset: 0;
+}
+
+.progressive-image__full {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.progressive-image__full.is-loaded {
+    opacity: 1;
+}

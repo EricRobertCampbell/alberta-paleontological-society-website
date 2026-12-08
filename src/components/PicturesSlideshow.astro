@@ -1,4 +1,5 @@
 ---
+import ProgressiveImage from './ProgressiveImage.astro'
 import type {
 	EndMode,
 	SlideshowPicture,
@@ -52,7 +53,11 @@ const rootId = `pictures-slideshow-${crypto.randomUUID()}`
 				{
 					pictures.map((picture) => (
 						<figure class="pictures-slideshow__static-figure">
-							<img src={picture.src} alt={picture.alt} />
+							<ProgressiveImage
+								class="pictures-slideshow__image"
+								src={picture.src}
+								alt={picture.alt}
+							/>
 							{(picture.caption || picture.credit) && (
 								<figcaption>
 									{picture.caption && <p>{picture.caption}</p>}
@@ -93,10 +98,10 @@ const rootId = `pictures-slideshow-${crypto.randomUUID()}`
 										data-state={isActive ? 'active' : 'inactive'}
 										aria-hidden={isActive ? 'false' : 'true'}
 									>
-										<img
+										<ProgressiveImage
+											class="pictures-slideshow__image"
 											src={picture.src}
 											alt={picture.alt}
-											draggable="false"
 										/>
 										{(picture.caption || picture.credit) && (
 											<figcaption>
@@ -481,15 +486,28 @@ const rootId = `pictures-slideshow-${crypto.randomUUID()}`
 		gap: calc(var(--theme-spacing-base) * 2);
 	}
 
-	.pictures-slideshow__static-figure img,
-	.pictures-slideshow__slide img {
+	/*
+	  ProgressiveImage root is scoped in a child component — pierce with :global.
+	  Cap by column width and max height while preserving --pi-w/--pi-h aspect
+	  (plain max-height alone letterboxes when width does not shrink).
+	*/
+	:global(.pictures-slideshow__image) {
 		display: block;
-		max-width: 100%;
-		max-height: min(70vh, 32rem);
-		width: auto;
+		width: min(
+			100%,
+			48rem,
+			calc(min(70vh, 32rem) * var(--pi-w, 1) / var(--pi-h, 1))
+		);
 		height: auto;
-		object-fit: contain;
+		margin-inline: auto;
 		background: var(--background-colour-dark);
+		-webkit-user-drag: none;
+		user-select: none;
+	}
+
+	:global(.pictures-slideshow__image img) {
+		-webkit-user-drag: none;
+		user-select: none;
 	}
 
 	.pictures-slideshow__player {

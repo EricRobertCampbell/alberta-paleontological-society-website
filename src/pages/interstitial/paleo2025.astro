@@ -1,5 +1,6 @@
 ---
 import { SOCIAL_MEDIA_LINKS } from '../../utility/constants';
+import ProgressiveImage from '../../components/ProgressiveImage.astro'
 const title = 'Paleo 2025!';
 
 const insertZeroWidthSpace = (s: string) => {
@@ -26,13 +27,13 @@ return s.replace(/\//g, '/\u200B');
 			<div class="slides">
 				<section>
 					<h1>{title}</h1>
-					<img style="height: 150px;" src="/logos/aps-logo-black-transparent.png" />
+					<span style="height: 150px; display: inline-block;"><ProgressiveImage src="/logos/aps-logo-black-transparent.png" alt="" /></span>
 				</section>
 				<section>
 					<h2>
 						Alberta Palaeontological Society
 					</h2>
-					<img style="height: 300px" src="/logos/aps-logo-black-transparent.png" />
+					<span style="height: 300px; display: inline-block;"><ProgressiveImage src="/logos/aps-logo-black-transparent.png" alt="" /></span>
 					<p>
 						Find us online at <a href="https://albertapaleo.org">
 							albertapaleo.org
@@ -59,7 +60,7 @@ return s.replace(/\//g, '/\u200B');
 									)
 									}
 								</p>
-								<img src="/interstitial/mastodon_qr_code.png" />	
+								<ProgressiveImage src="/interstitial/mastodon_qr_code.png" alt="" />	
 							</div>
 						</div>
 					</section>
@@ -69,11 +70,11 @@ return s.replace(/\//g, '/\u200B');
 						</h3>
 						<div class="social-media-container">
 							<div class="social-media">
-								<img src="/logos/socials/Instagram_Glyph_Gradient.png" />	
+								<ProgressiveImage src="/logos/socials/Instagram_Glyph_Gradient.png" alt="" />	
 								<p>
 									{insertZeroWidthSpace('@alberta_palaeo_society')}
 								</p>
-								<img src="/interstitial/instagram_qr_code.png" />	
+								<ProgressiveImage src="/interstitial/instagram_qr_code.png" alt="" />	
 							</div>
 						</div>
 					</section>
@@ -83,11 +84,11 @@ return s.replace(/\//g, '/\u200B');
 						</h3>
 						<div class="social-media-container">
 							<div class="social-media">
-								<img src="/logos/socials/Facebook_Logo_Primary.png" />	
+								<ProgressiveImage src="/logos/socials/Facebook_Logo_Primary.png" alt="" />	
 								<p class="word-break">
 									{insertZeroWidthSpace(SOCIAL_MEDIA_LINKS.facebook)}
 								</p>
-								<img src="/interstitial/facebook_qr_code.png" />	
+								<ProgressiveImage src="/interstitial/facebook_qr_code.png" alt="" />	
 							</div>
 						</div>
 					</section>
@@ -97,11 +98,11 @@ return s.replace(/\//g, '/\u200B');
 						YouTube
 						<div class="social-media-container">
 							<div class="social-media">
-								<img src="/logos/socials/youtube_social_icon_red.png" />	
+								<ProgressiveImage src="/logos/socials/youtube_social_icon_red.png" alt="" />	
 								<p class="word-break">
 									{insertZeroWidthSpace( SOCIAL_MEDIA_LINKS.youtube )}
 								</p>
-								<img src="/interstitial/youtube_qr_code.png" />	
+								<ProgressiveImage src="/interstitial/youtube_qr_code.png" alt="" />	
 							</div>
 						</div>
 					</section>
@@ -131,9 +132,9 @@ return s.replace(/\//g, '/\u200B');
 							</li>
 						</ul>
 						<div class="white-container sponsor-logo-container">
-							<img src="/logos/aps-logo.gif" style="max-height: 200px;" alt="Alberta Palaeontological Society Logo" />
-							<img src="/logos/MRU_logo1.png" alt="Mount Royal University Logo" />
-							<img src="/logos/CEGA_logo.png" />
+							<span style="max-height: 200px; display: inline-block;"><ProgressiveImage src="/logos/aps-logo.gif" alt="Alberta Palaeontological Society Logo" /></span>
+							<ProgressiveImage src="/logos/MRU_logo1.png" alt="Mount Royal University Logo" />
+							<ProgressiveImage src="/logos/CEGA_logo.png" alt="" />
 						</div>
 					</section>
 					<section>
@@ -141,7 +142,7 @@ return s.replace(/\//g, '/\u200B');
 							Mount Royal University
 						</h3>
 						<div style="background-color: white; padding: 0.5rem;">
-							<img src="/logos/MRU_logo1.png" alt="Mount Royal University Logo" />
+							<ProgressiveImage src="/logos/MRU_logo1.png" alt="Mount Royal University Logo" />
 						</div>
 					</section>
 					<section>
@@ -149,14 +150,14 @@ return s.replace(/\//g, '/\u200B');
 							Canadian Energy Geoscience Association
 						</h3>
 						<div style="background-color: white; padding: 0.5rem;">
-							<img src="/logos/CEGA_logo.png" />
+							<ProgressiveImage src="/logos/CEGA_logo.png" alt="" />
 						</div>
 					</section>
 					<section>
 						<h3>
 							CEGA TECHNICAL DIVISION SPONSOR
 						</h3>
-						<img src="/interstitial/geologicsystems_logo.png" alt="GeoLogic Systems Logo" />
+						<ProgressiveImage src="/interstitial/geologicsystems_logo.png" alt="GeoLogic Systems Logo" />
 					</section>
 				</section>
 				<section>
@@ -178,7 +179,7 @@ return s.replace(/\//g, '/\u200B');
 						<p>
 							François Therrien, Ph.D. Curator of Dinosaur Palaeoecology, Royal Tyrrell Museum of Palaeontology - "What really killed the dinosaurs? A look at the latest developments"
 						</p>
-						<img src="/interstitial/Chicxulub_impact.jpg" style="height: 10rem;" />
+						<span style="height: 10rem; display: inline-block;"><ProgressiveImage src="/interstitial/Chicxulub_impact.jpg" alt="" /></span>
 					</section>
 					<section>
 						<h3>
@@ -245,7 +246,7 @@ return s.replace(/\//g, '/\u200B');
 							Guide to Common Vertebrate Fossils from the Cretaceous of Alberta
 						</h3>
 						<div class="merchandise-container">
-							<img src="/interstitial/guidetofossilssmall.jpg" />
+							<ProgressiveImage src="/interstitial/guidetofossilssmall.jpg" alt="" />
 							<ul>
 								<li>
 									Member: $30
@@ -280,7 +281,7 @@ return s.replace(/\//g, '/\u200B');
 							APS T-Shirts
 						</h3>
 						<div class="merchandise-container">
-							<img src="/interstitial/APSShirt2-shirt-cropped.jpg" style="max-height: 25rem;" />
+							<span style="max-height: 25rem; display: inline-block;"><ProgressiveImage src="/interstitial/APSShirt2-shirt-cropped.jpg" alt="" /></span>
 							<ul>
 								<li>
 									Member: $15
@@ -299,7 +300,7 @@ return s.replace(/\//g, '/\u200B');
 							Only the XL size is available!
 						</p>
 						<div class="merchandise-container">
-							<img src="/interstitial/aps-classic-tshirt-image.jpg" style="max-height: 25rem;" />
+							<span style="max-height: 25rem; display: inline-block;"><ProgressiveImage src="/interstitial/aps-classic-tshirt-image.jpg" alt="" /></span>
 							<ul>
 								<li>
 									Member: $10

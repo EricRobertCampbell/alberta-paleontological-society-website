@@ -1,6 +1,7 @@
 ---
 import { getEventTypeClass } from './utility'
 import { getHostLogoLocation } from '../../utility/filters'
+import ProgressiveImage from '../ProgressiveImage.astro'
 
 interface Props {
 	day: number;
@@ -30,7 +31,7 @@ const { day, events, isToday = false } = Astro.props;
 			const content = (
 				<>
 					{logoLocation && (
-						<img
+						<ProgressiveImage
 							class="event-calendar-logo"
 							src={logoLocation}
 							alt=""

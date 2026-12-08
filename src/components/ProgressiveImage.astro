@@ -1,0 +1,113 @@
+---
+/**
+ * Blurred LQIP stand-in that upgrades to a WebP/JPEG display derivative.
+ * Derivatives come from `npm run generate-optimized-images` under /_opt/.
+ * Dimensions come from the generated meta JSON (no runtime fs under public/).
+ *
+ * Logos and QR codes stay as plain `<img>` tags: progressive blur + large
+ * intrinsic display sizes break header/social/icon layouts.
+ */
+import {
+	classifyImageKind,
+	getOptimizedDerivativeUrls,
+	lookupOptimizedImageMeta,
+	normalizeSiteImagePath,
+} from '../utility/optimizedImage'
+
+interface Props {
+	src: string
+	alt: string
+	class?: string
+	id?: string
+	loading?: 'lazy' | 'eager'
+	fetchpriority?: 'high' | 'low' | 'auto'
+	/** When true, omit lazy loading (e.g. LCP hero). */
+	priority?: boolean
+}
+
+const {
+	src,
+	alt,
+	class: className,
+	id,
+	loading,
+	fetchpriority,
+	priority = false,
+} = Astro.props
+
+const sitePath = normalizeSiteImagePath(src)
+if (!sitePath) {
+	throw new Error(`ProgressiveImage: invalid src "${src}"`)
+}
+
+const kind = classifyImageKind(sitePath)
+const usePlainImage = kind === 'logo' || kind === 'qr'
+
+const urls = getOptimizedDerivativeUrls(sitePath)
+const meta = lookupOptimizedImageMeta(sitePath)
+const width = meta?.width
+const height = meta?.height
+
+const resolvedLoading = priority ? 'eager' : loading ?? 'lazy'
+const resolvedFetch =
+	fetchpriority ?? (priority ? 'high' : undefined)
+
+const hasDimensions =
+	typeof width === 'number' &&
+	typeof height === 'number' &&
+	width > 0 &&
+	height > 0
+/** Layout from meta so the ~32px blur file does not shrink the box. */
+const rootStyle = hasDimensions
+	? `--pi-w: ${width}; --pi-h: ${height}; aspect-ratio: ${width} / ${height}`
+	: undefined
+---
+
+{
+	usePlainImage ? (
+		<img
+			src={sitePath}
+			alt={alt}
+			class={className}
+			id={id}
+			loading={resolvedLoading}
+			decoding="async"
+			fetchpriority={resolvedFetch}
+		/>
+	) : (
+		<span
+			class:list={[
+				'progressive-image',
+				hasDimensions && 'progressive-image--sized',
+				className,
+			]}
+			id={id}
+			style={rootStyle}
+		>
+			<img
+				class="progressive-image__blur"
+				src={urls.blurSrc}
+				alt=""
+				aria-hidden="true"
+				width={width}
+				height={height}
+				decoding="async"
+			/>
+			<picture>
+				<source type="image/webp" srcset={urls.webpSrc} />
+				<source type="image/jpeg" srcset={urls.jpegSrc} />
+				<img
+					class="progressive-image__full"
+					src={urls.jpegSrc}
+					alt={alt}
+					width={width}
+					height={height}
+					loading={resolvedLoading}
+					decoding="async"
+					fetchpriority={resolvedFetch}
+					data-progressive-full="true"
+				/>
+			</picture>
+		</span>
+	)
+}

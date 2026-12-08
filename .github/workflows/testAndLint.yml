@@ -45,27 +45,32 @@ jobs:
         with:
           node-version-file: ".nvmrc"
 
-      # - name: Set github access token
-      #   run: git config --global url."https://${{ secrets.PRIVATE_REPO_TOKEN }}@github.com/".insteadOf ssh://git@github.com/ # for accessing / installing private packages
+      - name: Install dependencies
+        run: npm install
 
       - name: Lint
         run: |
           npx prettier --write .
 
+      # Same push-back pattern as Prettier: keep the PR branch's public/_opt in
+      # sync with sources so merges do not land with missing/stale derivatives.
+      - name: Generate optimized images
+        run: npm run generate-optimized-images
+
       - name: See if changes were made
         run: |
           if ! git diff-index --quiet HEAD; then echo "CHANGES_EXIST=true" >> $GITHUB_ENV; else echo "CHANGES_EXIST=false" >> $GITHUB_ENV; fi
 
-      - name: Commit formatting changes
+      - name: Commit formatting and optimized-image changes
         if: env.CHANGES_EXIST == 'true'
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           git add .
-          git commit -m "chore: formatted with prettier"
+          git commit -m "chore: sync formatting and optimized images"
 
       # Pin a commit that declares node24; tagged v1.3.0 still uses node20.
-      - name: Push formatting changes
+      - name: Push formatting and optimized-image changes
         if: env.CHANGES_EXIST == 'true'
         uses: ad-m/github-push-action@7fba72704ad2db819788db8f2d9e7d1dfbebe089
         with:
