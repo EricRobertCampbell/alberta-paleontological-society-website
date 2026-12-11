@@ -1,9 +1,9 @@
 {
-  "source": "/logos/yt_logo_rgb_light.png",
-  "width": 794,
-  "height": 178,
-  "blurBytes": 312,
-  "webpBytes": 14140,
-  "jpegBytes": 9758,
-  "kind": "logo"
+    "source": "/logos/yt_logo_rgb_light.png",
+    "width": 794,
+    "height": 178,
+    "blurBytes": 312,
+    "webpBytes": 14140,
+    "jpegBytes": 9758,
+    "kind": "logo"
 }

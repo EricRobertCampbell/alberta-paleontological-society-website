@@ -1,9 +1,9 @@
 {
-  "source": "/events/2026/external/trm-trivia-saurus.jpg",
-  "width": 1600,
-  "height": 1341,
-  "blurBytes": 150,
-  "webpBytes": 91312,
-  "jpegBytes": 147380,
-  "kind": "photo"
+    "source": "/events/2026/external/trm-trivia-saurus.jpg",
+    "width": 1600,
+    "height": 1341,
+    "blurBytes": 150,
+    "webpBytes": 91312,
+    "jpegBytes": 147380,
+    "kind": "photo"
 }

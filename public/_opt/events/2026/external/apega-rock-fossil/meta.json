@@ -1,9 +1,9 @@
 {
-  "source": "/events/2026/external/apega-rock-fossil.png",
-  "width": 200,
-  "height": 200,
-  "blurBytes": 892,
-  "webpBytes": 5830,
-  "jpegBytes": 7140,
-  "kind": "photo"
+    "source": "/events/2026/external/apega-rock-fossil.png",
+    "width": 200,
+    "height": 200,
+    "blurBytes": 892,
+    "webpBytes": 5830,
+    "jpegBytes": 7140,
+    "kind": "photo"
 }

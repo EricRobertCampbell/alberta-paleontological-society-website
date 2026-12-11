@@ -1,9 +1,9 @@
 {
-  "source": "/acrobat.gif",
-  "width": 88,
-  "height": 31,
-  "blurBytes": 214,
-  "webpBytes": 1246,
-  "jpegBytes": 1355,
-  "kind": "photo"
+    "source": "/acrobat.gif",
+    "width": 88,
+    "height": 31,
+    "blurBytes": 214,
+    "webpBytes": 1246,
+    "jpegBytes": 1355,
+    "kind": "photo"
 }

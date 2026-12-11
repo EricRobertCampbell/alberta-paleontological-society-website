@@ -1,9 +1,9 @@
 {
-  "source": "/headingBackgrounds/noseHill2.jpg",
-  "width": 1600,
-  "height": 160,
-  "blurBytes": 78,
-  "webpBytes": 30822,
-  "jpegBytes": 35039,
-  "kind": "photo"
+    "source": "/headingBackgrounds/noseHill2.jpg",
+    "width": 1600,
+    "height": 160,
+    "blurBytes": 78,
+    "webpBytes": 30822,
+    "jpegBytes": 35039,
+    "kind": "photo"
 }

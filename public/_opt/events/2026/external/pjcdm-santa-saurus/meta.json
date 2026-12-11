@@ -1,9 +1,9 @@
 {
-  "source": "/events/2026/external/pjcdm-santa-saurus.png",
-  "width": 1500,
-  "height": 1500,
-  "blurBytes": 220,
-  "webpBytes": 135552,
-  "jpegBytes": 210205,
-  "kind": "photo"
+    "source": "/events/2026/external/pjcdm-santa-saurus.png",
+    "width": 1500,
+    "height": 1500,
+    "blurBytes": 220,
+    "webpBytes": 135552,
+    "jpegBytes": 210205,
+    "kind": "photo"
 }

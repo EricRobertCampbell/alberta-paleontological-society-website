@@ -1,9 +1,9 @@
 {
-  "source": "/events/paleo2024/auditorium.png",
-  "width": 1600,
-  "height": 1200,
-  "blurBytes": 150,
-  "webpBytes": 196334,
-  "jpegBytes": 247320,
-  "kind": "photo"
+    "source": "/events/paleo2024/auditorium.png",
+    "width": 1600,
+    "height": 1200,
+    "blurBytes": 150,
+    "webpBytes": 196334,
+    "jpegBytes": 247320,
+    "kind": "photo"
 }

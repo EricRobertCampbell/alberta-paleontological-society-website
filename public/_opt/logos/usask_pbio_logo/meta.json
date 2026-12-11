@@ -1,9 +1,9 @@
 {
-  "source": "/logos/usask_pbio_logo.jpg",
-  "width": 500,
-  "height": 500,
-  "blurBytes": 178,
-  "webpBytes": 37832,
-  "jpegBytes": 40034,
-  "kind": "logo"
+    "source": "/logos/usask_pbio_logo.jpg",
+    "width": 500,
+    "height": 500,
+    "blurBytes": 178,
+    "webpBytes": 37832,
+    "jpegBytes": 40034,
+    "kind": "logo"
 }

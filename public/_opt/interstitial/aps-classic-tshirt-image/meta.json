@@ -1,9 +1,9 @@
 {
-  "source": "/interstitial/aps-classic-tshirt-image.jpg",
-  "width": 348,
-  "height": 348,
-  "blurBytes": 166,
-  "webpBytes": 26336,
-  "jpegBytes": 26324,
-  "kind": "photo"
+    "source": "/interstitial/aps-classic-tshirt-image.jpg",
+    "width": 348,
+    "height": 348,
+    "blurBytes": 166,
+    "webpBytes": 26336,
+    "jpegBytes": 26324,
+    "kind": "photo"
 }

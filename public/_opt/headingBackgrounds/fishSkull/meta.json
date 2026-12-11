@@ -1,9 +1,9 @@
 {
-  "source": "/headingBackgrounds/fishSkull.jpg",
-  "width": 1600,
-  "height": 160,
-  "blurBytes": 92,
-  "webpBytes": 18832,
-  "jpegBytes": 27569,
-  "kind": "photo"
+    "source": "/headingBackgrounds/fishSkull.jpg",
+    "width": 1600,
+    "height": 160,
+    "blurBytes": 92,
+    "webpBytes": 18832,
+    "jpegBytes": 27569,
+    "kind": "photo"
 }
