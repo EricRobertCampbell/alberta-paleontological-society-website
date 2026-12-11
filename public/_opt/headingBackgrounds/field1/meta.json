@@ -1,9 +1,9 @@
 {
-    "source": "/headingBackgrounds/field1.jpg",
-    "width": 1600,
-    "height": 160,
-    "blurBytes": 76,
-    "webpBytes": 74180,
-    "jpegBytes": 68385,
-    "kind": "photo"
+  "source": "/headingBackgrounds/field1.jpg",
+  "width": 1600,
+  "height": 160,
+  "blurBytes": 76,
+  "webpBytes": 74180,
+  "jpegBytes": 68385,
+  "kind": "photo"
 }

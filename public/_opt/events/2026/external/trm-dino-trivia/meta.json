@@ -1,9 +1,9 @@
 {
-    "source": "/events/2026/external/trm-dino-trivia.jpg",
-    "width": 1600,
-    "height": 1341,
-    "blurBytes": 154,
-    "webpBytes": 98916,
-    "jpegBytes": 158152,
-    "kind": "photo"
+  "source": "/events/2026/external/trm-dino-trivia.jpg",
+  "width": 1600,
+  "height": 1341,
+  "blurBytes": 154,
+  "webpBytes": 98916,
+  "jpegBytes": 158152,
+  "kind": "photo"
 }

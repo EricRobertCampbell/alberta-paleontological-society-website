@@ -1,9 +1,9 @@
 {
-    "source": "/events/2026/external/inglewood-ammonites.jpg",
-    "width": 1080,
-    "height": 1350,
-    "blurBytes": 152,
-    "webpBytes": 145378,
-    "jpegBytes": 166827,
-    "kind": "photo"
+  "source": "/events/2026/external/inglewood-ammonites.jpg",
+  "width": 1080,
+  "height": 1350,
+  "blurBytes": 152,
+  "webpBytes": 145378,
+  "jpegBytes": 166827,
+  "kind": "photo"
 }

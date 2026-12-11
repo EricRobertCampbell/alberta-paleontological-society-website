@@ -1,9 +1,9 @@
 {
-    "source": "/trivia/2024/fishFinSpine.jpeg",
-    "width": 1598,
-    "height": 1600,
-    "blurBytes": 220,
-    "webpBytes": 166126,
-    "jpegBytes": 233313,
-    "kind": "photo"
+  "source": "/trivia/2024/fishFinSpine.jpeg",
+  "width": 1598,
+  "height": 1600,
+  "blurBytes": 220,
+  "webpBytes": 166126,
+  "jpegBytes": 233313,
+  "kind": "photo"
 }

@@ -1,9 +1,9 @@
 {
-    "source": "/logos/aps-logo.gif",
-    "width": 120,
-    "height": 120,
-    "blurBytes": 932,
-    "webpBytes": 6632,
-    "jpegBytes": 6093,
-    "kind": "logo"
+  "source": "/logos/aps-logo.gif",
+  "width": 120,
+  "height": 120,
+  "blurBytes": 932,
+  "webpBytes": 6632,
+  "jpegBytes": 6093,
+  "kind": "logo"
 }
