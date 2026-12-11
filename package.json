@@ -1,7 +1,7 @@
 {
     "name": "alberta-paleontological-society-website",
     "type": "module",
-    "version": "1.224.0",
+    "version": "1.225.0",
     "engines": {
         "node": ">=22.23.4"
     },
