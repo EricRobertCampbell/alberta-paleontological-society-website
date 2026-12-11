@@ -1,0 +1,35 @@
+---
+import TalkRecordingsPage from '../../components/TalkRecordingsPage.astro'
+import { APS_YOUTUBE_LINK } from '../../utility/constants'
+---
+
+<TalkRecordingsPage
+    basePath="/symposium/recordings"
+    pageTitle="Symposium Recordings"
+    lockedKind="symposium"
+>
+    <div slot="intro">
+        <p>
+            Watch recorded presentations from APS symposium (Paleo) sessions.
+            Filter by the date of the symposium day, or browse{' '}
+            <a href="/recordings">all talk recordings</a>
+            {' '}and{' '}
+            <a href="/events/monthlymeetings/recordings">
+                monthly meeting recordings
+            </a>
+            .
+        </p>
+        <p>
+            More videos are on the{' '}
+            <a
+                href={APS_YOUTUBE_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                APS YouTube channel
+            </a>
+            . For symposium details, see the{' '}
+            <a href="/events/symposium">symposium</a> pages.
+        </p>
+    </div>
+</TalkRecordingsPage>

@@ -1,0 +1,284 @@
+---
+import { getCollection } from 'astro:content'
+import Layout from '../layouts/Layout.astro'
+import HeadingWithBackground from './HeadingWithBackground.astro'
+import TalkRecordingCard from './TalkRecordingCard.astro'
+import SearchPanel from './search/SearchPanel.astro'
+import SearchControls from './search/SearchControls.astro'
+import SearchField from './search/SearchField.astro'
+import { APS_YOUTUBE_LINK } from '../utility/constants'
+import { contentEntryPublicId } from '../utility/contentEntry'
+import {
+    filterTalkRecordings,
+    getTalkRecordings,
+    type TalkRecordingKind,
+} from '../utility/talkRecordings'
+
+interface Props {
+    /** When set, only that kind is shown and the kind control is omitted. */
+    lockedKind?: Exclude<TalkRecordingKind, 'other'>
+    /** Canonical path for this view (form action + clear-filters target). */
+    basePath: string
+    pageTitle: string
+    introHtml?: string
+}
+
+const { lockedKind, basePath, pageTitle } = Astro.props
+
+const searchParams = Astro.url.searchParams
+const searchQuery = searchParams.get('q')?.trim() || ''
+const startDate = searchParams.get('start_date')?.trim() || ''
+const endDate = searchParams.get('end_date')?.trim() || ''
+const requestedKind = searchParams.get('kind')?.trim() || ''
+const kindFilter: TalkRecordingKind | '' = lockedKind
+    ? lockedKind
+    : requestedKind === 'monthly' ||
+        requestedKind === 'symposium' ||
+        requestedKind === 'other'
+      ? requestedKind
+      : ''
+
+const [events, talks] = await Promise.all([
+    getCollection('events'),
+    getCollection('talks'),
+])
+
+const allRecordings = getTalkRecordings(
+    events.map((event) => ({
+        slug: contentEntryPublicId(event),
+        data: event.data,
+    })),
+    talks.map((talk) => ({
+        slug: contentEntryPublicId(talk),
+        body: talk.body,
+        data: talk.data,
+    }))
+)
+
+const recordings = filterTalkRecordings(allRecordings, {
+    q: searchQuery,
+    startDate: startDate || undefined,
+    endDate: endDate || undefined,
+    kind: kindFilter || undefined,
+})
+
+const hasClearableFilters = Boolean(
+    searchQuery || startDate || endDate || (!lockedKind && kindFilter)
+)
+const resultLabel =
+    recordings.length === 1
+        ? 'Showing 1 recording'
+        : `Showing ${recordings.length} recordings`
+
+const clearHref = basePath
+---
+
+<Layout subtitle={pageTitle}>
+    <HeadingWithBackground background="devilsCouleeMuseum">
+        <h1>{pageTitle}</h1>
+    </HeadingWithBackground>
+
+    <slot name="intro">
+        <p>
+            This page brings together recorded APS talks. Browse the full{' '}
+            <a
+                href={APS_YOUTUBE_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                APS YouTube channel
+            </a>
+            {' '}for more videos, or see{' '}
+            <a href="/recordings">all recordings</a>,{' '}
+            <a href="/events/monthlymeetings/recordings">
+                monthly meeting recordings
+            </a>
+            , and <a href="/symposium/recordings">symposium recordings</a>.
+        </p>
+    </slot>
+
+    <SearchPanel summary="Filter recordings" open={hasClearableFilters}>
+        <form class="search__form" method="get" action={basePath}>
+            {!lockedKind && (
+                <SearchField label="Talk type" labelFor="recording-kind">
+                    <select id="recording-kind" name="kind">
+                        <option value="" selected={kindFilter === ''}>
+                            All talks
+                        </option>
+                        <option
+                            value="monthly"
+                            selected={kindFilter === 'monthly'}
+                        >
+                            Monthly meetings
+                        </option>
+                        <option
+                            value="symposium"
+                            selected={kindFilter === 'symposium'}
+                        >
+                            Symposium
+                        </option>
+                    </select>
+                </SearchField>
+            )}
+
+            <SearchControls
+                inputId="recording-q"
+                inputName="q"
+                value={searchQuery}
+                placeholder="Search title, speaker, abstract, or bio…"
+                searchButtonType="submit"
+                resetHref={clearHref}
+            />
+
+            <div class="search__dates">
+                <SearchField
+                    label="Event start date"
+                    labelFor="recording-start"
+                >
+                    <input
+                        id="recording-start"
+                        type="date"
+                        name="start_date"
+                        value={startDate}
+                    />
+                </SearchField>
+                <SearchField label="Event end date" labelFor="recording-end">
+                    <input
+                        id="recording-end"
+                        type="date"
+                        name="end_date"
+                        value={endDate}
+                    />
+                </SearchField>
+            </div>
+        </form>
+    </SearchPanel>
+
+    {recordings.length > 0 ? (
+        <>
+            <p class="recordings-count" aria-live="polite">
+                {resultLabel}
+            </p>
+            <ul class="recordings-list">
+                {recordings.map((recording) => (
+                    <li class="recordings-list__item fade-in">
+                        <TalkRecordingCard
+                            title={recording.title}
+                            speaker={recording.speaker}
+                            eventDate={recording.eventDate}
+                            eventSlug={recording.eventSlug}
+                            youtubeLink={recording.youtubeLink}
+                        />
+                    </li>
+                ))}
+            </ul>
+        </>
+    ) : (
+        <p class="recordings-empty" aria-live="polite">
+            {hasClearableFilters || lockedKind ? (
+                <>
+                    No recordings match these filters. Clear the filters, widen
+                    the date range, try another search, or browse the{' '}
+                    <a
+                        href={APS_YOUTUBE_LINK}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        APS YouTube channel
+                    </a>
+                    .
+                </>
+            ) : (
+                <>
+                    No talk recordings are available yet. Check back later or
+                    browse the{' '}
+                    <a
+                        href={APS_YOUTUBE_LINK}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        APS YouTube channel
+                    </a>
+                    .
+                </>
+            )}
+        </p>
+    )}
+</Layout>
+
+<script>
+    const cards = document.querySelectorAll(
+        '.recordings-list__item.fade-in'
+    ) as NodeListOf<HTMLElement>
+    const prefersReducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)'
+    ).matches
+
+    cards.forEach((card, index) => {
+        if (prefersReducedMotion) {
+            card.classList.add('is-visible')
+            return
+        }
+
+        window.setTimeout(() => {
+            // Force layout so the initial hidden styles apply before revealing.
+            void card.offsetWidth
+            requestAnimationFrame(() => {
+                card.classList.add('is-visible')
+            })
+        }, index * 100)
+    })
+</script>
+
+<style>
+    .recordings-count,
+    .recordings-empty {
+        margin: 0 0 calc(1.5 * var(--theme-spacing-base));
+    }
+
+    .recordings-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: calc(2 * var(--theme-spacing-base));
+    }
+
+    .recordings-list__item {
+        min-width: 0;
+        display: flex;
+    }
+
+    .recordings-list__item.fade-in {
+        opacity: 0;
+        transform: translateY(calc(var(--theme-spacing-base) * 2.5));
+        transition:
+            opacity var(--transition-speed-slow) ease,
+            transform var(--transition-speed-slow) ease;
+    }
+
+    .recordings-list__item.fade-in.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .recordings-list :global(.recording-card) {
+        width: 100%;
+        height: 100%;
+    }
+
+    @media screen and (min-width: 768px) {
+        .recordings-list {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .recordings-list__item.fade-in {
+            opacity: 1;
+            transform: none;
+            transition: none;
+        }
+    }
+</style>

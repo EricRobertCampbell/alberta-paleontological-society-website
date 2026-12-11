@@ -3,6 +3,12 @@ title: Alberta Paleontological Society's 26th Annual Symposium
 start: '2023-03-18T09:00:00-06:00'
 end: '2023-03-19T16:00:00-06:00'
 type: 'Symposium'
+talks:
+    - 2023-03-18-femke-holwerda-mosasaur-menus
+    - 2023-03-18-paul-johnston-rasetti-stone
+    - 2023-03-18-rowan-martindale-ya-ha-tinda
+    - 2023-03-18-john-issa-ammonite-gemstone
+    - 2023-03-18-cory-gross-calgary-prehistory
 ---
 
 Saturday, March 18, 2023, from 9:00AM to 5:00PM - Alberta Paleontological Society 26th Annual Symposium

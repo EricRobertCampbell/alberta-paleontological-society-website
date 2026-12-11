@@ -1,0 +1,128 @@
+---
+import { APS_YOUTUBE_LINK } from '../utility/constants'
+import { formatDateString } from '../utility/dates'
+import { getYouTubeEmbedUrl, getYouTubeIframeTitle } from '../utility/youtube'
+
+interface Props {
+    title?: string
+    speaker?: string
+    eventDate: string
+    eventSlug: string
+    youtubeLink: string
+}
+
+const { title, speaker, eventDate, eventSlug, youtubeLink } = Astro.props
+const embedUrl = getYouTubeEmbedUrl(youtubeLink)
+const iframeTitle = getYouTubeIframeTitle(title, speaker)
+const formattedDate = formatDateString(eventDate)
+const heading = title || speaker || 'Talk recording'
+---
+
+<article class="recording-card">
+    <header class="recording-card-header">
+        <h2 class="recording-card-title">
+            <a href={`/events/stable/${eventSlug}`}>{heading}</a>
+        </h2>
+        <p class="recording-card-meta">
+            <a href={`/events/stable/${eventSlug}`}>{formattedDate}</a>
+            {speaker && title && (
+                <span class="recording-card-speaker">{speaker}</span>
+            )}
+        </p>
+        <p class="recording-card-channel">
+            <a
+                href={APS_YOUTUBE_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                APS YouTube channel
+            </a>
+        </p>
+    </header>
+
+    {embedUrl ? (
+        <div class="recording-player">
+            <iframe
+                class="recording-video"
+                src={embedUrl}
+                title={iframeTitle}
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+            />
+        </div>
+    ) : (
+        <p class="recording-unavailable">Recording unavailable.</p>
+    )}
+</article>
+
+<style>
+    .recording-card {
+        display: flex;
+        flex-direction: column;
+        gap: calc(1.5 * var(--theme-spacing-base));
+        padding: calc(2 * var(--theme-spacing-base));
+        border: 1px solid var(--accent-colour-medium, #666);
+        border-radius: calc(0.5 * var(--theme-spacing-base));
+        background: color-mix(
+            in srgb,
+            var(--background-colour, #fff) 92%,
+            var(--accent-colour-light, #ddd)
+        );
+        box-sizing: border-box;
+    }
+
+    .recording-card-header {
+        display: flex;
+        flex-direction: column;
+        flex: 1 1 auto;
+        gap: calc(0.5 * var(--theme-spacing-base));
+    }
+
+    .recording-card-title {
+        margin: 0;
+        font-size: 1.25rem;
+    }
+
+    .recording-card-title a,
+    .recording-card-meta a,
+    .recording-card-channel a {
+        color: inherit;
+    }
+
+    .recording-card-meta {
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: calc(0.25 * var(--theme-spacing-base));
+    }
+
+    .recording-card-speaker {
+        color: var(--accent-colour-medium);
+    }
+
+    .recording-card-channel {
+        margin: 0;
+        font-size: 0.9375rem;
+    }
+
+    .recording-player {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        background: #111;
+    }
+
+    .recording-video {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: none;
+    }
+
+    .recording-unavailable {
+        margin: 0;
+    }
+</style>

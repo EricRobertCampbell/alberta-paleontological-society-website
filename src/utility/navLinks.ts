@@ -14,6 +14,10 @@ export const links: Array<LinkInformation> = [
                 label: 'Monthly Meetings',
             },
             {
+                destination: '/recordings',
+                label: 'Talk Recordings',
+            },
+            {
                 destination: '/events/fieldtrips',
                 label: 'Field Trips',
             },

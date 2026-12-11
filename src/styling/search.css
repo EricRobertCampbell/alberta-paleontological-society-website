@@ -1,0 +1,117 @@
+/* Shared search / filter UI (recordings, fossil-sorting images, etc.) */
+
+.visually-hidden {
+    position: absolute;
+    height: 1px;
+    width: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(1px, 1px, 1px, 1px);
+    white-space: nowrap;
+    border: 0;
+}
+
+.search {
+    margin: 1rem 0 1.5rem 0;
+}
+
+.search__form {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.search__controls {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 0.5rem;
+    align-items: stretch;
+    margin-top: 0.5rem;
+}
+
+.search__form .search__controls {
+    margin-top: 0;
+}
+
+.search__dates {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 0.5rem;
+}
+
+.search__field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.search__field label {
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.search__controls input[type='text'],
+.search__field input[type='date'],
+.search__field input[type='text'],
+.search__field input[type='search'],
+.search__field select {
+    padding: 0.6rem 0.75rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--background-colour-darker);
+    background: var(--background-colour-lightest);
+    color: var(--text-colour);
+    font: inherit;
+}
+
+.search__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6rem 0.9rem;
+    border-radius: 9999px;
+    border: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    background: var(--aps-teal);
+    color: var(--background-colour-lightest);
+    text-decoration: none;
+    box-sizing: border-box;
+}
+
+.search__button--secondary {
+    background: var(--background-colour-darker);
+    color: var(--text-colour-lightest);
+}
+
+.search__status {
+    margin: 0.5rem 0 0 0;
+    font-style: italic;
+    color: var(--text-colour-lightest);
+}
+
+.search__empty {
+    margin: 0.5rem 0 0 0;
+    color: var(--text-colour-lightest);
+}
+
+.search__error {
+    margin: 0.5rem 0 0 0;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    background: color-mix(in srgb, var(--error-colour-medium) 12%, transparent);
+    border: 1px solid
+        color-mix(in srgb, var(--error-colour-medium) 35%, transparent);
+}
+
+.search__error-title {
+    margin: 0 0 0.25rem 0;
+    font-weight: 600;
+}
+
+@media (max-width: 40rem) {
+    .search__controls {
+        grid-template-columns: 1fr;
+    }
+}

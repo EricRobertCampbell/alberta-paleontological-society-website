@@ -1,0 +1,32 @@
+---
+import TalkRecordingsPage from '../../../components/TalkRecordingsPage.astro'
+import { APS_YOUTUBE_LINK } from '../../../utility/constants'
+---
+
+<TalkRecordingsPage
+    basePath="/events/monthlymeetings/recordings"
+    pageTitle="Monthly Meeting Recordings"
+    lockedKind="monthly"
+>
+    <div slot="intro">
+        <p>
+            Watch recorded talks from APS monthly meetings. Filter by the date
+            of the meeting to find a particular evening, or browse{' '}
+            <a href="/recordings">all talk recordings</a>
+            {' '}and{' '}
+            <a href="/symposium/recordings">symposium recordings</a>.
+        </p>
+        <p>
+            More videos are on the{' '}
+            <a
+                href={APS_YOUTUBE_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                APS YouTube channel
+            </a>
+            . For upcoming meetings, see the{' '}
+            <a href="/events/monthlymeetings">monthly meetings</a> page.
+        </p>
+    </div>
+</TalkRecordingsPage>

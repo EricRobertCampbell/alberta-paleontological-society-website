@@ -1,0 +1,15 @@
+---
+import '../../styling/search.css'
+
+interface Props {
+    label: string
+    labelFor: string
+}
+
+const { label, labelFor } = Astro.props
+---
+
+<div class="search__field">
+    <label for={labelFor}>{label}</label>
+    <slot />
+</div>

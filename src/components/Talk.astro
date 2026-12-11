@@ -1,17 +1,20 @@
 ---
-import { getYouTubeEmbedUrl } from '../utility/youtube'
+import { APS_YOUTUBE_LINK } from '../utility/constants'
+import { getYouTubeEmbedUrl, getYouTubeIframeTitle } from '../utility/youtube'
 
 interface Props {
-    title?: string;
-    speaker?: string;
-    youtubeLink?: string;
-    abstractPdf?: string;
-    presentingRemotely?: boolean;
+    title?: string
+    speaker?: string
+    youtubeLink?: string
+    abstractPdf?: string
+    presentingRemotely?: boolean
 }
 
-const { title, speaker, youtubeLink, abstractPdf, presentingRemotely } = Astro.props;
-const embedUrl = youtubeLink ? getYouTubeEmbedUrl(youtubeLink) : null;
-const abstractPdfHref = abstractPdf ? encodeURI(abstractPdf) : null;
+const { title, speaker, youtubeLink, abstractPdf, presentingRemotely } =
+    Astro.props
+const embedUrl = youtubeLink ? getYouTubeEmbedUrl(youtubeLink) : null
+const abstractPdfHref = abstractPdf ? encodeURI(abstractPdf) : null
+const iframeTitle = getYouTubeIframeTitle(title, speaker)
 ---
 
 <div class="talk-wrapper">
@@ -21,6 +24,11 @@ const abstractPdfHref = abstractPdf ? encodeURI(abstractPdf) : null;
             {speaker && <p class="talk-speaker">{speaker}</p>}
         </div>
     )}
+    <p class="talk-channel-link">
+        <a href={APS_YOUTUBE_LINK} target="_blank" rel="noopener noreferrer">
+            APS YouTube channel
+        </a>
+    </p>
     {abstractPdfHref && (
         <p class="talk-abstract-pdf">
             <a href={abstractPdfHref}>Abstract (PDF)</a>
@@ -31,7 +39,7 @@ const abstractPdfHref = abstractPdf ? encodeURI(abstractPdf) : null;
             <iframe
                 class="talk-video"
                 src={embedUrl}
-                title={title || "YouTube video player"}
+                title={iframeTitle}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 allowfullscreen
             />
@@ -66,6 +74,10 @@ const abstractPdfHref = abstractPdf ? encodeURI(abstractPdf) : null;
         margin: 0;
         color: var(--accent-colour-medium);
         font-size: 1rem;
+    }
+    .talk-channel-link {
+        margin: 0;
+        font-size: 0.9375rem;
     }
     .talk-abstract-pdf {
         margin: 0;

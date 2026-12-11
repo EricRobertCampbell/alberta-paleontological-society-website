@@ -1,0 +1,16 @@
+---
+import '../../styling/search.css'
+
+interface Props {
+    summary: string
+    open?: boolean
+    id?: string
+}
+
+const { summary, open = false, id } = Astro.props
+---
+
+<details class="search" id={id} open={open}>
+    <summary>{summary}</summary>
+    <slot />
+</details>

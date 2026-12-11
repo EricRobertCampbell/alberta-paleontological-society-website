@@ -3,6 +3,10 @@ title: 'APS Symposium 2024'
 start: '2024-03-16T09:00:00-06:00'
 end: '2024-03-16T16:30:00-06:00'
 type: 'Symposium'
+talks:
+    - 2024-03-16-tako-koning-messel-pit
+    - 2024-03-16-jon-noad-springbank
+    - 2024-03-16-jessica-theodor-protoceratids
 ---
 
 In conjunction with Mount Royal University Earth and Environmental
