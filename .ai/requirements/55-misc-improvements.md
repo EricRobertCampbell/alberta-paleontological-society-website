@@ -2,7 +2,7 @@
 
 ## Objective
 
-Visitors opening the home page see more space around the floated hero picture, and that first picture becomes visible more quickly than it does with the current ~1 MB full-resolution JPEG. The spacing outcome is already live on `main`; the remaining outcome is a meaningfully faster first paint of that home-page hero.
+Visitors opening the home page keep the open spacing around the floated hero picture. The hero’s first paint is already much faster than the old ~1 MB full-resolution JPEG because site-wide progressive images ([#25](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/issues/25)) are on `main`. This specification records that outcome, evaluates whether further **aggressive** loading for this one image is still worth a separate change, and states that remaining levers are incremental only.
 
 ## Background
 
@@ -11,116 +11,136 @@ Issue: [#55](https://github.com/EricRobertCampbell/alberta-paleontological-socie
 - [x] Increase spacing around pictures
 - [ ] Get the first picture on the page to load quicker
 
-There are no comments or labels on the issue. The first item is marked done in the issue; the second remains open.
+There are no comments or labels on the issue. The first item is marked done in the issue; the second remains open in the checklist even though the main technical gap has been closed by other work.
 
 ### Spacing (done on `main`)
 
-The home page (`src/pages/index.astro`) shows a floated hero `#initial-image` beside the society intro copy. On `main` that image uses:
+The home page (`src/pages/index.astro`) shows a floated hero `#initial-image` beside the society intro copy. On `main`:
 
 ```css
-#initial-image {
-    float: left;
-    margin: calc(4 * var(--theme-spacing-base));
-    width: 40%;
+:global(#initial-image) {
+	float: left;
+	margin: calc(4 * var(--theme-spacing-base));
+	width: 40%;
 }
 ```
 
-`--theme-spacing-base` is `4px`, so the hero currently has a 16px margin on all sides. That matches the landed change `chore: bigger spacing on homepage image` (October 2024). An earlier unfinished branch `iss-55-misc-improvements` (August 2023) had also widened spacing on the home hero and on event hero margins; event cards have since been restyled, and the issue’s checked item is treated as satisfied by the home-page spacing already on `main`.
+`--theme-spacing-base` is `4px`, so the hero has a 16px margin on all sides. That matches `chore: bigger spacing on homepage image` (October 2024). The checked spacing item is treated as satisfied by this home-page treatment.
 
-### First picture load (still open)
+### First picture load — current behaviour after #25
 
-The same home-page hero is:
+[#25](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/issues/25) (progressive optimized images) merged 11 December 2026. The home hero is no longer a plain `warner_1_low.jpg` `<img>`. On `main` it is:
 
-```html
-<img
-	src={'/assets/warner_1_low.jpg'}
+```astro
+<ProgressiveImage
+	src="/assets/warner_1.jpg"
 	id="initial-image"
+	class="initial-image"
 	alt="APS members listening to a description of the Devil's Coulee fossil locality"
+	priority
 />
 ```
 
-`public/assets/warner_1_low.jpg` is about 1 MB and still **4032×3024** pixels. It is shown at about 40% of the content column, so the browser downloads a multi-megapixel file into a much smaller slot. The image has no `width`/`height` attributes, no `fetchpriority`, and no preload link in the shared layout.
+`priority` sets `loading="eager"` and `fetchpriority="high"` on the full display image. Generated derivatives under `public/_opt/assets/warner_1/` (as of this revision) are approximately:
 
-Earlier related work:
+| File | Size | Role |
+| ---- | ---- | ---- |
+| `blur.webp` | ~138 B | Tiny blurred stand-in |
+| `display.webp` | ~195 KB | Primary sharp picture (≤200 KB bound) |
+| `display.jpg` | ~238 KB | Fallback |
 
-- [#52](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/issues/52) (“Home page picture - too slow to load”) switched the hero from `warner_1.jpg` (~4.2 MB) to `warner_1_low.jpg` and closed that issue. That reduced bytes but left a ~1 MB, full-resolution file as the first paint.
-- The unfinished `iss-55-misc-improvements` branch tried importing the asset through Astro’s image pipeline and further shrinking `warner_1_low.jpg`; that work never reached `main`.
-- [#25](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/issues/25) / open PR work for progressive optimized images is a **site-wide** blurred-stand-in + display-derivative programme that explicitly includes this home hero. That is a larger scope than #55’s remaining checklist item.
+Display intrinsic size is **1360×1020** (long edge within the 1600 px bound). Layout space is reserved via aspect-ratio / width-height from generated meta. The content column maxes at about **1000 CSS px**; the hero is **40%** of that column (~400 CSS px, ~800 device px at 2× DPR), so the 1360 px display file is somewhat larger than the on-page slot but far smaller than the old 4032×3024 / ~1 MB JPEG.
 
-Affected users and workflows: public visitors landing on `/` (the first screenful of the home page). Maintainers who replace or rename the Warner Coulee hero asset.
+Earlier history:
+
+- [#52](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/issues/52) switched the hero from `warner_1.jpg` (~4.2 MB) to `warner_1_low.jpg` (~1 MB) and closed.
+- Unfinished branch `iss-55-misc-improvements` (August 2023) never reached `main`.
+
+Affected users: public visitors landing on `/`. Maintainers who replace the Warner Coulee hero source under `public/assets/`.
+
+### Evaluation: further aggressive loading
+
+Stakeholder ask (11 December 2026): progressive images are present; check whether this **one** image can still be loaded more aggressively; if there is no meaningful further improvement, say so.
+
+Compared with the pre-#25 hero, the progressive pipeline already delivers the large win (tiny stand-in + ~195 KB WebP + eager/high priority + reserved layout). Remaining ideas were checked against the live markup:
+
+1. **Early `<link rel="preload">` in `<head>` for the home display WebP (and optionally the blur), with `fetchpriority="high"`.** Today the hero is discovered only when the body reaches `ProgressiveImage`, after the shared layout head (including the Google Fonts stylesheet) and the header logos. A home-page-only preload would start the sharp file earlier. That is a real LCP-oriented tweak, but it is **incremental** (typically tens to low hundreds of ms on constrained networks in published fetch-priority/preload comparisons), not another order-of-magnitude cut like 1 MB → ~195 KB.
+2. **Tighter responsive / `srcset` sized to the ~40% column (~800 CSS px at 2×).** Could trim bytes below the current ~195 KB ceiling for many viewports. Again incremental; the file is already inside the site-wide display budget.
+3. **`decoding="sync"` on the LCP full image; `fetchpriority` on the 138 B blur; inlining the blur as a data URI.** Negligible next to the sharp-file download.
+4. **Page-wide font or header changes** to reduce competition with the hero. Out of scope for “this one image” and not justified as a #55 requirement.
+
+**Conclusion:** There is **no remaining aggressive change that would meaningfully match the improvement #25 already shipped** for this hero. The only home-hero-specific lever still worth calling out as optional polish is an early head preload of the display WebP; even that is modest. Closing #55 on the strength of #25’s home-hero behaviour is appropriate unless the stakeholder explicitly wants that preload polish as a separate thin task.
 
 ## Functional Requirements
 
-1. **Requested.** Spacing around the home-page hero picture stays at least as open as the current `main` treatment (`margin: calc(4 * var(--theme-spacing-base))` on `#initial-image`). This checklist item is already satisfied; later work must not shrink that spacing back to the pre-change `margin: var(--theme-spacing-base)`.
-2. **Requested.** The first picture on the home page — the `#initial-image` hero — becomes visible to the visitor more quickly than it does when the browser must fetch and decode today’s `warner_1_low.jpg` (~1 MB, 4032×3024) as the sole hero file.
-3. **Implied.** The hero still shows the same scene (APS members at Devil’s Coulee / Warner Coulee) with the same meaningful text alternative; speeding it up is not a licence to remove or replace the picture with unrelated content.
-4. **Implied.** The hero remains part of the home-page intro layout (floated beside the intro copy on the current design). Faster loading does not remove the picture from `/`.
-5. **Implied.** After the change, the visitor still sees a sharp enough hero for a normal viewing size on phone and desktop; “quicker” must not mean an unusably tiny or unrecognisable final picture.
-6. **Implied.** Completing the remaining checklist item is enough to close #55 once spacing remains satisfied; this issue does not, by itself, require every other image surface on the site to change.
+1. **Requested.** Spacing around the home-page hero picture stays at least as open as the current `main` treatment (`margin: calc(4 * var(--theme-spacing-base))` on `#initial-image`). This checklist item is already satisfied; later work must not shrink that spacing back to the pre-change single `var(--theme-spacing-base)` margin.
+2. **Requested.** The first picture on the home page — the `#initial-image` hero — loads more quickly than the historical sole `warner_1_low.jpg` (~1 MB, 4032×3024) resource. **This is already satisfied on `main`** by the progressive hero (`ProgressiveImage` with `priority`, blurred stand-in, and bounded WebP/JPEG display derivatives from #25).
+3. **Implied.** No further #55 implementation is required for the load-speed checklist item unless the stakeholder accepts an optional polish item from Suggested Improvements.
+4. **Implied.** The hero still shows the same scene (APS members at Devil’s Coulee / Warner Coulee) with the same meaningful text alternative.
+5. **Implied.** The hero remains part of the home-page intro layout (floated beside the intro copy on the current design).
+6. **Implied.** Completing / closing #55 does not require changing every other image surface again; #25 already did that site-wide.
 
 ## Non-functional Requirements
 
-1. The hero’s first useful paint is faster on a typical visitor connection than with the current ~1 MB full-resolution JPEG as the only hero resource.
-2. The change does not depend on the visitor signing in, installing an extension, or using a particular browser beyond ordinary evergreen browsers already targeted by the site.
+1. Cold-load first paint of the home hero remains clearly faster than the pre-#25 ~1 MB full-resolution JPEG path (tiny stand-in first, then a display file within the site-wide WebP/JPEG bounds).
+2. Any optional further polish must not depend on the visitor signing in or using a non-evergreen browser beyond what the site already targets.
 
 ## Business Rules
 
-1. “The first picture on the page” in this issue means the home-page `#initial-image` hero, not every gallery or every page’s first `<img>`.
+1. “The first picture on the page” means the home-page `#initial-image` hero, not every gallery or every page’s first `<img>`.
 2. The spacing checklist item is already met on `main` and stays met.
-3. Closing #52 by swapping to `warner_1_low.jpg` did not finish #55; a further improvement past that ~1 MB file is still required.
-4. Site-wide progressive loading ([#25](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/issues/25)) may also speed this hero, but #55’s remaining item can be satisfied by a home-hero-focused change unless the stakeholder decides to fold it into #25 only (see Open Questions).
+3. [#25](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/issues/25) is the delivery that satisfies the load-speed checklist item for this hero.
+4. Further aggressive loading beyond the progressive hero is **not** required to close #55; optional polish stays under Suggested Improvements until accepted.
 
 ## Acceptance Criteria
 
 1. On `/`, `#initial-image` still has at least `margin: calc(4 * var(--theme-spacing-base))` (or an equivalent that keeps at least that much space around the picture).
-2. On a cold load of `/`, the home hero appears faster than with the current sole `warner_1_low.jpg` (~1 MB, 4032×3024) as the hero resource — verified by a smaller and/or earlier hero network response appropriate to the on-page display size, not by leaving that same file as the only download.
+2. On a cold load of `/`, the home hero uses the progressive path: a tiny blurred stand-in appears first, then a display derivative within the site-wide size bounds (not the historical ~1 MB 4032×3024 JPEG as the only hero file).
 3. The hero still depicts the Devil’s Coulee / Warner Coulee field scene and keeps a correct text alternative.
-4. The hero remains visible in the home-page intro; the page does not drop the picture to “speed up” the page.
-5. Once the remaining load-speed item is done and spacing remains satisfied, #55 can be closed without also requiring unrelated image surfaces to change as part of this issue.
+4. The hero remains visible in the home-page intro.
+5. With (1)–(4) true on `main`, both checklist outcomes for #55 are satisfied; the issue may be closed without a further implementation PR unless an optional Suggested Improvement is accepted.
 
 ## Edge Cases
 
-1. A visitor on a narrow phone still gets a faster hero than today; the improvement is not desktop-only.
-2. If the hero file is replaced later with another Warner Coulee (or successor) photo, the faster-loading behaviour must still apply to whatever file the home page uses as `#initial-image`.
-3. If #25’s progressive pipeline later wraps this hero, the #55 outcome (faster first paint than today’s ~1 MB JPEG) must still hold; a progressive stand-in that upgrades to another ~1 MB full-resolution display file would not meet Acceptance Criterion 2.
-4. Cached repeat visits are not the measure of success; the comparison is a cold load against today’s behaviour.
+1. Narrow phones still get the progressive hero; the improvement is not desktop-only.
+2. If the hero source under `public/assets/` is replaced, build-generated derivatives for the new source must keep the same progressive + priority behaviour.
+3. Cached repeat visits are not the measure of success; cold load versus the pre-#25 hero is.
+4. Optional head preload, if ever accepted, must point at the **generated** display URL for the current hero source (under `/_opt/…`), not at the multi-megabyte original.
 
 ## Out of Scope
 
-- Re-opening or redesigning spacing on event cards, Fossil Friday, galleries, or other non-home surfaces unless the stakeholder expands the done checklist item.
-- Site-wide progressive images, blur stand-ins, and build-time derivatives for every surface ([#25](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/issues/25)), except insofar as that work is explicitly chosen as the way to satisfy this home hero.
+- Re-opening spacing on event cards, Fossil Friday, galleries, or other non-home surfaces.
+- Re-implementing site-wide progressive images (#25 already shipped).
 - Changing home-page copy, announcements, next-event selection, or Fossil Friday behaviour.
 - Replacing the hero with a different photographic subject.
-- Merging any open #25 implementation PR as a required part of this issue.
+- Page-wide font hosting / header logo loading redesign solely to chase marginal LCP gains for this issue.
+- Mandating responsive `srcset`, `decoding="sync"`, or blur inlining as part of closing #55.
 
 ## Suggested Improvements
 
-1. **Technical.** Give the home hero explicit priority in the document (for example high fetch priority and/or an early preload of the hero URL). Today it competes with other early resources even though it is the largest above-the-fold image on `/`.
-2. **Technical.** Serve a hero whose pixel dimensions match the ~40%-column display size instead of shipping a 4032×3024 intrinsic into that slot. That is the main reason `warner_1_low.jpg` is still slow despite the earlier quality drop.
-3. **User experience.** Reserve the hero’s layout space with matching width/height (or equivalent) so a faster file does not trade load time for layout jump when the image appears.
-4. **Technical.** If #25 will land soon with a true tiny stand-in and a bounded display derivative for this hero, accept that work as the implementation of #55’s remaining item and close #55 when that hero behaviour is live — rather than shipping a one-off home-only shrink that #25 would replace.
+1. **Technical (optional, incremental).** On `/` only, add an early `<link rel="preload" as="image">` in the document head for the hero’s `display.webp` (with `fetchpriority="high"`, and optionally the tiny blur). This can start the sharp fetch before the body/`ProgressiveImage` is parsed. **Not required to close #55**; expected gain is modest next to #25.
+2. **Technical (optional, incremental).** Add a tighter responsive display size (or `srcset`/`sizes`) matched to the ~40% column so many viewports download fewer pixels than 1360 on the long edge. **Not required to close #55**; the current file is already inside the site-wide ~200 KB WebP bound.
+3. **Technical (optional, negligible).** Prefer `decoding="sync"` on this LCP full image, or raise fetch priority on the 138 B blur / inline it. Unlikely to be noticeable beside the sharp-file download.
 
 ## Open Questions
 
-1. **High.** Should the remaining #55 work be implemented as a **home-hero-only** fix, or should it wait on / be closed by the site-wide progressive images work in [#25](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/issues/25)?
+1. **Medium.** Close [#55](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/issues/55) now as satisfied by spacing-on-`main` plus the #25 home hero, **without** implementing Suggested Improvement 1 (head preload)?
 
-    Clarification: #25 already lists the home hero and requires a tiny stand-in instead of serving `warner_1_low.jpg` as the first paint. A separate #55 shrink could duplicate or fight that work.
+    Clarification: the load-speed checklist item’s original bar (“quicker than the old large JPEG”) is already met. Preload is polish only.
 
-    - **Home-hero-only now** means #55 can finish without waiting for every other image surface.
-    - **Defer to #25** means no separate #55 implementation; closing #25’s hero behaviour closes #55.
+    - **Close now** — recommended default from the evaluation above.
+    - **Also do preload** — accept Suggested Improvement 1 as a thin follow-up before closing.
 
-    Planning should not start until this is answered.
-
-2. **Medium.** Is there a minimum bar for “quicker” beyond “clearly better than today’s ~1 MB full-resolution file” (for example a target byte size or a “feels instant on typical mobile broadband” bar)?
-
-    If unanswered, planning may treat any cold-load hero that is both much smaller than ~1 MB and sized for the on-page slot as sufficient, provided Acceptance Criterion 2 is met.
-
-3. **Low.** Besides preserving the current home-page hero margin, does “Increase spacing around pictures” still expect any extra spacing on other picture types (event heroes, announcement images)? The issue marks that item done; assume **home hero only** unless told otherwise.
+2. **Low.** Besides preserving the current home-page hero margin, does “Increase spacing around pictures” still expect any extra spacing on other picture types? The issue marks that item done; assume **home hero only** unless told otherwise.
 
 ## Assumptions
 
-1. “The first picture on the page” means the home-page `#initial-image` (`warner_1_low.jpg` today), based on #52, the unfinished `iss-55-misc-improvements` branch, and the issue’s timing right after the home-hero quality drop.
-2. The checked spacing item is satisfied by the current `#initial-image` margin on `main` and does not require further CSS work unless Open Question 3 expands it.
-3. “Load quicker” is about the visitor-visible hero on `/`, not about build times or CMS authoring.
-4. Stakeholder suggestions in Suggested Improvements are **non-binding**. In particular, using #25 as the delivery vehicle is a proposal until Open Question 1 is answered.
-5. No new photograph is required; optimizing or re-encoding the existing hero (or an equivalent derived from `warner_1.jpg` / `warner_1_low.jpg`) is enough.
+1. “The first picture on the page” means the home-page `#initial-image` hero.
+2. The checked spacing item is satisfied by the current `#initial-image` margin on `main`.
+3. Stakeholder confirmation that progressive images are present (11 December 2026) answers the earlier question of whether to wait on #25: **#25 has landed and covers this hero.**
+4. Suggested Improvements remain **non-binding** until accepted.
+5. “No meaningful further aggressive improvement” means: nothing left that approaches the magnitude of the #25 win for this hero; incremental preload/responsive polish may still shave small amounts off LCP if explicitly desired.
+
+## Update
+
+11 December 2026. Rebased on `main` after #25 merged. Rewrote Background for the live `ProgressiveImage` + `priority` hero and measured `/_opt/assets/warner_1/` sizes. Recorded evaluation that further aggressive loading is only incremental; load-speed checklist item treated as **already satisfied** by #25. Moved prior “must choose home-only vs #25” High question to answered. New Medium question: close #55 now vs also accept optional head preload. Prior Suggested Improvements about priority, display sizing, and layout reservation that #25 already delivered were removed as pending proposals.
