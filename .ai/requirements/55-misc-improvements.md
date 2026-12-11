@@ -124,14 +124,7 @@ Compared with the pre-#25 hero, the progressive pipeline already delivers the la
 
 ## Open Questions
 
-1. **Medium.** Close [#55](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/issues/55) now as satisfied by spacing-on-`main` plus the #25 home hero, **without** implementing Suggested Improvement 1 (head preload)?
-
-    Clarification: the load-speed checklist item’s original bar (“quicker than the old large JPEG”) is already met. Preload is polish only.
-
-    - **Close now** — recommended default from the evaluation above.
-    - **Also do preload** — accept Suggested Improvement 1 as a thin follow-up before closing.
-
-2. **Low.** Besides preserving the current home-page hero margin, does “Increase spacing around pictures” still expect any extra spacing on other picture types? The issue marks that item done; assume **home hero only** unless told otherwise.
+None currently. Stakeholder confirmed (11 December 2026) that further aggressive loading is unnecessary and asked to close [#55](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/issues/55). Optional preload / responsive polish in Suggested Improvements stays non-binding and is not required for closure. Spacing scope remains home-hero-only (issue already marked that item done).
 
 ## Assumptions
 
@@ -144,3 +137,5 @@ Compared with the pre-#25 hero, the progressive pipeline already delivers the la
 ## Update
 
 11 December 2026. Rebased on `main` after #25 merged. Rewrote Background for the live `ProgressiveImage` + `priority` hero and measured `/_opt/assets/warner_1/` sizes. Recorded evaluation that further aggressive loading is only incremental; load-speed checklist item treated as **already satisfied** by #25. Moved prior “must choose home-only vs #25” High question to answered. New Medium question: close #55 now vs also accept optional head preload. Prior Suggested Improvements about priority, display sizing, and layout reservation that #25 already delivered were removed as pending proposals.
+
+11 December 2026. Stakeholder accepted closing #55 without optional preload / further aggressive loading. Cleared Open Questions. Issue closed as completed: spacing already on `main`, load speed satisfied by #25’s home hero.
