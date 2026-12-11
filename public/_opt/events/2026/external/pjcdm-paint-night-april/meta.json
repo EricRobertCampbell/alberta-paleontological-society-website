@@ -1,9 +1,9 @@
 {
-    "source": "/events/2026/external/pjcdm-paint-night-april.jpg",
-    "width": 1080,
-    "height": 1080,
-    "blurBytes": 194,
-    "webpBytes": 122330,
-    "jpegBytes": 164448,
-    "kind": "photo"
+  "source": "/events/2026/external/pjcdm-paint-night-april.jpg",
+  "width": 1080,
+  "height": 1080,
+  "blurBytes": 194,
+  "webpBytes": 122330,
+  "jpegBytes": 164448,
+  "kind": "photo"
 }

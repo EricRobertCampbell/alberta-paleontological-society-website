@@ -1,9 +1,9 @@
 {
-    "source": "/headingBackgrounds/devilsCouleeGroup1.jpg",
-    "width": 1600,
-    "height": 160,
-    "blurBytes": 100,
-    "webpBytes": 54998,
-    "jpegBytes": 56278,
-    "kind": "photo"
+  "source": "/headingBackgrounds/devilsCouleeGroup1.jpg",
+  "width": 1600,
+  "height": 160,
+  "blurBytes": 100,
+  "webpBytes": 54998,
+  "jpegBytes": 56278,
+  "kind": "photo"
 }

@@ -1,9 +1,9 @@
 {
-    "source": "/headingBackgrounds/tinyFossil1.jpg",
-    "width": 1600,
-    "height": 160,
-    "blurBytes": 82,
-    "webpBytes": 52270,
-    "jpegBytes": 53546,
-    "kind": "photo"
+  "source": "/headingBackgrounds/tinyFossil1.jpg",
+  "width": 1600,
+  "height": 160,
+  "blurBytes": 82,
+  "webpBytes": 52270,
+  "jpegBytes": 53546,
+  "kind": "photo"
 }

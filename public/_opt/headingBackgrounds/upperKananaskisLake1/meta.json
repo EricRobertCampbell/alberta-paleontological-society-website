@@ -1,9 +1,9 @@
 {
-    "source": "/headingBackgrounds/upperKananaskisLake1.jpg",
-    "width": 1600,
-    "height": 160,
-    "blurBytes": 96,
-    "webpBytes": 24428,
-    "jpegBytes": 32405,
-    "kind": "photo"
+  "source": "/headingBackgrounds/upperKananaskisLake1.jpg",
+  "width": 1600,
+  "height": 160,
+  "blurBytes": 96,
+  "webpBytes": 24428,
+  "jpegBytes": 32405,
+  "kind": "photo"
 }

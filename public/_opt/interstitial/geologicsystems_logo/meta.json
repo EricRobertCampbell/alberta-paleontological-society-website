@@ -1,9 +1,9 @@
 {
-    "source": "/interstitial/geologicsystems_logo.png",
-    "width": 988,
-    "height": 392,
-    "blurBytes": 132,
-    "webpBytes": 15458,
-    "jpegBytes": 29174,
-    "kind": "logo"
+  "source": "/interstitial/geologicsystems_logo.png",
+  "width": 988,
+  "height": 392,
+  "blurBytes": 132,
+  "webpBytes": 15458,
+  "jpegBytes": 29174,
+  "kind": "logo"
 }

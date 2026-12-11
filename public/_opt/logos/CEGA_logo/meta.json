@@ -1,9 +1,9 @@
 {
-    "source": "/logos/CEGA_logo.png",
-    "width": 300,
-    "height": 99,
-    "blurBytes": 374,
-    "webpBytes": 10154,
-    "jpegBytes": 6943,
-    "kind": "logo"
+  "source": "/logos/CEGA_logo.png",
+  "width": 300,
+  "height": 99,
+  "blurBytes": 374,
+  "webpBytes": 10154,
+  "jpegBytes": 6943,
+  "kind": "logo"
 }
