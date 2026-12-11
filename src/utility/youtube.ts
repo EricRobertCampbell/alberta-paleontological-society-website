@@ -54,3 +54,19 @@ export function getYouTubeEmbedUrl(
     if (!videoId) return null
     return `https://www.youtube.com/embed/${videoId}`
 }
+
+/**
+ * Accessible name for a YouTube iframe from talk title and speaker.
+ */
+export function getYouTubeIframeTitle(
+    title?: string | null,
+    speaker?: string | null
+): string {
+    const parts = [title?.trim(), speaker?.trim()].filter(
+        (part): part is string => Boolean(part)
+    )
+    if (parts.length === 0) {
+        return 'YouTube video player'
+    }
+    return parts.join(' — ')
+}

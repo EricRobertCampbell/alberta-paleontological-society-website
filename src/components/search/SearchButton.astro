@@ -1,0 +1,37 @@
+---
+import '../../styling/search.css'
+
+interface Props {
+    variant?: 'primary' | 'secondary'
+    type?: 'button' | 'submit' | 'reset'
+    href?: string
+    id?: string
+    class?: string
+}
+
+const {
+    variant = 'primary',
+    type = 'button',
+    href,
+    id,
+    class: className,
+} = Astro.props
+
+const classes = [
+    'search__button',
+    variant === 'secondary' ? 'search__button--secondary' : '',
+    className,
+]
+    .filter(Boolean)
+    .join(' ')
+---
+
+{href ? (
+    <a class={classes} href={href} id={id}>
+        <slot />
+    </a>
+) : (
+    <button class={classes} type={type} id={id}>
+        <slot />
+    </button>
+)}

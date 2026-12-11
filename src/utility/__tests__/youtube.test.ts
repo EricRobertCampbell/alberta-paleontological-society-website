@@ -1,5 +1,9 @@
 import { it, expect, describe } from 'vitest'
-import { extractYouTubeVideoId, getYouTubeEmbedUrl } from '../youtube'
+import {
+    extractYouTubeVideoId,
+    getYouTubeEmbedUrl,
+    getYouTubeIframeTitle,
+} from '../youtube'
 
 describe('extractYouTubeVideoId', () => {
     const testCases = [
@@ -206,5 +210,26 @@ describe('getYouTubeEmbedUrl', () => {
 
     it('should return null for undefined input', () => {
         expect(getYouTubeEmbedUrl(undefined)).toBe(null)
+    })
+})
+
+describe('getYouTubeIframeTitle', () => {
+    it('joins title and speaker', () => {
+        expect(getYouTubeIframeTitle('Joggins', 'Tako Koning')).toBe(
+            'Joggins — Tako Koning'
+        )
+    })
+
+    it('uses whichever of title or speaker is present', () => {
+        expect(getYouTubeIframeTitle('Joggins', undefined)).toBe('Joggins')
+        expect(getYouTubeIframeTitle(undefined, 'Tako Koning')).toBe(
+            'Tako Koning'
+        )
+    })
+
+    it('falls back when both are missing', () => {
+        expect(getYouTubeIframeTitle(undefined, undefined)).toBe(
+            'YouTube video player'
+        )
     })
 })

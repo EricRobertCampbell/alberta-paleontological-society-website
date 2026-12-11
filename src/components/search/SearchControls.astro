@@ -1,0 +1,54 @@
+---
+import SearchButton from './SearchButton.astro'
+import '../../styling/search.css'
+
+interface Props {
+    inputId: string
+    inputName?: string
+    value?: string
+    placeholder?: string
+    label?: string
+    searchButtonId?: string
+    searchButtonType?: 'button' | 'submit'
+    resetButtonId?: string
+    /** When set, Reset is a link to this href; otherwise a button. */
+    resetHref?: string
+}
+
+const {
+    inputId,
+    inputName,
+    value = '',
+    placeholder = '',
+    label = 'Search terms',
+    searchButtonId,
+    searchButtonType = 'button',
+    resetButtonId,
+    resetHref,
+} = Astro.props
+---
+
+<div class="search__controls">
+    <label for={inputId} class="visually-hidden">
+        {label}
+    </label>
+    <input
+        id={inputId}
+        type="text"
+        name={inputName}
+        value={value}
+        placeholder={placeholder}
+    />
+    <SearchButton id={searchButtonId} type={searchButtonType}>
+        Search
+    </SearchButton>
+    {resetHref ? (
+        <SearchButton variant="secondary" href={resetHref} id={resetButtonId}>
+            Reset
+        </SearchButton>
+    ) : (
+        <SearchButton variant="secondary" type="button" id={resetButtonId}>
+            Reset
+        </SearchButton>
+    )}
+</div>
