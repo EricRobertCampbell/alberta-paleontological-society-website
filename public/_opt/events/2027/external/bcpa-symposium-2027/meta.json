@@ -1,9 +1,9 @@
 {
-  "source": "/events/2027/external/bcpa-symposium-2027.jpg",
-  "width": 1408,
-  "height": 1264,
-  "blurBytes": 190,
-  "webpBytes": 84880,
-  "jpegBytes": 132885,
-  "kind": "photo"
+    "source": "/events/2027/external/bcpa-symposium-2027.jpg",
+    "width": 1408,
+    "height": 1264,
+    "blurBytes": 190,
+    "webpBytes": 84880,
+    "jpegBytes": 132885,
+    "kind": "photo"
 }

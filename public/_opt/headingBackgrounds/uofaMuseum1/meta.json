@@ -1,9 +1,9 @@
 {
-  "source": "/headingBackgrounds/uofaMuseum1.jpg",
-  "width": 1600,
-  "height": 160,
-  "blurBytes": 92,
-  "webpBytes": 59988,
-  "jpegBytes": 63579,
-  "kind": "photo"
+    "source": "/headingBackgrounds/uofaMuseum1.jpg",
+    "width": 1600,
+    "height": 160,
+    "blurBytes": 92,
+    "webpBytes": 59988,
+    "jpegBytes": 63579,
+    "kind": "photo"
 }

@@ -1,9 +1,9 @@
 {
-  "source": "/symposium/2026/callForPosters.png",
-  "width": 1600,
-  "height": 1600,
-  "blurBytes": 150,
-  "webpBytes": 153868,
-  "jpegBytes": 252303,
-  "kind": "photo"
+    "source": "/symposium/2026/callForPosters.png",
+    "width": 1600,
+    "height": 1600,
+    "blurBytes": 150,
+    "webpBytes": 153868,
+    "jpegBytes": 252303,
+    "kind": "photo"
 }

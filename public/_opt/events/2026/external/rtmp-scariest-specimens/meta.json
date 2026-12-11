@@ -1,9 +1,9 @@
 {
-  "source": "/events/2026/external/rtmp-scariest-specimens.jpg",
-  "width": 640,
-  "height": 480,
-  "blurBytes": 142,
-  "webpBytes": 25898,
-  "jpegBytes": 32541,
-  "kind": "photo"
+    "source": "/events/2026/external/rtmp-scariest-specimens.jpg",
+    "width": 640,
+    "height": 480,
+    "blurBytes": 142,
+    "webpBytes": 25898,
+    "jpegBytes": 32541,
+    "kind": "photo"
 }

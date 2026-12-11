@@ -1,9 +1,9 @@
 {
-  "source": "/headingBackgrounds/waynePetrifiedWood1.jpg",
-  "width": 1600,
-  "height": 160,
-  "blurBytes": 106,
-  "webpBytes": 51174,
-  "jpegBytes": 53418,
-  "kind": "photo"
+    "source": "/headingBackgrounds/waynePetrifiedWood1.jpg",
+    "width": 1600,
+    "height": 160,
+    "blurBytes": 106,
+    "webpBytes": 51174,
+    "jpegBytes": 53418,
+    "kind": "photo"
 }

@@ -1,9 +1,9 @@
 {
-  "source": "/events/2026/external/trm-dinosaurart.jpg",
-  "width": 1079,
-  "height": 905,
-  "blurBytes": 156,
-  "webpBytes": 147628,
-  "jpegBytes": 154438,
-  "kind": "photo"
+    "source": "/events/2026/external/trm-dinosaurart.jpg",
+    "width": 1079,
+    "height": 905,
+    "blurBytes": 156,
+    "webpBytes": 147628,
+    "jpegBytes": 154438,
+    "kind": "photo"
 }

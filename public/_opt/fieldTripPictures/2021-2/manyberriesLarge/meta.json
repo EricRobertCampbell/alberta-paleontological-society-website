@@ -1,9 +1,9 @@
 {
-  "source": "/fieldTripPictures/2021-2/manyberriesLarge.jpg",
-  "width": 778,
-  "height": 583,
-  "blurBytes": 156,
-  "webpBytes": 132138,
-  "jpegBytes": 119562,
-  "kind": "photo"
+    "source": "/fieldTripPictures/2021-2/manyberriesLarge.jpg",
+    "width": 778,
+    "height": 583,
+    "blurBytes": 156,
+    "webpBytes": 132138,
+    "jpegBytes": 119562,
+    "kind": "photo"
 }

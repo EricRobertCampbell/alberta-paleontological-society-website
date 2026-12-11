@@ -19,9 +19,9 @@ The home page (`src/pages/index.astro`) shows a floated hero `#initial-image` be
 
 ```css
 :global(#initial-image) {
-	float: left;
-	margin: calc(4 * var(--theme-spacing-base));
-	width: 40%;
+    float: left;
+    margin: calc(4 * var(--theme-spacing-base));
+    width: 40%;
 }
 ```
 
@@ -43,11 +43,11 @@ The home page (`src/pages/index.astro`) shows a floated hero `#initial-image` be
 
 `priority` sets `loading="eager"` and `fetchpriority="high"` on the full display image. Generated derivatives under `public/_opt/assets/warner_1/` (as of this revision) are approximately:
 
-| File | Size | Role |
-| ---- | ---- | ---- |
-| `blur.webp` | ~138 B | Tiny blurred stand-in |
+| File           | Size    | Role                                  |
+| -------------- | ------- | ------------------------------------- |
+| `blur.webp`    | ~138 B  | Tiny blurred stand-in                 |
 | `display.webp` | ~195 KB | Primary sharp picture (≤200 KB bound) |
-| `display.jpg` | ~238 KB | Fallback |
+| `display.jpg`  | ~238 KB | Fallback                              |
 
 Display intrinsic size is **1360×1020** (long edge within the 1600 px bound). Layout space is reserved via aspect-ratio / width-height from generated meta. The content column maxes at about **1000 CSS px**; the hero is **40%** of that column (~400 CSS px, ~800 device px at 2× DPR), so the 1360 px display file is somewhat larger than the on-page slot but far smaller than the old 4032×3024 / ~1 MB JPEG.
 

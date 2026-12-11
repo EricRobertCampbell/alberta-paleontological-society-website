@@ -1,9 +1,9 @@
 {
-  "source": "/logos/tumbler-ridge-museum.png",
-  "width": 185,
-  "height": 160,
-  "blurBytes": 684,
-  "webpBytes": 8546,
-  "jpegBytes": 9491,
-  "kind": "logo"
+    "source": "/logos/tumbler-ridge-museum.png",
+    "width": 185,
+    "height": 160,
+    "blurBytes": 684,
+    "webpBytes": 8546,
+    "jpegBytes": 9491,
+    "kind": "logo"
 }

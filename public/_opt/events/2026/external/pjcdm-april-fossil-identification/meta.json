@@ -1,9 +1,9 @@
 {
-  "source": "/events/2026/external/pjcdm-april-fossil-identification.jpg",
-  "width": 1600,
-  "height": 1600,
-  "blurBytes": 196,
-  "webpBytes": 196966,
-  "jpegBytes": 239626,
-  "kind": "photo"
+    "source": "/events/2026/external/pjcdm-april-fossil-identification.jpg",
+    "width": 1600,
+    "height": 1600,
+    "blurBytes": 196,
+    "webpBytes": 196966,
+    "jpegBytes": 239626,
+    "kind": "photo"
 }
