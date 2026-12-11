@@ -1,9 +1,9 @@
 {
-    "source": "/headingBackgrounds/kpgBoundary.jpg",
-    "width": 1600,
-    "height": 160,
-    "blurBytes": 74,
-    "webpBytes": 112452,
-    "jpegBytes": 92525,
-    "kind": "photo"
+  "source": "/headingBackgrounds/kpgBoundary.jpg",
+  "width": 1600,
+  "height": 160,
+  "blurBytes": 74,
+  "webpBytes": 112452,
+  "jpegBytes": 92525,
+  "kind": "photo"
 }

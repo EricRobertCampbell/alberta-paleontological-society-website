@@ -1,9 +1,9 @@
 {
-    "source": "/events/2026/external/currie-feb-magnets.jpg",
-    "width": 1600,
-    "height": 1600,
-    "blurBytes": 206,
-    "webpBytes": 202462,
-    "jpegBytes": 249401,
-    "kind": "photo"
+  "source": "/events/2026/external/currie-feb-magnets.jpg",
+  "width": 1600,
+  "height": 1600,
+  "blurBytes": 206,
+  "webpBytes": 202462,
+  "jpegBytes": 249401,
+  "kind": "photo"
 }

@@ -1,9 +1,9 @@
 {
-    "source": "/symposium/2026/survey_qr_code.png",
-    "width": 2048,
-    "height": 2048,
-    "blurBytes": 170,
-    "webpBytes": 43128,
-    "jpegBytes": 146809,
-    "kind": "qr"
+  "source": "/symposium/2026/survey_qr_code.png",
+  "width": 2048,
+  "height": 2048,
+  "blurBytes": 170,
+  "webpBytes": 43128,
+  "jpegBytes": 146809,
+  "kind": "qr"
 }

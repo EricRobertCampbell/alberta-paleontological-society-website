@@ -1,9 +1,9 @@
 {
-    "source": "/events/2026/external/boneandbrewsplesiosaurs.jpg",
-    "width": 730,
-    "height": 400,
-    "blurBytes": 154,
-    "webpBytes": 16442,
-    "jpegBytes": 23444,
-    "kind": "photo"
+  "source": "/events/2026/external/boneandbrewsplesiosaurs.jpg",
+  "width": 730,
+  "height": 400,
+  "blurBytes": 154,
+  "webpBytes": 16442,
+  "jpegBytes": 23444,
+  "kind": "photo"
 }
