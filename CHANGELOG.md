@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. Versions are created by [release-please](https://github.com/googleapis/release-please) from [Conventional Commits](https://www.conventionalcommits.org/).
 
+## [1.225.0](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/compare/v1.224.0...v1.225.0) (2026-12-11)
+
+
+### Features
+
+* add filterable talk recordings pages and shared search UI ([6b2be5d](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/commit/6b2be5dfc04eac181b413a4216cb5a83a1dc2a11)), closes [#294](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/issues/294)
+* progressive optimized images site-wide ([2f48974](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/commit/2f48974c3ec42953b15710538200a46cbdaf3507)), closes [#25](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/issues/25)
+
+
+### Bug Fixes
+
+* restore visible progressive images on events and related pages ([4bed035](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/commit/4bed0351b9e653689e75c6b0ecef0510a994c75d)), closes [#25](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/issues/25)
+
 ## [1.224.0](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/compare/v1.223.3...v1.224.0) (2026-12-08)
 
 
