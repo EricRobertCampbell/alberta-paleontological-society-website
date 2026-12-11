@@ -22,7 +22,7 @@ const { president, giftShop } = roles;
 		<section class="sale-item" id="tshirt-2026">
 			<h3>2026 Alberta Palaeontological Society T-Shirt</h3>
 			<div class="item-content">
-				<div class="item-picture" style="width: 80%;">
+				<div class="item-picture item-picture--wide">
 					<ProgressiveImage
 						src="/store/2026 T shirt image close up on medium.jpg"
 						alt="White t-shirt printed with the 2026 Alberta Palaeontological Society design"
@@ -63,7 +63,7 @@ const { president, giftShop } = roles;
 		<section class="sale-item" id="tshirt">
 			<h3>2023 Alberta Palaeontological Society T-Shirt</h3>
 			<div class="item-content">
-				<div class="item-picture" style="width: 80%;">
+				<div class="item-picture item-picture--wide">
 					<ProgressiveImage
 						src="/announcement-media/APSShirt2-shirt-cropped.jpg"
 						alt="Forest green t-shirt printed with the 2023 Alberta Palaeontological Society design"
@@ -267,28 +267,46 @@ const { president, giftShop } = roles;
 		}
 		div.item-picture {
 			align-self: center;
+			margin: calc(4 * var(--theme-spacing-base));
 			/* float: left; */
 		}
-		img {
-			margin: calc(4 * var(--theme-spacing-base));
+		div.item-picture a {
+			display: inline-block;
+			max-width: 100%;
+		}
+		div.item-picture--wide {
+			width: 80%;
+			max-width: 100%;
+		}
+		div.item-picture--wide :global(.progressive-image) {
+			width: 100%;
+			max-width: 100%;
+		}
+		img,
+		:global(.progressive-image) {
+			margin: 0;
 		}
 		section.sale-item {
-			display: inline-block;
+			display: flow-root;
+			width: 100%;
+			max-width: 100%;
 		}
 
 		/* desktop view */
 		@media screen and (min-width: 768px) {
 			div.item-content {
-				display: block;
+				display: flow-root;
 			}
 			div.item-picture {
 				align-self: revert;
 				float: left;
-			}
-			img {
 				margin: 0 calc(4 * var(--theme-spacing-base))
 					calc(4 * var(--theme-spacing-base))
 					calc(4 * var(--theme-spacing-base));
+			}
+			img,
+			:global(.progressive-image) {
+				margin: 0;
 			}
 		}
 	</style>

@@ -26,7 +26,15 @@
 /*
   When meta width/height are known, aspect-ratio on the root sizes the box.
   Keep blur out of flow so the tiny LQIP file cannot collapse layout.
+  Give the wrapper a definite width: with blur and picture both absolute,
+  shrink-to-fit parents otherwise collapse the box to 0.
 */
+.progressive-image--sized {
+    width: calc(var(--pi-w) * 1px);
+    max-width: min(100%, calc(min(100vw, 1000px) - 3rem));
+    height: auto;
+}
+
 .progressive-image--sized .progressive-image__blur {
     position: absolute;
     inset: 0;
