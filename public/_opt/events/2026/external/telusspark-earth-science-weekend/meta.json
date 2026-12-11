@@ -1,9 +1,9 @@
 {
-    "source": "/events/2026/external/telusspark-earth-science-weekend.jpg",
-    "width": 1200,
-    "height": 630,
-    "blurBytes": 124,
-    "webpBytes": 45090,
-    "jpegBytes": 69026,
-    "kind": "photo"
+  "source": "/events/2026/external/telusspark-earth-science-weekend.jpg",
+  "width": 1200,
+  "height": 630,
+  "blurBytes": 124,
+  "webpBytes": 45090,
+  "jpegBytes": 69026,
+  "kind": "photo"
 }

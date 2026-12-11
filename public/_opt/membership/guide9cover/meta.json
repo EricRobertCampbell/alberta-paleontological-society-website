@@ -1,9 +1,9 @@
 {
-    "source": "/membership/guide9cover.jpg",
-    "width": 294,
-    "height": 380,
-    "blurBytes": 104,
-    "webpBytes": 12028,
-    "jpegBytes": 12717,
-    "kind": "photo"
+  "source": "/membership/guide9cover.jpg",
+  "width": 294,
+  "height": 380,
+  "blurBytes": 104,
+  "webpBytes": 12028,
+  "jpegBytes": 12717,
+  "kind": "photo"
 }

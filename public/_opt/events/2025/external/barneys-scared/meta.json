@@ -1,9 +1,9 @@
 {
-    "source": "/events/2025/external/barneys-scared.jpg",
-    "width": 720,
-    "height": 828,
-    "blurBytes": 176,
-    "webpBytes": 100910,
-    "jpegBytes": 118085,
-    "kind": "photo"
+  "source": "/events/2025/external/barneys-scared.jpg",
+  "width": 720,
+  "height": 828,
+  "blurBytes": 176,
+  "webpBytes": 100910,
+  "jpegBytes": 118085,
+  "kind": "photo"
 }

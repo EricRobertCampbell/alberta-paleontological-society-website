@@ -1,9 +1,9 @@
 {
-    "source": "/headingBackgrounds/canyonCreek1.jpg",
-    "width": 1600,
-    "height": 160,
-    "blurBytes": 88,
-    "webpBytes": 103878,
-    "jpegBytes": 88092,
-    "kind": "photo"
+  "source": "/headingBackgrounds/canyonCreek1.jpg",
+  "width": 1600,
+  "height": 160,
+  "blurBytes": 88,
+  "webpBytes": 103878,
+  "jpegBytes": 88092,
+  "kind": "photo"
 }

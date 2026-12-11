@@ -1,9 +1,9 @@
 {
-    "source": "/events/2026/external/uofaps-speaker-series-fossils-rocks.jpg",
-    "width": 1088,
-    "height": 1344,
-    "blurBytes": 190,
-    "webpBytes": 170288,
-    "jpegBytes": 249432,
-    "kind": "photo"
+  "source": "/events/2026/external/uofaps-speaker-series-fossils-rocks.jpg",
+  "width": 1088,
+  "height": 1344,
+  "blurBytes": 190,
+  "webpBytes": 170288,
+  "jpegBytes": 249432,
+  "kind": "photo"
 }
