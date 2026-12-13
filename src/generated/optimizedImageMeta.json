@@ -275,6 +275,10 @@
     "width": 1080,
     "height": 1350
   },
+  "/events/2026/external/pjcdm-night-at-museum-overnight.jpg": {
+    "width": 1080,
+    "height": 1080
+  },
   "/events/2026/external/pjcdm-night-at-museum.jpg": {
     "width": 1080,
     "height": 1350
@@ -438,6 +442,18 @@
   "/events/2027/external/dinotour-2027-pipestone-creek.jpg": {
     "width": 500,
     "height": 376
+  },
+  "/events/2027/external/jurassic-park-in-concert.jpg": {
+    "width": 667,
+    "height": 729
+  },
+  "/events/2027/external/nerd-nite-69.png": {
+    "width": 1050,
+    "height": 525
+  },
+  "/events/2027/external/pjcdm-palaeo-palooza.png": {
+    "width": 1000,
+    "height": 1000
   },
   "/events/2027/ilaria-paparella-marine-reptile.jpg": {
     "width": 730,
