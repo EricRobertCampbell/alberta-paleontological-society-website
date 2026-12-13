@@ -1,9 +1,9 @@
 {
-    "source": "/events/2025/external/palaeopalooza.jpg",
-    "width": 1545,
-    "height": 1545,
-    "blurBytes": 228,
-    "webpBytes": 196482,
-    "jpegBytes": 245734,
-    "kind": "photo"
+  "source": "/events/2025/external/palaeopalooza.jpg",
+  "width": 1545,
+  "height": 1545,
+  "blurBytes": 228,
+  "webpBytes": 196482,
+  "jpegBytes": 245734,
+  "kind": "photo"
 }

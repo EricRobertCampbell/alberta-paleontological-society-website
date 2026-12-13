@@ -1,9 +1,9 @@
 {
-    "source": "/logos/ram_logo.png",
-    "width": 1473,
-    "height": 536,
-    "blurBytes": 518,
-    "webpBytes": 21472,
-    "jpegBytes": 36687,
-    "kind": "logo"
+  "source": "/logos/ram_logo.png",
+  "width": 1473,
+  "height": 536,
+  "blurBytes": 518,
+  "webpBytes": 21472,
+  "jpegBytes": 36687,
+  "kind": "logo"
 }

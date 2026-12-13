@@ -1,9 +1,9 @@
 {
-    "source": "/store/ladycoversmall.jpg",
-    "width": 294,
-    "height": 380,
-    "blurBytes": 132,
-    "webpBytes": 16668,
-    "jpegBytes": 18254,
-    "kind": "photo"
+  "source": "/store/ladycoversmall.jpg",
+  "width": 294,
+  "height": 380,
+  "blurBytes": 132,
+  "webpBytes": 16668,
+  "jpegBytes": 18254,
+  "kind": "photo"
 }

@@ -1,9 +1,9 @@
 {
-    "source": "/events/2025/external/uofaps-halloween.jpg",
-    "width": 1240,
-    "height": 1600,
-    "blurBytes": 176,
-    "webpBytes": 172490,
-    "jpegBytes": 247956,
-    "kind": "photo"
+  "source": "/events/2025/external/uofaps-halloween.jpg",
+  "width": 1240,
+  "height": 1600,
+  "blurBytes": 176,
+  "webpBytes": 172490,
+  "jpegBytes": 247956,
+  "kind": "photo"
 }

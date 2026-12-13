@@ -1,9 +1,9 @@
 {
-    "source": "/events/2026/external/usask-paint-night.jpg",
-    "width": 1440,
-    "height": 1440,
-    "blurBytes": 234,
-    "webpBytes": 112138,
-    "jpegBytes": 198233,
-    "kind": "photo"
+  "source": "/events/2026/external/usask-paint-night.jpg",
+  "width": 1440,
+  "height": 1440,
+  "blurBytes": 234,
+  "webpBytes": 112138,
+  "jpegBytes": 198233,
+  "kind": "photo"
 }

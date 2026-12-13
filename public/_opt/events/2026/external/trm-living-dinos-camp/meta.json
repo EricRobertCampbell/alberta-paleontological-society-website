@@ -1,9 +1,9 @@
 {
-    "source": "/events/2026/external/trm-living-dinos-camp.jpg",
-    "width": 1600,
-    "height": 1341,
-    "blurBytes": 196,
-    "webpBytes": 192918,
-    "jpegBytes": 218258,
-    "kind": "photo"
+  "source": "/events/2026/external/trm-living-dinos-camp.jpg",
+  "width": 1600,
+  "height": 1341,
+  "blurBytes": 196,
+  "webpBytes": 192918,
+  "jpegBytes": 218258,
+  "kind": "photo"
 }

@@ -1,9 +1,9 @@
 {
-    "source": "/headingBackgrounds/rtmpDinos1.jpg",
-    "width": 1600,
-    "height": 160,
-    "blurBytes": 86,
-    "webpBytes": 73066,
-    "jpegBytes": 66933,
-    "kind": "photo"
+  "source": "/headingBackgrounds/rtmpDinos1.jpg",
+  "width": 1600,
+  "height": 160,
+  "blurBytes": 86,
+  "webpBytes": 73066,
+  "jpegBytes": 66933,
+  "kind": "photo"
 }

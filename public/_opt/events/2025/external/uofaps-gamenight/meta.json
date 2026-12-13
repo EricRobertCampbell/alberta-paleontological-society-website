@@ -1,9 +1,9 @@
 {
-    "source": "/events/2025/external/uofaps-gamenight.jpg",
-    "width": 1240,
-    "height": 1600,
-    "blurBytes": 216,
-    "webpBytes": 158306,
-    "jpegBytes": 234844,
-    "kind": "photo"
+  "source": "/events/2025/external/uofaps-gamenight.jpg",
+  "width": 1240,
+  "height": 1600,
+  "blurBytes": 216,
+  "webpBytes": 158306,
+  "jpegBytes": 234844,
+  "kind": "photo"
 }

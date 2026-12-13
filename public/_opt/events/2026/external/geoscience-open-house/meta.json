@@ -1,9 +1,9 @@
 {
-    "source": "/events/2026/external/geoscience-open-house.jpg",
-    "width": 1080,
-    "height": 1440,
-    "blurBytes": 138,
-    "webpBytes": 75770,
-    "jpegBytes": 127942,
-    "kind": "photo"
+  "source": "/events/2026/external/geoscience-open-house.jpg",
+  "width": 1080,
+  "height": 1440,
+  "blurBytes": 138,
+  "webpBytes": 75770,
+  "jpegBytes": 127942,
+  "kind": "photo"
 }

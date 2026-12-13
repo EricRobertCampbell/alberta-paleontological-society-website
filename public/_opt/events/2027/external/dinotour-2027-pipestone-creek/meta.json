@@ -1,9 +1,9 @@
 {
-    "source": "/events/2027/external/dinotour-2027-pipestone-creek.jpg",
-    "width": 500,
-    "height": 376,
-    "blurBytes": 164,
-    "webpBytes": 38034,
-    "jpegBytes": 40972,
-    "kind": "photo"
+  "source": "/events/2027/external/dinotour-2027-pipestone-creek.jpg",
+  "width": 500,
+  "height": 376,
+  "blurBytes": 164,
+  "webpBytes": 38034,
+  "jpegBytes": 40972,
+  "kind": "photo"
 }

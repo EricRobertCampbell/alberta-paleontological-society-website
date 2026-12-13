@@ -1,9 +1,9 @@
 {
-    "source": "/events/2026/external/uofaps-bake-sale.jpg",
-    "width": 1088,
-    "height": 1344,
-    "blurBytes": 190,
-    "webpBytes": 152510,
-    "jpegBytes": 209690,
-    "kind": "photo"
+  "source": "/events/2026/external/uofaps-bake-sale.jpg",
+  "width": 1088,
+  "height": 1344,
+  "blurBytes": 190,
+  "webpBytes": 152510,
+  "jpegBytes": 209690,
+  "kind": "photo"
 }

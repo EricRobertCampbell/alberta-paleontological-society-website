@@ -1,9 +1,9 @@
 {
-    "source": "/interstitial/facebook_qr_code.png",
-    "width": 410,
-    "height": 410,
-    "blurBytes": 170,
-    "webpBytes": 3858,
-    "jpegBytes": 18049,
-    "kind": "qr"
+  "source": "/interstitial/facebook_qr_code.png",
+  "width": 410,
+  "height": 410,
+  "blurBytes": 170,
+  "webpBytes": 3858,
+  "jpegBytes": 18049,
+  "kind": "qr"
 }

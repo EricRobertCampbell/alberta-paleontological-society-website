@@ -1,9 +1,9 @@
 {
-    "source": "/interstitial/20250509/grasshopperGlacier-small.png",
-    "width": 1080,
-    "height": 1080,
-    "blurBytes": 140,
-    "webpBytes": 133814,
-    "jpegBytes": 160848,
-    "kind": "photo"
+  "source": "/interstitial/20250509/grasshopperGlacier-small.png",
+  "width": 1080,
+  "height": 1080,
+  "blurBytes": 140,
+  "webpBytes": 133814,
+  "jpegBytes": 160848,
+  "kind": "photo"
 }

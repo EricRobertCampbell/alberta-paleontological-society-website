@@ -1,9 +1,9 @@
 {
-    "source": "/fieldTripPictures/2021-4/stanleyLarge.jpg",
-    "width": 772,
-    "height": 513,
-    "blurBytes": 124,
-    "webpBytes": 128562,
-    "jpegBytes": 114952,
-    "kind": "photo"
+  "source": "/fieldTripPictures/2021-4/stanleyLarge.jpg",
+  "width": 772,
+  "height": 513,
+  "blurBytes": 124,
+  "webpBytes": 128562,
+  "jpegBytes": 114952,
+  "kind": "photo"
 }

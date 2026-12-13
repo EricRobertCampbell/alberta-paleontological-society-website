@@ -1,9 +1,9 @@
 {
-    "source": "/events/2026/external/trm-drop-in-challenge.jpg",
-    "width": 1600,
-    "height": 1341,
-    "blurBytes": 170,
-    "webpBytes": 164790,
-    "jpegBytes": 246954,
-    "kind": "photo"
+  "source": "/events/2026/external/trm-drop-in-challenge.jpg",
+  "width": 1600,
+  "height": 1341,
+  "blurBytes": 170,
+  "webpBytes": 164790,
+  "jpegBytes": 246954,
+  "kind": "photo"
 }

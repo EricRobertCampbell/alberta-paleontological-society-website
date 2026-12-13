@@ -1,9 +1,9 @@
 {
-    "source": "/announcement-media/APSShirt2-low.png",
-    "width": 500,
-    "height": 403,
-    "blurBytes": 786,
-    "webpBytes": 41018,
-    "jpegBytes": 34985,
-    "kind": "photo"
+  "source": "/announcement-media/APSShirt2-low.png",
+  "width": 500,
+  "height": 403,
+  "blurBytes": 786,
+  "webpBytes": 41018,
+  "jpegBytes": 34985,
+  "kind": "photo"
 }

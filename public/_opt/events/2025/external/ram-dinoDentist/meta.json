@@ -1,9 +1,9 @@
 {
-    "source": "/events/2025/external/ram-dinoDentist.jpg",
-    "width": 360,
-    "height": 480,
-    "blurBytes": 174,
-    "webpBytes": 33172,
-    "jpegBytes": 35920,
-    "kind": "photo"
+  "source": "/events/2025/external/ram-dinoDentist.jpg",
+  "width": 360,
+  "height": 480,
+  "blurBytes": 174,
+  "webpBytes": 33172,
+  "jpegBytes": 35920,
+  "kind": "photo"
 }

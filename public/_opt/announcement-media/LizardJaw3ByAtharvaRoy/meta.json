@@ -1,9 +1,9 @@
 {
-    "source": "/announcement-media/LizardJaw3ByAtharvaRoy.jpg",
-    "width": 1200,
-    "height": 1600,
-    "blurBytes": 126,
-    "webpBytes": 81988,
-    "jpegBytes": 148500,
-    "kind": "photo"
+  "source": "/announcement-media/LizardJaw3ByAtharvaRoy.jpg",
+  "width": 1200,
+  "height": 1600,
+  "blurBytes": 126,
+  "webpBytes": 81988,
+  "jpegBytes": 148500,
+  "kind": "photo"
 }

@@ -1,9 +1,9 @@
 {
-    "source": "/events/2026/external/seven-wonders-of-science.jpg",
-    "width": 1080,
-    "height": 1080,
-    "blurBytes": 234,
-    "webpBytes": 76796,
-    "jpegBytes": 108044,
-    "kind": "photo"
+  "source": "/events/2026/external/seven-wonders-of-science.jpg",
+  "width": 1080,
+  "height": 1080,
+  "blurBytes": 234,
+  "webpBytes": 76796,
+  "jpegBytes": 108044,
+  "kind": "photo"
 }

@@ -1,9 +1,9 @@
 {
-    "source": "/logos/f_logo_RGB-Blue_58.png",
-    "width": 130,
-    "height": 130,
-    "blurBytes": 874,
-    "webpBytes": 2248,
-    "jpegBytes": 3358,
-    "kind": "logo"
+  "source": "/logos/f_logo_RGB-Blue_58.png",
+  "width": 130,
+  "height": 130,
+  "blurBytes": 874,
+  "webpBytes": 2248,
+  "jpegBytes": 3358,
+  "kind": "logo"
 }

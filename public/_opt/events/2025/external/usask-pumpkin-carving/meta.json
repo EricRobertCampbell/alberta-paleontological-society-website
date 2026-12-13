@@ -1,9 +1,9 @@
 {
-    "source": "/events/2025/external/usask-pumpkin-carving.jpg",
-    "width": 720,
-    "height": 960,
-    "blurBytes": 170,
-    "webpBytes": 75410,
-    "jpegBytes": 98875,
-    "kind": "photo"
+  "source": "/events/2025/external/usask-pumpkin-carving.jpg",
+  "width": 720,
+  "height": 960,
+  "blurBytes": 170,
+  "webpBytes": 75410,
+  "jpegBytes": 98875,
+  "kind": "photo"
 }

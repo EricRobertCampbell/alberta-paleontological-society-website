@@ -1,9 +1,9 @@
 {
-    "source": "/fieldTripPictures/2021-4/stanleySmall.jpg",
-    "width": 257,
-    "height": 171,
-    "blurBytes": 124,
-    "webpBytes": 19116,
-    "jpegBytes": 16449,
-    "kind": "photo"
+  "source": "/fieldTripPictures/2021-4/stanleySmall.jpg",
+  "width": 257,
+  "height": 171,
+  "blurBytes": 124,
+  "webpBytes": 19116,
+  "jpegBytes": 16449,
+  "kind": "photo"
 }

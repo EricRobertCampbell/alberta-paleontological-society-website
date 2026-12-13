@@ -1,9 +1,9 @@
 {
-    "source": "/events/2025/external/ram-iceAgeHorses.jpg",
-    "width": 320,
-    "height": 480,
-    "blurBytes": 158,
-    "webpBytes": 15196,
-    "jpegBytes": 19918,
-    "kind": "photo"
+  "source": "/events/2025/external/ram-iceAgeHorses.jpg",
+  "width": 320,
+  "height": 480,
+  "blurBytes": 158,
+  "webpBytes": 15196,
+  "jpegBytes": 19918,
+  "kind": "photo"
 }

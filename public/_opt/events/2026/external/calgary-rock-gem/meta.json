@@ -1,9 +1,9 @@
 {
-    "source": "/events/2026/external/calgary-rock-gem.jpg",
-    "width": 1080,
-    "height": 905,
-    "blurBytes": 154,
-    "webpBytes": 91026,
-    "jpegBytes": 108939,
-    "kind": "photo"
+  "source": "/events/2026/external/calgary-rock-gem.jpg",
+  "width": 1080,
+  "height": 905,
+  "blurBytes": 154,
+  "webpBytes": 91026,
+  "jpegBytes": 108939,
+  "kind": "photo"
 }
