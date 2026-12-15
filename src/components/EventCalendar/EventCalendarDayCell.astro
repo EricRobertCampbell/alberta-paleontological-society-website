@@ -1,6 +1,9 @@
 ---
 import { getEventTypeClass } from './utility'
-import { getHostLogoLocation } from '../../utility/filters'
+import {
+	getHostLogoFit,
+	getHostLogoLocation,
+} from '../../utility/filters'
 import ProgressiveImage from '../ProgressiveImage.astro'
 
 interface Props {
@@ -28,11 +31,12 @@ const { day, events, isToday = false } = Astro.props;
 			const classes = ['event-title', getEventTypeClass(event.type)];
 			const classAttr = classes.join(' ');
 			const logoLocation = getHostLogoLocation({ host });
+			const logoFit = getHostLogoFit({ host });
 			const content = (
 				<>
 					{logoLocation && (
 						<ProgressiveImage
-							class="event-calendar-logo"
+							class={`event-calendar-logo event-calendar-logo--${logoFit}`}
 							src={logoLocation}
 							alt=""
 						/>
@@ -81,12 +85,19 @@ const { day, events, isToday = false } = Astro.props;
 		overflow-wrap: break-word;
 	}
 
-	.event-calendar-logo {
+	:global(.event-calendar-logo) {
 		float: left;
 		width: 1rem;
 		height: 1rem;
 		object-fit: contain;
 		margin: 0.25rem 0.25rem 0.25rem 0;
 	}
-
+	:global(.event-calendar-logo--icon) {
+		object-fit: cover;
+		object-position: left center;
+	}
+	:global(.event-calendar-logo--wide) {
+		width: auto;
+		max-width: min(3rem, 100%);
+	}
 </style>

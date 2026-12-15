@@ -1,9 +1,9 @@
 {
-  "source": "/events/2027/external/pjcdm-palaeo-palooza.png",
-  "width": 1000,
-  "height": 1000,
-  "blurBytes": 788,
-  "webpBytes": 176358,
-  "jpegBytes": 162192,
-  "kind": "photo"
+    "source": "/events/2027/external/pjcdm-palaeo-palooza.png",
+    "width": 1000,
+    "height": 1000,
+    "blurBytes": 788,
+    "webpBytes": 176358,
+    "jpegBytes": 162192,
+    "kind": "photo"
 }

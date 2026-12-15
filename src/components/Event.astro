@@ -2,7 +2,7 @@
 import { generateEventDateTimeString, extractReferenceId, getTodayString } from "../utility";
 import type { EventFrontmatter } from "../content.config";
 import { splitIsoString } from '../utility/dates'
-import { getHostLogoLocation } from '../utility/filters'
+import { getHostLogoFit, getHostLogoLocation } from '../utility/filters'
 import { splitAttribution } from '../utility/attributionLinks'
 import { getEntry, render } from 'astro:content'
 import {
@@ -124,6 +124,7 @@ const resolvedTalks = talks
 	: [];
 
 const hostLogoLocation = getHostLogoLocation({ host });
+const hostLogoFit = getHostLogoFit({ host });
 const attributionParts = image?.attribution
 	? splitAttribution(image.attribution)
 	: [];
@@ -140,7 +141,7 @@ const attributionParts = image?.attribution
 		<div class="event-header-main">
 			{hostLogoLocation && (
 				<ProgressiveImage
-					class="event-host-logo"
+					class={`event-host-logo event-host-logo--${hostLogoFit}`}
 					src={hostLogoLocation}
 					alt=""
 				/>
@@ -276,6 +277,11 @@ const attributionParts = image?.attribution
 		object-fit: contain;
 		flex-shrink: 0;
 		align-self: center;
+	}
+
+	:global(.event-host-logo--icon) {
+		object-fit: cover;
+		object-position: left center;
 	}
 
 	.permalink-button,
