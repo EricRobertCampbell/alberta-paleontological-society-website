@@ -17,29 +17,28 @@ export const filterExternalEvents = ({ host }: { host?: string }): boolean => {
 
 const HOST_LOGO_MAP: Record<string, string> = {
     [APS_HOST_NAME]: '/logos/aps-logo.gif',
-    'University of Alberta Palaeontological Society': '/logos/UofAPS_logo.jpg',
+    'University of Alberta Palaeontological Society':
+        '/logos/hosts/uofa-palaeo.png',
     'University of Saskatchewan Palaeobiology Club':
-        '/logos/usask_pbio_logo.jpg',
-    'Royal Tyrrell Museum of Palaeontology': '/logos/rtmp_logo.jpg',
-    'Royal Tyrrell Museum': '/logos/rtmp_logo.jpg',
-    'Philip J. Currie Dinosaur Museum': '/logos/pjcdm-logo.svg',
-    'Royal Alberta Museum': '/logos/ram_logo.png',
-    "Devil's Coulee Dinosaur Heritage Museum": '/logos/devils_coulee_logo.png',
+        '/logos/hosts/usask-palaeo.png',
+    'Royal Tyrrell Museum of Palaeontology':
+        '/logos/hosts/tyrrell-dinosaur.png',
+    'Royal Tyrrell Museum': '/logos/hosts/tyrrell-dinosaur.png',
+    'Philip J. Currie Dinosaur Museum': '/logos/hosts/pjcdm-troodon.png',
+    'Royal Alberta Museum': '/logos/hosts/ram-mammoth.png',
+    "Devil's Coulee Dinosaur Heritage Museum":
+        '/logos/hosts/devils-coulee-icon.png',
     'Tumbler Ridge Museum': '/logos/tumbler-ridge-museum.png',
 }
 
 export type HostLogoFit = 'square' | 'icon' | 'wide'
 
 /**
- * Wordmarks that are not square need their own treatment where a logo is shown in a
- * small, roughly square box (calendar chips, event cards). `icon` crops to the square
- * icon at the left of the file (the text beside it is unreadable that small); `wide`
- * keeps the whole mark.
+ * Picture files are already the mark, so they use the square box. The RAM mammoth
+ * is wider than that box; `wide` keeps its height and its real proportions.
  */
 const HOST_LOGO_FIT_MAP: Record<string, HostLogoFit> = {
-    '/logos/pjcdm-logo.svg': 'icon',
-    '/logos/devils_coulee_logo.png': 'icon',
-    '/logos/ram_logo.png': 'wide',
+    '/logos/hosts/ram-mammoth.png': 'wide',
 }
 
 /**
@@ -57,4 +56,16 @@ export const getHostLogoLocation = ({ host }: { host?: string }): string => {
         return HOST_LOGO_MAP[APS_HOST_NAME] ?? ''
     }
     return HOST_LOGO_MAP[host] ?? ''
+}
+
+/**
+ * Name to expose for the calendar chip when the logo cannot be seen.
+ * A missing host is an APS event.
+ */
+export const calendarHostLabel = ({ host }: { host?: string }): string => {
+    const trimmed = host?.trim()
+    if (!trimmed) {
+        return APS_HOST_NAME
+    }
+    return trimmed
 }
