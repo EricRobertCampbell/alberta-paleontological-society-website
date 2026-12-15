@@ -7,6 +7,15 @@
 TZ = 'America/Edmonton'
 NODE_VERSION = '22'
 
+# Skip automatic Deploy Previews (build-minutes). Manual preview: Trigger deploy → Deploy a branch.
+# See readme/architecture/netlify-deploys.md
+[context.deploy-preview]
+  ignore = "exit 0"
+
+# Skip non-consequential production deploys (formatting sync / docs-tooling-only). Option C.
+[context.production]
+  ignore = "node ./scripts/netlify-ignore-production.mjs"
+
 # Optimized heading backgrounds change infrequently; allow long-lived caching.
 # Filenames are stable (not content-hashed), so avoid "immutable".
 [[headers]]
