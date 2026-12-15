@@ -4,6 +4,8 @@
 
 A website for the Alberta Paleontological Society (APS), built with Astro 7 using server-side rendering (SSR) and deployed to Netlify. The site provides information about the society, manages events, hosts bulletin archives, and displays the society's fossil collection with 3D scans.
 
+Deploy Previews are opt-in and some non-consequential `main` commits skip production builds to save build minutes. See [Netlify deploys](readme/architecture/netlify-deploys.md).
+
 ## Features
 
 - **Event Management**: Monthly meetings, symposiums, field trips, and fossil sorting events
