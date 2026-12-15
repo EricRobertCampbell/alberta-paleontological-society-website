@@ -2,6 +2,19 @@
 
 All notable changes to this project will be documented in this file. Versions are created by [release-please](https://github.com/googleapis/release-please) from [Conventional Commits](https://www.conventionalcommits.org/).
 
+## [1.226.0](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/compare/v1.225.0...v1.226.0) (2026-12-15)
+
+
+### Features
+
+* list upcoming external palaeontology events ([b8f6941](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/commit/b8f6941cda3459a9eae9dfb07bec8195f1a47a9a))
+
+
+### Bug Fixes
+
+* show picture-only host marks on calendar chips ([d6f11a6](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/commit/d6f11a6300c5a813fc0d9379a0d908d5796aee6d)), refs [#318](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/issues/318)
+* size host logos in calendar day cells and use square logos on event cards ([5478165](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/commit/54781656478a3a54412e13b91d0bee2e19128346)), refs [#317](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/issues/317)
+
 ## [1.225.0](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/compare/v1.224.0...v1.225.0) (2026-12-11)
 
 
