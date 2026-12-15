@@ -59,14 +59,21 @@ jobs:
 
       - name: See if changes were made
         run: |
-          if ! git diff-index --quiet HEAD; then echo "CHANGES_EXIST=true" >> $GITHUB_ENV; else echo "CHANGES_EXIST=false" >> $GITHUB_ENV; fi
+          # Refresh the index first: regenerating identical meta.json updates
+          # mtimes, which makes git diff-index report a dirty tree even when
+          # content matches HEAD. Stage and compare content instead.
+          git add -A
+          if git diff --cached --quiet; then
+            echo "CHANGES_EXIST=false" >> $GITHUB_ENV
+          else
+            echo "CHANGES_EXIST=true" >> $GITHUB_ENV
+          fi
 
       - name: Commit formatting and optimized-image changes
         if: env.CHANGES_EXIST == 'true'
         run: |
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
-          git add .
           git commit -m "chore: sync formatting and optimized images"
 
       # Pin a commit that declares node24; tagged v1.3.0 still uses node20.

@@ -28,6 +28,27 @@ const HOST_LOGO_MAP: Record<string, string> = {
     'Tumbler Ridge Museum': '/logos/tumbler-ridge-museum.png',
 }
 
+export type HostLogoFit = 'square' | 'icon' | 'wide'
+
+/**
+ * Wordmarks that are not square need their own treatment where a logo is shown in a
+ * small, roughly square box (calendar chips, event cards). `icon` crops to the square
+ * icon at the left of the file (the text beside it is unreadable that small); `wide`
+ * keeps the whole mark.
+ */
+const HOST_LOGO_FIT_MAP: Record<string, HostLogoFit> = {
+    '/logos/pjcdm-logo.svg': 'icon',
+    '/logos/devils_coulee_logo.png': 'icon',
+    '/logos/ram_logo.png': 'wide',
+}
+
+/**
+ * Returns how the host's logo should be fitted into a small, roughly square box.
+ */
+export const getHostLogoFit = ({ host }: { host?: string }): HostLogoFit => {
+    return HOST_LOGO_FIT_MAP[getHostLogoLocation({ host })] ?? 'square'
+}
+
 /**
  * Returns the logo path for the organization hosting the event, or an empty string if none.
  */

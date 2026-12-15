@@ -1,9 +1,9 @@
 {
-  "source": "/events/2026/external/pjcdm-night-at-museum-overnight.jpg",
-  "width": 1080,
-  "height": 1080,
-  "blurBytes": 174,
-  "webpBytes": 64162,
-  "jpegBytes": 98272,
-  "kind": "photo"
+    "source": "/events/2026/external/pjcdm-night-at-museum-overnight.jpg",
+    "width": 1080,
+    "height": 1080,
+    "blurBytes": 174,
+    "webpBytes": 64162,
+    "jpegBytes": 98272,
+    "kind": "photo"
 }

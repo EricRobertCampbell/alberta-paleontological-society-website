@@ -294,7 +294,10 @@ async function processSource(
         jpegBytes: jpeg.buffer.byteLength,
         kind,
     }
-    await writeFile(join(outDir, 'meta.json'), JSON.stringify(meta, null, 2))
+    await writeFile(
+        join(outDir, 'meta.json'),
+        `${JSON.stringify(meta, null, 4)}\n`
+    )
 
     console.log(
         `✓ ${sitePath} (${kind}) → ${webp.width}x${webp.height}; blur ${(blurBuffer.byteLength / 1024).toFixed(1)}KB webp ${(webp.buffer.byteLength / 1024).toFixed(0)}KB jpg ${(jpeg.buffer.byteLength / 1024).toFixed(0)}KB`
@@ -354,7 +357,7 @@ async function writeMetaManifest(sources: string[]): Promise<void> {
     await mkdir(join(process.cwd(), 'src/generated'), { recursive: true })
     await writeFile(
         META_MANIFEST_PATH,
-        `${JSON.stringify(manifest, null, 2)}\n`
+        `${JSON.stringify(manifest, null, 4)}\n`
     )
     console.log(
         `Wrote ${Object.keys(manifest).length} entries to ${relative(process.cwd(), META_MANIFEST_PATH)}`
