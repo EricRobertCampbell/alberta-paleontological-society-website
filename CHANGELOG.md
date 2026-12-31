@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. Versions are created by [release-please](https://github.com/googleapis/release-please) from [Conventional Commits](https://www.conventionalcommits.org/).
 
+## [1.226.1](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/compare/v1.226.0...v1.226.1) (2026-12-31)
+
+
+### Content
+
+* publish Paleo 2027 circular and workshop registration ([b34a3b2](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/commit/b34a3b2556fd9c270cd3d47b9b6d516e1c819759))
+
 ## [1.226.0](https://github.com/EricRobertCampbell/alberta-paleontological-society-website/compare/v1.225.0...v1.226.0) (2026-12-15)
 
 
