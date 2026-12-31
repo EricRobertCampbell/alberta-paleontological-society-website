@@ -4,25 +4,216 @@ export const prerender = true
 import Layout from '../../../layouts/Layout.astro'
 import HeadingWithBackground from '../../../components/HeadingWithBackground.astro'
 import EmailLink from '../../../components/EmailLink.astro'
+import Alert from '../../../components/Alert.astro'
+
+const internalNavLinks: Array<{ title: string; id: string }> = [
+    {
+        title: 'Speaker Schedule',
+        id: 'speaker-schedule',
+    },
+    {
+        title: 'Call for Presentations & Posters',
+        id: 'call-for-presentations',
+    },
+    {
+        title: 'Workshops',
+        id: 'workshops',
+    },
+    {
+        title: 'Registration',
+        id: 'registration',
+    },
+    {
+        title: 'Previous Symposia',
+        id: 'previous-symposia',
+    },
+]
+
+interface ScheduleItem {
+    time: string
+    title: string | Array<string>
+    speaker?: string | Array<string>
+    type?: 'break' | 'presentation' | 'special'
+    note?: string
+}
+
+const schedule: Array<ScheduleItem> = [
+    {
+        time: '9:00 – 9:15 am',
+        title: ['Opening Statements', 'Symposium Introduction'],
+        speaker: [
+            'Cory Gross, APS President',
+            'Mona Trick, APS Symposium Chair',
+        ],
+        type: 'special',
+    },
+    {
+        time: '9:15 – 10:15 am',
+        title: "Darwin's Dilemma revisited: The origin of animal body plans and the Cambrian fossil record",
+        speaker:
+            'Dr. Joe Moysiuk, Curator of Palaeontology and Geology, Manitoba Museum',
+        type: 'presentation',
+    },
+    {
+        time: '10:15 – 10:30 am',
+        title: 'Coffee break',
+        type: 'break',
+    },
+    {
+        time: '10:30 – 11:30 am',
+        title: "Canada's biggest dinosaur dig: The uncovering and collection of the Kaskie hadrosaur, Dinosaur Provincial Park, Alberta: 2022−2024, 2026",
+        speaker:
+            'Darren H. Tanke, Senior Technician II, Royal Tyrrell Museum of Palaeontology, Drumheller, Alberta',
+        type: 'presentation',
+    },
+    {
+        time: '11:30 – 12:00 pm',
+        title: 'Amazing Outcrops of Exceptionally Well-Preserved Middle Cambrian Stromatolites Near Helen Lake, Banff National Park, Alberta',
+        speaker: 'Tako Koning, P. Geol, Senior Geologist - Consultant',
+        type: 'presentation',
+    },
+    {
+        time: '12:00 – 1:00 pm',
+        title: 'Lunch break',
+        type: 'break',
+    },
+    {
+        time: '1:00 – 1:30 pm',
+        title: 'Reconstructing a Late Cretaceous Forest: The Morrin Bridge Fossil Flora of the Horseshoe Canyon Formation, Alberta',
+        speaker:
+            'Dr. Christopher West, Curator of Palaeobotany, Royal Tyrrell Museum of Palaeontology',
+        type: 'presentation',
+    },
+    {
+        time: '1:30 – 2:00 pm',
+        title: "Finding Leaves that Shouldn't be Here: Epidermal Anatomy Reveals Relict Ginkgoopsid Genera in the Early Maastrichtian Horseshoe Canyon Formation, Alberta",
+        speaker: 'Jordan C. Stock, M.Sc., University of Alberta',
+        type: 'presentation',
+    },
+    {
+        time: '2:00 – 3:30 pm',
+        title: 'Posters & Displays Breakout Session and coffee break',
+        type: 'break',
+        note: 'Poster presenters are requested to be with their posters. Session A: 2:00−2:45 pm (posters designated “A”). Session B: 2:45−3:30 pm (posters designated “B”).',
+    },
+    {
+        time: '3:30 – 4:30 pm',
+        title: "Canada's Last Giant: The Life and Legacy of Edmontosaurus, the World's Largest Hadrosaur",
+        speaker:
+            'Dr. Emily Bamforth, Adjunct Professor of Biology, University of Alberta and Curator, Philip J. Currie Dinosaur Museum',
+        type: 'presentation',
+    },
+    {
+        time: '4:30 pm',
+        title: [
+            'Presentation of Hope Johnson Award and Life Membership Award',
+            'Closing Remarks for Paleo 2027',
+        ],
+        speaker: [
+            'Cory Gross, APS President',
+            'Mona Trick, APS Symposium Chair',
+        ],
+        type: 'special',
+    },
+]
 ---
 
 <Layout subtitle="Symposium 2027">
-	<HeadingWithBackground background="uofaMuseum1">
-		<h1>Alberta Paleontological Society Symposium 2027</h1>
-	</HeadingWithBackground>
+    <HeadingWithBackground background="uofaMuseum1">
+        <h1>Alberta Paleontological Society Symposium 2027</h1>
+    </HeadingWithBackground>
 
-	<h2>Paleo 2027 - APS Symposium 2027</h2>
-	<p class="subtitle">Saturday, March 13 &mdash; Sunday, March 14, 2027</p>
-	<p class="subtitle">
-		Mount Royal University, Calgary, Alberta
-	</p>
+    <Alert>
+        <p>
+            <strong>Download the Circular:</strong> For everything in one place,{' '}
+            <a href="/symposium/2027/Paleo2027Circular.pdf">
+                download the Paleo 2027 Circular
+            </a>
+            .
+        </p>
+    </Alert>
 
-	<p>
-		Planning is underway for the 30<sup>th</sup> annual Alberta Palaeontological Society Symposium.
-		Details about the program will be announced as they become available.
-	</p>
+    <h2>Paleo 2027 - APS Symposium 2027</h2>
+    <p class="subtitle">Saturday, March 13 &mdash; Sunday, March 14, 2027</p>
+    <p class="subtitle">Mount Royal University, Calgary, Alberta</p>
 
-	<section id="logo-contest">
+    <p>
+        This symposium continues our tradition of featuring presentations from a
+        mix of amateur and professional palaeontologists. The aim is to showcase
+        palaeontology to the general public and to provide an opportunity for
+        contact between the Alberta Palaeontological Society, industry,
+        government, and educational facilities.
+    </p>
+    <p>
+        The 30<sup>th</sup> annual symposium will be held in a virtual format
+        and in person at Mount Royal University. Saturday lectures, posters, and
+        displays are free. Families are encouraged to bring fossils to the
+        identification booth.
+    </p>
+
+    <nav id="internal-nav">
+        <ul>
+            {internalNavLinks.map(({ title, id }) => (
+                <li>
+                    <a class="reset-link-style" href={`#${id}`}>
+                        <span>{title}</span>
+                    </a>
+                </li>
+            ))}
+        </ul>
+    </nav>
+
+    <section id="speaker-schedule">
+        <h3>Speaker Schedule</h3>
+        <p>
+            <strong>Paleo 2027, March 13, 2027</strong>
+        </p>
+        <p>
+            <strong>
+                Jenkins Theatre, Main Building Level 1 (lower level), Mount
+                Royal University
+            </strong>
+        </p>
+
+        <div class="schedule-container">
+            {schedule.map((item) => (
+                <div
+                    class={`schedule-item schedule-item--${item.type || 'presentation'}`}
+                >
+                    <div class="schedule-time">{item.time}</div>
+                    <div class="schedule-content">
+                        {Array.isArray(item.title) ? (
+                            item.title.map((title, idx) => (
+                                <div class="schedule-title-group">
+                                    <div class="schedule-title">{title}</div>
+                                    {item.speaker &&
+                                        Array.isArray(item.speaker) && (
+                                            <div class="schedule-speaker">
+                                                {item.speaker[idx]}
+                                            </div>
+                                        )}
+                                </div>
+                            ))
+                        ) : (
+                            <>
+                                <div class="schedule-title">{item.title}</div>
+                                {item.speaker && (
+                                    <div class="schedule-speaker">
+                                        {item.speaker}
+                                    </div>
+                                )}
+                            </>
+                        )}
+                        {item.note && (
+                            <div class="schedule-note">{item.note}</div>
+                        )}
+                    </div>
+                </div>
+            ))}
+        </div>
+    </section>
+
+    <!-- <section id="logo-contest">
 		<h3>
 			Logo Contest
 		</h3>
@@ -56,41 +247,387 @@ import EmailLink from '../../../components/EmailLink.astro'
 		<p>
 			Email your logo submission to <EmailLink email="president1@albertapaleo.org" />
 		</p>
-	</section>
+	</section> -->
 
-	
-	<section id="recordings">
-		<h3>Recordings</h3>
-		<p>
-			Watch past symposium talks on the
-			<a href="/symposium/recordings">symposium recordings</a> page, or
-			browse
-			<a href="/recordings">all talk recordings</a>.
-		</p>
-	</section>
+    <section id="call-for-presentations">
+        <h3>Call for Presentations & Posters!</h3>
+        <p class="deadline-warning">Application Deadline: February 15, 2027</p>
+        <p>
+            We are now accepting submissions for lectures, posters, and displays
+            for Paleo 2027! If you are an avocational or professional
+            palaeontologist with research to share, we would love to hear from
+            you.
+        </p>
+        <ul>
+            <li>
+                Lecture presenters must submit an abstract or short paper to the
+                Editor at <EmailLink email="editor2@albertapaleo.org" />
+            </li>
+            <li>
+                Poster presenters must submit a request for space, along with an
+                abstract or short paper, to both the Posters &amp; Displays
+                Coordinator at <EmailLink email="posters@albertapaleo.org" />{' '}
+                and the Editor at <EmailLink email="editor2@albertapaleo.org" />
+            </li>
+            <li>
+                Display presenters must submit a request for space to both the
+                Posters &amp; Displays Coordinator at{' '}
+                <EmailLink email="posters@albertapaleo.org" /> and the Editor at{' '}
+                <EmailLink email="editor2@albertapaleo.org" />
+            </li>
+            <li>
+                Notify us of any special requirements or additional requests
+            </li>
+            <li>
+                See the{' '}
+                <a href="/symposium/2027/Paleo2027Circular.pdf">circular</a> for
+                more information
+            </li>
+        </ul>
+    </section>
 
-	<section id="previous-symposia">
-		<h3>
-			Previous Symposia
-		</h3>
-		<ul>
-			<li>
-				<a href="/events/symposium/2026">Paleo 2026</a> - Mount Royal University, Calgary
-			</li>
-			<li>
-				<a href="/events/symposium/2025">Paleo 2025</a> - Mount Royal University, Calgary
-			</li>
-		</ul>
-	</section>
+    <section id="workshops">
+        <h3>Workshops</h3>
+
+        <Alert>
+            <p>
+                To register for the workshop, please fill out the{' '}
+                <a href="/symposium/2027/workshopSignup.pdf">
+                    registration form
+                </a>{' '}
+                and email it to <EmailLink email="giftshop@albertapaleo.org" />.
+            </p>
+        </Alert>
+
+        <p>We have an exciting workshop this year!</p>
+
+        <h4>
+            Bridging Geochemistry and Jurassic Park: Hands-On Workshop Exploring
+            Science Communication Through Dinosaur Paleontology
+        </h4>
+        <p>
+            <strong>Date:</strong> Sunday, March 14, 2027
+        </p>
+        <p>
+            <strong>Location:</strong> Room B140, Main Building Level 1 (lower
+            level), Mount Royal University
+        </p>
+        <p>
+            <strong>Time:</strong> 9:00 am – 3:00 pm (includes a lunch break
+            from 12:00–1:00 pm)
+        </p>
+        <p>
+            <strong>Minimum age:</strong> 12 years old as of March 14, 2027
+        </p>
+        <p>
+            <strong>Fee:</strong> $10.00 per person (no GST charged)
+        </p>
+        <p>
+            <strong>Registration limit:</strong> 20 participants, so register
+            early
+        </p>
+        <p class="deadline-warning">
+            Workshop registration deadline: March 6, 2027
+        </p>
+
+        <h5>Registration</h5>
+        <p>
+            To register, please fill out the{' '}
+            <a href="/symposium/2027/workshopSignup.pdf">registration form</a>{' '}
+            and email it to <EmailLink email="giftshop@albertapaleo.org" />. You
+            may also register in person at a monthly APS meeting, or by mailing
+            a cheque to the Society's mailing address at P.O. Box 68024 Crowfoot
+            PO, Calgary, Alberta, T3G 3N8.
+        </p>
+        <p>
+            Pay via cash, cheque, or Interac E-transfer to payee:{' '}
+            <EmailLink email="giftshop@albertapaleo.org" />. Make cheques
+            payable to the Alberta Palaeontological Society.
+        </p>
+
+        <h5>Presenter</h5>
+        <p>
+            Dr. Emily Bamforth, Adjunct Professor of Biology, University of
+            Alberta; Curator, Philip J. Currie Dinosaur Museum
+        </p>
+
+        <h5>Description</h5>
+        <p>
+            In many cases, dinosaurs are the ‘hook’ that gets people, especially
+            children, interested in paleontology. However, popular movies, video
+            games, and storybooks often belie the complexity of the science that
+            underpins dinosaur paleontology. Much of what we know about
+            dinosaurs is rooted in complicated evolutionary theories,
+            phylogenetics, geochemistry, sedimentology, computer modeling, and
+            other advanced science. How do we, as communicators and educators,
+            effectively explain the science without losing the Jurassic
+            Park-inspired awe that initially hooked the audience?
+        </p>
+        <p>
+            In this workshop, we will explore effective science communication
+            (SciComm) using dinosaur paleontology as a model. Topics covered
+            will include understanding audiences, demystifying ‘science jargon’,
+            breaking down complicated concepts to a digestible level, the
+            effective use of imagery and media, and tips and tricks to keep an
+            audience engaged. Following a morning seminar and group discussion,
+            participants will prepare their own short SciComm presentation and
+            be given an opportunity to have it critiqued by peers and the
+            workshop leader.
+        </p>
+
+        <h5>Who should take this workshop?</h5>
+        <p>
+            This workshop is open to anyone interested in SciComm. It is ideal
+            for teachers and educators, museum or gallery interpreters,
+            professors, and students required to give presentations for classes.
+        </p>
+
+        <h5>Suggested items to bring</h5>
+        <ul>
+            <li>
+                A laptop, if you wish to build a digital presentation in
+                PowerPoint
+            </li>
+            <li>
+                Presentation materials such as hand samples, photos, or images,
+                if you have a topic in mind
+            </li>
+            <li>
+                Your own lunch and refreshments, because campus restaurants are
+                closed on Sundays
+            </li>
+        </ul>
+    </section>
+
+    <section id="registration">
+        <h3>Registration</h3>
+        <p>
+            Saturday programs are free and open to the general public; no
+            registration is required to attend. The event will be offered both
+            in person and virtually.
+        </p>
+        <p>
+            Sunday workshop participants are required to register and pay a fee
+            due to limited space. Please use the{' '}
+            <a href="/symposium/2027/workshopSignup.pdf">
+                workshop registration form
+            </a>
+            .
+        </p>
+        <p>
+            Saturday Night Supper is open to everyone. Join us at 6:00 pm on
+            Saturday, March 13 at Masala Bhavan South Indian Cuisine, 4604 37
+            Ave SW #33A. Everyone other than the speakers will pay for their own
+            meal. Contact Mona Trick at{' '}
+            <EmailLink email="symposium@albertapaleo.org" /> if you are planning
+            to attend.
+        </p>
+        <p>
+            For additional information on all aspects of the symposium, please
+            see the{' '}
+            <a href="/symposium/2027/Paleo2027Circular.pdf">
+                APS Paleo 2027 Circular
+            </a>
+            .
+        </p>
+    </section>
+
+    <section>
+        <h3>Stay Updated</h3>
+        <p>
+            For the latest information about Paleo 2027, including announcements
+            about dates, venues, and call for papers, please:
+        </p>
+        <ul>
+            <li>Check back on this page regularly</li>
+            <li>Follow us on social media</li>
+            <li>Attend our monthly meetings</li>
+        </ul>
+    </section>
+
+    <section id="previous-symposia">
+        <h3>Previous Symposia</h3>
+        <p>
+            While you wait for Paleo 2027, you can catch up on previous years on
+            the <a href="/symposium/recordings">symposium recordings</a> page,
+            or browse <a href="/recordings">all talk recordings</a>:
+        </p>
+        <ul>
+            <li>
+                <a href="/events/symposium/2026">Paleo 2026</a> - Mount Royal
+                University, Calgary
+            </li>
+            <li>
+                <a href="/events/symposium/2025">Paleo 2025</a> - Mount Royal
+                University, Calgary
+            </li>
+        </ul>
+        <p>
+            Thanks to everyone, especially the speakers, who make these events
+            possible!
+        </p>
+    </section>
 </Layout>
 
 <style>
-	p.subtitle {
-		margin: 0;
-		padding: 0;
-		font-weight: bold;
-	}
-	h2 {
-		margin-bottom: 0.5rem;
-	}
+    em {
+        font-weight: bold;
+    }
+
+    nav#internal-nav {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-overflow: auto;
+    }
+    nav#internal-nav ul {
+        display: flex;
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+    }
+    nav#internal-nav ul li {
+        margin: 0.5rem;
+    }
+    nav#internal-nav ul li a {
+        color: var(--theme-colour);
+        text-decoration: none;
+        font-weight: bold;
+    }
+    nav#internal-nav ul li a span {
+        display: inline-block;
+        padding: 0.5rem;
+        border-radius: var(--border-radius-medium);
+        transition: background-color var(--transition-speed-medium);
+    }
+    nav#internal-nav ul li a span:hover {
+        background-color: var(--background-colour-dark);
+    }
+    p.subtitle {
+        margin: 0;
+        padding: 0;
+        font-weight: bold;
+        font-style: italic;
+    }
+    h2 {
+        margin-bottom: 0.5rem;
+    }
+
+    section {
+        margin-bottom: 2rem;
+    }
+
+    .deadline-warning {
+        color: var(--error-colour-medium);
+        font-weight: bold;
+    }
+
+    .schedule-container {
+        display: grid;
+        gap: 0.5rem;
+        margin-top: 2rem;
+    }
+
+    .schedule-item {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        gap: 1.5rem;
+        padding: 1.5rem;
+        border-radius: var(--border-radius-medium);
+        background-color: var(--background-colour);
+        border: 2px solid transparent;
+        transition: all var(--transition-speed-medium);
+        cursor: default;
+    }
+
+    .schedule-item:hover {
+        background-color: var(--accent-colour-1-light);
+        border-color: var(--theme-colour);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .schedule-item--break {
+        background-color: var(--background-colour-darker);
+        opacity: 0.9;
+    }
+
+    .schedule-item--break:hover {
+        background-color: var(--accent-colour-1-light);
+        opacity: 1;
+    }
+
+    .schedule-item--special {
+        background-color: var(--background-colour-dark);
+        border-color: var(--theme-colour);
+    }
+
+    .schedule-item--special:hover {
+        background-color: var(--accent-colour-1-light);
+    }
+
+    .schedule-time {
+        font-weight: bold;
+        color: var(--theme-colour);
+        font-size: 1.1rem;
+        white-space: nowrap;
+    }
+
+    .schedule-content {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .schedule-title-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .schedule-title-group:last-child {
+        margin-bottom: 0;
+    }
+
+    .schedule-title {
+        font-weight: bold;
+        font-size: 1.1rem;
+        line-height: 1.4;
+    }
+
+    .schedule-item--break .schedule-title {
+        font-style: italic;
+        color: var(--text-colour-secondary);
+    }
+
+    .schedule-speaker {
+        font-style: italic;
+        color: var(--text-colour-secondary);
+        margin-top: 0.25rem;
+    }
+
+    .schedule-note {
+        font-size: 0.9rem;
+        color: var(--text-colour-secondary);
+        font-style: italic;
+        margin-top: 0.5rem;
+        padding-top: 0.5rem;
+        border-top: 1px solid var(--background-colour-darker);
+    }
+
+    @media (max-width: 768px) {
+        .schedule-item {
+            grid-template-columns: 1fr;
+            gap: 0.75rem;
+        }
+
+        .schedule-time {
+            font-size: 1rem;
+        }
+
+        .schedule-title {
+            font-size: 1rem;
+        }
+    }
 </style>
